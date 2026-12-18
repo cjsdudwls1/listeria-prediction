@@ -37,3 +37,6 @@ __pycache__/
 .ipynb_checkpoints/
 ~$*
 .env
+
+# 로컬 도구 상태
+.omc/
