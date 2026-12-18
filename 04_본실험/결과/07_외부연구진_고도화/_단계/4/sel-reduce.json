@@ -1,0 +1,76 @@
+{
+ "steps": [
+  "reduce"
+ ],
+ "own_steps": [
+  "reduce"
+ ],
+ "base_sel": null,
+ "reduce_column": {
+  "fold1": "prduct_nm",
+  "fold2": "prduct_nm",
+  "fold3": "prduct_nm",
+  "refit": "prduct_nm"
+ },
+ "top5": null,
+ "seed": 0,
+ "per_split": {
+  "fold1": {
+   "n_start": 341467,
+   "pos_start": 1045,
+   "steps": [
+    {
+     "step": "reduce",
+     "column": "prduct_nm",
+     "n_values": 142254,
+     "n_values_zero_pos": 141425,
+     "n_after": 12442,
+     "pos_after": 1045
+    }
+   ]
+  },
+  "fold2": {
+   "n_start": 416616,
+   "pos_start": 1279,
+   "steps": [
+    {
+     "step": "reduce",
+     "column": "prduct_nm",
+     "n_values": 173218,
+     "n_values_zero_pos": 172178,
+     "n_after": 14149,
+     "pos_after": 1279
+    }
+   ]
+  },
+  "fold3": {
+   "n_start": 497593,
+   "pos_start": 1491,
+   "steps": [
+    {
+     "step": "reduce",
+     "column": "prduct_nm",
+     "n_values": 206796,
+     "n_values_zero_pos": 205586,
+     "n_after": 16638,
+     "pos_after": 1491
+    }
+   ]
+  },
+  "refit": {
+   "n_start": 585102,
+   "pos_start": 1682,
+   "steps": [
+    {
+     "step": "reduce",
+     "column": "prduct_nm",
+     "n_values": 242976,
+     "n_values_zero_pos": 241607,
+     "n_after": 19301,
+     "pos_after": 1682
+    }
+   ]
+  }
+ },
+ "utc": "2026-11-08T17:52:20+00:00"
+}

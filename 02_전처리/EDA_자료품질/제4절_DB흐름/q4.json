@@ -1,0 +1,48 @@
+{
+ "rows(in_export, geo_route, 검사기관, 건수, 검출)": [
+  [
+   false,
+   "domestic",
+   false,
+   1409,
+   0
+  ],
+  [
+   false,
+   "domestic",
+   true,
+   86696,
+   91
+  ],
+  [
+   false,
+   "overseas",
+   false,
+   1266,
+   2
+  ],
+  [
+   true,
+   "domestic",
+   false,
+   628878,
+   1844
+  ],
+  [
+   true,
+   "overseas",
+   false,
+   47642,
+   125
+  ]
+ ],
+ "geo_route=src_route": [
+  676520,
+  676520
+ ],
+ "2026Q3 기준일 범위·건수": [
+  "2024-01-31",
+  "2026-09-30",
+  21459
+ ]
+}

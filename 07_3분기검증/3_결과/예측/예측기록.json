@@ -1,0 +1,739 @@
+{
+ "mode": "q3",
+ "device": "cuda",
+ "y_cut": "2026-06-30",
+ "missing_units": "stop",
+ "chunk": 0,
+ "resources": {
+  "available_ram_gb": 92.18273162841797,
+  "free_disk_gb": 18.816970825195312,
+  "package_min_available_ram_gb": 15,
+  "used_min_available_ram_gb": null,
+  "min_free_disk_gb": 10
+ },
+ "gpu_mem_frac": 0.4,
+ "inputs_used_md5": {
+  "samples": {
+   "file": "s0/0-1/apply/samples.parquet",
+   "md5": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "run_meta_md5": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "domestic_weather": {
+   "file": "s0/0-4_v2/시군구_일별_기상_0-4_합본.parquet",
+   "md5": "733aba408994f2d420e18831ad87dcff",
+   "run_meta_md5": "733aba408994f2d420e18831ad87dcff",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "overseas_weather": {
+   "file": "해외_나라_일별_기상_1차_q3.parquet",
+   "md5": "934e0a2236b0fbbcb843d86a5e8a59d7",
+   "package_file": "s0/0-4_weather_overseas/해외_나라_일별_기상_1차.parquet",
+   "run_meta_md5": "6d952dcfcd94475f657781d20e568f50",
+   "status": "바꿔 씀(ov_weather_q3.py 로 09-30 까지 늘린 표 — 06-30 까지 패키지 표와 칸마다 같음은 ov_weather_q3_report.json)"
+  },
+  "spi_domestic_obs": {
+   "file": "s0/0-4_spi/SPI_국내_관측_0-4.parquet",
+   "md5": "47b75105feb574aabbe2da227e3e1ace",
+   "run_meta_md5": "47b75105feb574aabbe2da227e3e1ace",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "spi_domestic_fc": {
+   "file": "s0/0-4_spi/SPI_국내_예보_0-4.parquet",
+   "md5": "220c915895f12f1d4bf5aab2286fb4a6",
+   "run_meta_md5": "220c915895f12f1d4bf5aab2286fb4a6",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "spi_overseas": {
+   "file": "SPI_해외_q3.parquet",
+   "md5": "bce878073ce8716dd59cccdd757cfe15",
+   "package_file": "s0/0-4_spi/SPI_해외_0-4.parquet",
+   "run_meta_md5": "54d4ee3407a4ac74039045887bb4b56c",
+   "status": "바꿔 씀(ov_weather_q3.py 로 09-30 까지 늘린 표 — 06-30 까지 패키지 표와 칸마다 같음은 ov_weather_q3_report.json)"
+  },
+  "food_table": {
+   "file": "s0/0-6_static_v2/식품_고정표.parquet",
+   "md5": "aa888a8374b6e20e9e075870a03d6213",
+   "run_meta_md5": "aa888a8374b6e20e9e075870a03d6213",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "livestock": {
+   "file": "s0/0-6_static/축사_L1.parquet",
+   "md5": "bad888b041fb9b6cff4d759c7f282ad7",
+   "run_meta_md5": "bad888b041fb9b6cff4d759c7f282ad7",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "missing_lists": {
+   "file": "s0/0-6_missing/missing_lists.json",
+   "md5": "bab62b3586af0582d345f47becd13a2d",
+   "run_meta_md5": "bab62b3586af0582d345f47becd13a2d",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "soil": {
+   "file": "데이터/데이터셋/식정원_db_토양/시군구_일별_토양.parquet",
+   "md5": "25b219c71d012801fb86e3a2f5178e0e",
+   "run_meta_md5": "25b219c71d012801fb86e3a2f5178e0e",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "global_soil_ph": {
+   "file": "데이터/추출_20261107/global_soil_ph.parquet",
+   "md5": "b13fa749f60f996f0a44fc0070d6fe53",
+   "run_meta_md5": "b13fa749f60f996f0a44fc0070d6fe53",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "eco": {
+   "file": "데이터/데이터셋/외부_지표/친환경_인증비율.parquet",
+   "md5": "9651572282858f5a9a78ceb1ad7d947f",
+   "run_meta_md5": "9651572282858f5a9a78ceb1ad7d947f",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "gw": {
+   "file": "데이터/데이터셋/외부_지표/지하수_정기수질검사.parquet",
+   "md5": "85d78fd894f4ffc7cb9273674a59942e",
+   "run_meta_md5": "85d78fd894f4ffc7cb9273674a59942e",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  }
+ },
+ "y_cut_changed": {
+  "package_config": "2025-06-30",
+  "this_run": "2026-06-30",
+  "why": "이력 모집단 끝(확정 사항 2: C = T 직전 06-30 → 3분기 T 는 2026-06-30)"
+ },
+ "chunk_rule": {
+  "chunk": 0,
+  "pred_batch": 8192
+ },
+ "q3_keys_in_package_samples": 0,
+ "samples_md5": "e1a8f93b31828e59e47d53fcf062746e",
+ "samples_rows": 18991,
+ "units_missing_in_tables": {
+  "wx": [],
+  "spi_obs": [],
+  "spi_fc": []
+ },
+ "table_gate": {
+  "report": "ov_weather_q3_report.json",
+  "max_E": "2026-09-30",
+  "domestic_tables": {
+   "domestic_weather": {
+    "date_max": "2026-10-13",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 0,
+    "window_nan_cells_nonzero": {}
+   },
+   "spi_domestic_obs": {
+    "date_max": "2026-10-06",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 512,
+    "window_nan_cells_nonzero": {
+     "spi3": 256,
+     "spi6": 256
+    }
+   },
+   "spi_domestic_fc": {
+    "date_max": "2026-10-13",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 0,
+    "window_nan_cells_nonzero": {}
+   }
+  },
+  "overseas_after_package_end": {
+   "weather": {
+    "rows": 22908,
+    "nations": 249,
+    "non_null_cells": {
+     "avg_temp": 22908,
+     "max_temp": 22908,
+     "min_temp": 22908,
+     "rain": 22908,
+     "avg_wind": 22908,
+     "max_wind": 22908,
+     "sunshine": 22908,
+     "solar_rad": 22908,
+     "avg_rhm": 22908,
+     "soil_moist": 22908
+    },
+    "nations_all_nan_rain": []
+   },
+   "spi": {
+    "rows": 22908,
+    "non_null": {
+     "spi3": 22879,
+     "spi6": 22908
+    }
+   }
+  },
+  "stops": []
+ },
+ "window_nan_rates": {
+  "q3_window": {
+   "domestic": {
+    "pairs": 1123260,
+    "wx_cells_per_var": 67395600.0,
+    "spi_cells_per_var": 67395600.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 0.0,
+     "soil_t10": 0.0,
+     "soil_t20": 0.0,
+     "soil_t30": 0.0,
+     "soil_t_nas": 0.0,
+     "soil_moist": 0.0,
+     "no2": 0.0,
+     "co": 0.0,
+     "so2": 0.0,
+     "wind_dir_sin": 0.0,
+     "wind_dir_cos": 0.0,
+     "rh": 0.0,
+     "td": 0.0
+    },
+    "spi": {
+     "spi3": 0.005440414507772021,
+     "spi6": 0.005440414507772021
+    }
+   },
+   "overseas": {
+    "pairs": 16200,
+    "wx_cells_per_var": 972000.0,
+    "spi_cells_per_var": 972000.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 1.0,
+     "soil_t10": 1.0,
+     "soil_t20": 1.0,
+     "soil_t30": 1.0,
+     "soil_t_nas": 1.0,
+     "soil_moist": 0.0,
+     "no2": 1.0,
+     "co": 1.0,
+     "so2": 1.0,
+     "wind_dir_sin": 1.0,
+     "wind_dir_cos": 1.0,
+     "rh": 0.0,
+     "td": 1.0
+    },
+    "spi": {
+     "spi3": 0.0,
+     "spi6": 0.0
+    }
+   }
+  },
+  "refit_test_window": {
+   "domestic": {
+    "pairs": 4390140,
+    "wx_cells_per_var": 263408400.0,
+    "spi_cells_per_var": 263408400.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 0.0,
+     "soil_t10": 0.0,
+     "soil_t20": 0.0,
+     "soil_t30": 0.0,
+     "soil_t_nas": 0.0,
+     "soil_moist": 0.0,
+     "no2": 0.0,
+     "co": 0.0,
+     "so2": 0.0,
+     "wind_dir_sin": 0.0,
+     "wind_dir_cos": 0.0,
+     "rh": 0.0,
+     "td": 0.0
+    },
+    "spi": {
+     "spi3": 0.008913090850557538,
+     "spi6": 0.008913090850557538
+    }
+   },
+   "overseas": {
+    "pairs": 221465,
+    "wx_cells_per_var": 13287900.0,
+    "spi_cells_per_var": 13287900.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 1.0,
+     "soil_t10": 1.0,
+     "soil_t20": 1.0,
+     "soil_t30": 1.0,
+     "soil_t_nas": 1.0,
+     "soil_moist": 0.0,
+     "no2": 1.0,
+     "co": 1.0,
+     "so2": 1.0,
+     "wind_dir_sin": 1.0,
+     "wind_dir_cos": 1.0,
+     "rh": 0.0,
+     "td": 1.0
+    },
+    "spi": {
+     "spi3": 0.0,
+     "spi6": 0.0
+    }
+   }
+  },
+  "q3_after_2026-06-30_only": {
+   "domestic": {
+    "pairs": 1123260,
+    "wx_cells_per_var": 28556478.0,
+    "spi_cells_per_var": 28556478.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 0.0,
+     "soil_t10": 0.0,
+     "soil_t20": 0.0,
+     "soil_t30": 0.0,
+     "soil_t_nas": 0.0,
+     "soil_moist": 0.0,
+     "no2": 0.0,
+     "co": 0.0,
+     "so2": 0.0,
+     "wind_dir_sin": 0.0,
+     "wind_dir_cos": 0.0,
+     "rh": 0.0,
+     "td": 0.0
+    },
+    "spi": {
+     "spi3": 0.0,
+     "spi6": 0.0
+    }
+   },
+   "overseas": {
+    "pairs": 16200,
+    "wx_cells_per_var": 480373.0,
+    "spi_cells_per_var": 480373.0,
+    "wx": {
+     "avg_temp": 0.0,
+     "max_temp": 0.0,
+     "min_temp": 0.0,
+     "rain": 0.0,
+     "avg_wind": 0.0,
+     "max_wind": 0.0,
+     "sunshine": 0.0,
+     "solar_rad": 0.0,
+     "soil_t5": 1.0,
+     "soil_t10": 1.0,
+     "soil_t20": 1.0,
+     "soil_t30": 1.0,
+     "soil_t_nas": 1.0,
+     "soil_moist": 0.0,
+     "no2": 1.0,
+     "co": 1.0,
+     "so2": 1.0,
+     "wind_dir_sin": 1.0,
+     "wind_dir_cos": 1.0,
+     "rh": 0.0,
+     "td": 1.0
+    },
+    "spi": {
+     "spi3": 0.0,
+     "spi6": 0.0
+    }
+   }
+  },
+  "warn_excess": 0.02,
+  "how": "ip.range_nan_counts 로 쌍마다 [S, E] 빈 칸(표 밖 날짜·없는 값) 수 ÷ 칸 수 — 기상 = 그 표 [S, E], SPI = 관측 [S, T−1] + 예보 [T, E]. after_2026-06-30_only = 07-01 이후 칸만(해외 = 늘린 표 부분)",
+  "warnings": [],
+  "warnings_after_2026-06-30": []
+ },
+ "history_direct_check": {
+  "columns": [
+   "hist_rate5y_p3_k100",
+   "hist_rate5y_sgg_k100",
+   "hist_rate5y_u_k100",
+   "hist_rate1y_p3_k100",
+   "hist_rate1y_sgg_k100",
+   "hist_rate1y_u_k100",
+   "hist_logn5y_p3",
+   "hist_logn5y_sgg",
+   "hist_logn5y_u",
+   "hist_logn1y_p3",
+   "hist_logn1y_sgg",
+   "hist_logn1y_u",
+   "woe_sido",
+   "woe_sgg",
+   "woe_p2",
+   "woe_p3",
+   "hist_unc1y_p3_k100",
+   "hist_unc1y_sgg_k100",
+   "hist_unc1y_u_k100"
+  ],
+  "tolerance_abs": 1e-06,
+  "by_C": {
+   "2025-06-30": {
+    "pairs": 25717,
+    "population_rows": 585102,
+    "raw_mean": {
+     "hist_rate1y_p3_k100": 0.0019403137266635895,
+     "hist_rate1y_sgg_k100": 0.0019643767504021526,
+     "hist_rate1y_u_k100": 0.0020320721436291934,
+     "hist_logn1y_p3": 9.173596954345703,
+     "hist_logn1y_sgg": 6.39351110458374,
+     "hist_logn1y_u": 4.815348148345947
+    }
+   },
+   "2026-06-30": {
+    "pairs": 69238,
+    "population_rows": 676150,
+    "raw_mean": {
+     "hist_rate1y_p3_k100": 0.0029630125500261784,
+     "hist_rate1y_sgg_k100": 0.0025585517287254333,
+     "hist_rate1y_u_k100": 0.002701097261160612,
+     "hist_logn1y_p3": 9.271594429016114,
+     "hist_logn1y_sgg": 6.412585067749023,
+     "hist_logn1y_u": 4.962347412109375
+    }
+   }
+  },
+  "h_checked": [
+   1,
+   10,
+   11,
+   30,
+   60
+  ],
+  "cells": 1804145,
+  "byte_same_cells": 1804145,
+  "max_abs_diff": 0.0,
+  "indicator_mismatch": 0,
+  "pass": true
+ },
+ "history_population": {
+  "C=2025-06-30": {
+   "window_1y": {
+    "from": "2024-07-01",
+    "to": "2025-06-30",
+    "n": 87509,
+    "pos": 191,
+    "by_route": {
+     "domestic": 83105,
+     "overseas": 4404
+    }
+   },
+   "window_1y_by_month": {
+    "2024-07 domestic": {
+     "n": 6531,
+     "pos": 18
+    },
+    "2024-07 overseas": {
+     "n": 245,
+     "pos": 2
+    },
+    "2024-08 domestic": {
+     "n": 5572,
+     "pos": 15
+    },
+    "2024-08 overseas": {
+     "n": 233,
+     "pos": 0
+    },
+    "2024-09 domestic": {
+     "n": 5430,
+     "pos": 7
+    },
+    "2024-09 overseas": {
+     "n": 286,
+     "pos": 3
+    },
+    "2024-10 domestic": {
+     "n": 7170,
+     "pos": 8
+    },
+    "2024-10 overseas": {
+     "n": 361,
+     "pos": 0
+    },
+    "2024-11 domestic": {
+     "n": 7037,
+     "pos": 20
+    },
+    "2024-11 overseas": {
+     "n": 344,
+     "pos": 0
+    },
+    "2024-12 domestic": {
+     "n": 7077,
+     "pos": 11
+    },
+    "2024-12 overseas": {
+     "n": 370,
+     "pos": 3
+    },
+    "2025-01 domestic": {
+     "n": 5960,
+     "pos": 8
+    },
+    "2025-01 overseas": {
+     "n": 342,
+     "pos": 2
+    },
+    "2025-02 domestic": {
+     "n": 7108,
+     "pos": 5
+    },
+    "2025-02 overseas": {
+     "n": 475,
+     "pos": 2
+    },
+    "2025-03 domestic": {
+     "n": 8009,
+     "pos": 11
+    },
+    "2025-03 overseas": {
+     "n": 491,
+     "pos": 3
+    },
+    "2025-04 domestic": {
+     "n": 8863,
+     "pos": 28
+    },
+    "2025-04 overseas": {
+     "n": 409,
+     "pos": 4
+    },
+    "2025-05 domestic": {
+     "n": 7830,
+     "pos": 22
+    },
+    "2025-05 overseas": {
+     "n": 473,
+     "pos": 7
+    },
+    "2025-06 domestic": {
+     "n": 6518,
+     "pos": 11
+    },
+    "2025-06 overseas": {
+     "n": 375,
+     "pos": 1
+    }
+   },
+   "window_5y": {
+    "from": "2020-07-01",
+    "to": "2025-06-30",
+    "n": 384205,
+    "pos": 1311,
+    "by_route": {
+     "domestic": 362127,
+     "overseas": 22078
+    }
+   }
+  },
+  "C=2026-06-30": {
+   "window_1y": {
+    "from": "2025-07-01",
+    "to": "2026-06-30",
+    "n": 91048,
+    "pos": 287,
+    "by_route": {
+     "domestic": 86843,
+     "overseas": 4205
+    }
+   },
+   "window_1y_by_month": {
+    "2025-07 domestic": {
+     "n": 7232,
+     "pos": 33
+    },
+    "2025-07 overseas": {
+     "n": 366,
+     "pos": 4
+    },
+    "2025-08 domestic": {
+     "n": 5755,
+     "pos": 36
+    },
+    "2025-08 overseas": {
+     "n": 431,
+     "pos": 1
+    },
+    "2025-09 domestic": {
+     "n": 6858,
+     "pos": 43
+    },
+    "2025-09 overseas": {
+     "n": 331,
+     "pos": 0
+    },
+    "2025-10 domestic": {
+     "n": 6710,
+     "pos": 34
+    },
+    "2025-10 overseas": {
+     "n": 322,
+     "pos": 2
+    },
+    "2025-11 domestic": {
+     "n": 7083,
+     "pos": 17
+    },
+    "2025-11 overseas": {
+     "n": 360,
+     "pos": 3
+    },
+    "2025-12 domestic": {
+     "n": 7559,
+     "pos": 9
+    },
+    "2025-12 overseas": {
+     "n": 381,
+     "pos": 0
+    },
+    "2026-01 domestic": {
+     "n": 6576,
+     "pos": 12
+    },
+    "2026-01 overseas": {
+     "n": 430,
+     "pos": 1
+    },
+    "2026-02 domestic": {
+     "n": 6020,
+     "pos": 8
+    },
+    "2026-02 overseas": {
+     "n": 378,
+     "pos": 3
+    },
+    "2026-03 domestic": {
+     "n": 9059,
+     "pos": 21
+    },
+    "2026-03 overseas": {
+     "n": 479,
+     "pos": 1
+    },
+    "2026-04 domestic": {
+     "n": 9237,
+     "pos": 26
+    },
+    "2026-04 overseas": {
+     "n": 330,
+     "pos": 3
+    },
+    "2026-05 domestic": {
+     "n": 7847,
+     "pos": 15
+    },
+    "2026-05 overseas": {
+     "n": 304,
+     "pos": 3
+    },
+    "2026-06 domestic": {
+     "n": 6907,
+     "pos": 12
+    },
+    "2026-06 overseas": {
+     "n": 93,
+     "pos": 0
+    }
+   },
+   "window_5y": {
+    "from": "2021-07-01",
+    "to": "2026-06-30",
+    "n": 406195,
+    "pos": 1119,
+    "by_route": {
+     "domestic": 384237,
+     "overseas": 21958
+    }
+   }
+  },
+  "package_incomplete_months": [
+   [
+    "overseas",
+    "2026-06"
+   ]
+  ],
+  "note": "C = 2026-06-30 이력 모집단 = 패키지 시료 표(첫 적재분) 중 d ≤ 2026-06-30. 첫 적재 뒤 DB 에 들어온 06-30 이전 검체(3분기 적재분 중 규칙재현 표에 안 든 행 등)와 덜 찬 달의 빠진 검체는 들어가지 않아, 1년 창 칸(hist_logn1y_* 등)이 학습 때(C = 2025-06-30 이전) 분포보다 작게 나올 수 있음. 확정 사항 (2)·(4) 그대로라 동작은 바꾸지 않음"
+ },
+ "pairs": 1139460,
+ "samples": 18991,
+ "C_counts": {
+  "2026-06-30": 732303,
+  "2025-06-30": 407157
+ },
+ "T_range": [
+  "2026-05-02 00:00:00",
+  "2026-09-29 00:00:00"
+ ],
+ "oov_pairs": {
+  "sido": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "sgg": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "p2": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "p3": {
+   "not_in_vocab": 120,
+   "in_vocab_not_seen": 0
+  }
+ },
+ "oov_values_pairs": {
+  "sido": {},
+  "sgg": {},
+  "p2": {},
+  "p3": {
+   "E0347000000000": 120
+  }
+ },
+ "oov_samples_any": 2,
+ "oov_pairs_flag_counts": {
+  "sido": 0,
+  "sgg": 0,
+  "p2": 0,
+  "p3": 120
+ },
+ "pred_md5": "a4919a54d566df1da490208ed33826f1"
+}

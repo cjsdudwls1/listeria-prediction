@@ -1,0 +1,48 @@
+{
+ "arch": "LSTM",
+ "cat_columns": [
+  "sido",
+  "sgg",
+  "p2",
+  "p3"
+ ],
+ "cat_sizes": [
+  18,
+  352,
+  53,
+  222
+ ],
+ "emb_dims": [
+  9,
+  50,
+  27,
+  50
+ ],
+ "oov_index": 0,
+ "dims": {
+  "W": 60,
+  "C": 60,
+  "S": 130
+ },
+ "lr": 0.0005426206745606975,
+ "optimizer": "Adam",
+ "batch_size": 2048,
+ "max_epochs": 20,
+ "patience": 3,
+ "es_fraction": 0.1,
+ "es_unit": "(sgg, d)",
+ "loss": "binary_crossentropy*pos_weight(1.9709695944783967)",
+ "monitor": "es_binary_crossentropy",
+ "restore_best": true,
+ "n_params": 389462,
+ "hparams": {
+  "lr": 0.0005426206745606975,
+  "hidden": 256,
+  "layers": 1,
+  "dropout": 0.07244743604561155,
+  "pos_weight": 1.9709695944783967,
+  "loss": "bce",
+  "focal_gamma": null,
+  "focal_alpha": null
+ }
+}

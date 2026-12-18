@@ -1,0 +1,225 @@
+{
+ "note": "서버 GPU 길: cand 가 13구조 후보 13개 전부를 다시 예측). sec6_calc.py --config 이 파일 --out sec6. '보고 이름'(label) = 후보는 model 묶음 M15c 모델 이름(결합 2개 = '결합(정형 + 시계열)'·'결합(정형 + 시계열 + VAE)'), 단계 판은 model 묶음 M19 단계 이름, 과거 검출률만은 M19b 이름('과거 검출률만(학습 없음)'), 3-0-LSTM 은 단계 표 이름(stage_label)을 따로 둠. combined = 13구조 중 결합 구조(Q1 — t6_candidates_11·f6_by_h_candidates_11 에서 뺌), baseline = 과거 검출률만(Q2 — *_nobase 에서 뺌). cal_edges = model 묶음 M24 경계, code_md5_expected = 최종 판 run_meta code_md5(food2c_20261113) 후보·단계 판의 예측 parquet 은 용량 때문에 이 묶음에 없음(최종 모델 둘만 05_최종모델/…/예측 에 있음) — 다시 만들려면 04_본실험/실행 으로 그 단계를 학습하고 06_사후분석/07_후보13개_평가재예측/cand_predict.py 로 예측한 뒤 이 설정의 경로를 맞출 것. 지금 결과/ 의 표·그림은 그 예측으로 계산한 최종본임.",
+ "code_root": "../../04_본실험/코드",
+ "samples": "../../데이터/results/s0/0-1/apply/samples.parquet",
+ "incomplete": "../../데이터/results/s0/0-1/apply/12_incomplete_months.json",
+ "final": "final",
+ "cal_edges": [
+  0,
+  0.001,
+  0.002,
+  0.005,
+  0.01,
+  0.02,
+  0.05,
+  0.1
+ ],
+ "runs": [
+  {
+   "name": "final",
+   "label": "데이터 갱신 재학습(2차: 13구조 1위 + 식품 갱신)",
+   "role": "final",
+   "format": "pred",
+   "val": {
+    "fold1": "../../05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold1.parquet",
+    "fold2": "../../05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold2.parquet",
+    "fold3": "../../05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold3.parquet"
+   },
+   "test": "../../05_최종모델/개별보고서_3-0-LSTM/예측/pred_refit.parquet",
+   "cv_scores": "../../05_최종모델/개별보고서_3-0-LSTM/cv_scores.json",
+   "test_scores": "../../05_최종모델/개별보고서_3-0-LSTM/test_scores.json"
+  },
+  {
+   "name": "3-0-LSTM",
+   "label": "LSTM",
+   "stage_label": "2차: 13구조 1위(LSTM)",
+   "role": "candidate",
+   "format": "pred",
+   "val": {
+    "fold1": "../../데이터/results/s3/3-0-D/3-0-LSTM/pred_fold1.parquet",
+    "fold2": "../../데이터/results/s3/3-0-D/3-0-LSTM/pred_fold2.parquet",
+    "fold3": "../../데이터/results/s3/3-0-D/3-0-LSTM/pred_fold3.parquet"
+   },
+   "test": "../../데이터/results/s3/3-0-D/3-0-LSTM/pred_refit.parquet",
+   "cv_scores": "../../데이터/results/s3/3-0-D/3-0-LSTM/cv_scores.json",
+   "test_scores": "../../데이터/results/s3/3-0-D/3-0-LSTM/test_scores.json"
+  },
+  {
+   "name": "3-0-CAT",
+   "label": "CatBoost",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-CAT/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-CAT/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-CAT/test_scores.json"
+  },
+  {
+   "name": "3-0-XGB",
+   "label": "XGBoost",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-XGB/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-XGB/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-XGB/test_scores.json"
+  },
+  {
+   "name": "3-0-LGB",
+   "label": "LightGBM",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-LGB/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-LGB/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-LGB/test_scores.json"
+  },
+  {
+   "name": "3-0-RF",
+   "label": "랜덤 포레스트",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-RF/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-RF/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-RF/test_scores.json"
+  },
+  {
+   "name": "3-0-ET",
+   "label": "ExtraTrees",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-ET/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-ET/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-ET/test_scores.json"
+  },
+  {
+   "name": "3-0-LR",
+   "label": "로지스틱 회귀",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-LR/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-T/3-0-LR/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-T/3-0-LR/test_scores.json"
+  },
+  {
+   "name": "3-0-GRU",
+   "label": "GRU",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-GRU/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-GRU/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-GRU/test_scores.json"
+  },
+  {
+   "name": "3-0-TRF",
+   "label": "트랜스포머 인코더",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-TRF/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-TRF/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-TRF/test_scores.json"
+  },
+  {
+   "name": "3-0-LSTMA",
+   "label": "LSTM + attention",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-LSTMA/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-LSTMA/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-LSTMA/test_scores.json"
+  },
+  {
+   "name": "3-0-TCN",
+   "label": "TCN",
+   "role": "candidate",
+   "format": "pred",
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-TCN/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-TCN/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-TCN/test_scores.json"
+  },
+  {
+   "name": "3-0-CMB",
+   "label": "결합(정형 + 시계열)",
+   "role": "candidate",
+   "format": "pred",
+   "combined": true,
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-CMB/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-CMB/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-CMB/test_scores.json"
+  },
+  {
+   "name": "3-0-CMBV",
+   "label": "결합(정형 + 시계열 + VAE)",
+   "role": "candidate",
+   "format": "pred",
+   "combined": true,
+   "test": "../srv/dl/cand/assets/srv/cand/3-0-CMBV/pred_refit.parquet",
+   "cv_scores": "../srv/dl/cand/s3/3-0-D/3-0-CMBV/cv_scores.json",
+   "test_scores": "../srv/dl/cand/s3/3-0-D/3-0-CMBV/test_scores.json"
+  },
+  {
+   "name": "te7a",
+   "label": "과거 검출률만(학습 없음)",
+   "role": "stage",
+   "format": "te7a",
+   "val": "../srv/dl/te7a/s0/0-10/te7a_cv_pred_7-a-5y-ku010-kp010.parquet",
+   "test": "../srv/dl/te7a/s0/0-10/te7a_test_pred_7-a-5y-ku010-kp010.parquet",
+   "te7a_selected": "../srv/dl/te7a/s0/0-10/te7a_selected.json",
+   "test_recorded_csv": {
+    "path": "../srv/dl/te7a/s3/3-0b-best/stage_table_report.csv",
+    "key": "7-a-5y-ku010-kp010"
+   },
+   "baseline": true
+  },
+  {
+   "name": "base1",
+   "label": "1차 베이스라인",
+   "role": "stage",
+   "format": "pred",
+   "val": {
+    "fold1": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/pred_fold1.parquet",
+    "fold2": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/pred_fold2.parquet",
+    "fold3": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/pred_fold3.parquet"
+   },
+   "test": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/pred_refit.parquet",
+   "cv_scores": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/cv_scores.json",
+   "test_scores": "../srv/dl/base1/s1/1-1/1-CAT-W060-sum/test_scores.json"
+  },
+  {
+   "name": "third",
+   "label": "3차: 변수 빼기",
+   "role": "stage",
+   "format": "pred",
+   "val": {
+    "fold1": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/pred_fold1.parquet",
+    "fold2": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/pred_fold2.parquet",
+    "fold3": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/pred_fold3.parquet"
+   },
+   "test": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/pred_refit.parquet",
+   "cv_scores": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/cv_scores.json",
+   "test_scores": "../srv/dl/third/s3/3-0b-best/3-0b-LSTM/test_scores.json"
+  },
+  {
+   "name": "comb_rf_vae",
+   "label": "데이터 갱신: 랜덤 포레스트 + 이상 점수",
+   "role": "stage",
+   "format": "pred",
+   "val": {
+    "fold1": "../srv/dl/comb/s3/3-1-food2/3-1-RF-VAE/pred_fold1.parquet",
+    "fold2": "../srv/dl/comb/s3/3-1-food2/3-1-RF-VAE/pred_fold2.parquet",
+    "fold3": "../srv/dl/comb/s3/3-1-food2/3-1-RF-VAE/pred_fold3.parquet"
+   },
+   "cv_scores": "../srv/dl/comb/s3/3-1-food2/3-1-RF-VAE/cv_scores.json"
+  },
+  {
+   "name": "comb_cat",
+   "label": "데이터 갱신: 결합 스태킹(CatBoost + 이상 점수)",
+   "role": "stage",
+   "format": "pred",
+   "val": {
+    "fold1": "../srv/dl/comb/s3/3-2-food2/3-2-CAT/pred_fold1.parquet",
+    "fold2": "../srv/dl/comb/s3/3-2-food2/3-2-CAT/pred_fold2.parquet",
+    "fold3": "../srv/dl/comb/s3/3-2-food2/3-2-CAT/pred_fold3.parquet"
+   },
+   "cv_scores": "../srv/dl/comb/s3/3-2-food2/3-2-CAT/cv_scores.json",
+   "val_threshold_metrics": false
+  }
+ ]
+}

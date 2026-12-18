@@ -1,0 +1,8 @@
+﻿구분,집계 단위(수준),접미사,국내,해외,변수명
+품목 이력,품목 3단계 전국,p3,적용,적용(국내·해외 전체 시료로 집계),hist_rate5y_p3_k100·hist_rate1y_p3_k100·hist_logn5y_p3·hist_logn1y_p3·hist_unc1y_p3_k100
+지역 이력,시군구 전 품목(해외는 나라 전 품목),sgg,시군구,나라('OV'+alpha-3),hist_rate5y_sgg_k100·hist_rate1y_sgg_k100·hist_logn5y_sgg·hist_logn1y_sgg·hist_unc1y_sgg_k100
+품목×지역 이력,품목 3단계 × 시군구(해외는 나라),u,시군구 × 3단계,나라 × 3단계,hist_rate5y_u_k100·hist_rate1y_u_k100·hist_logn5y_u·hist_logn1y_u·hist_unc1y_u_k100
+WOE 범주,시도(해외는 'OV' 범주 하나),sido,시도,'OV' 범주 하나,woe_sido
+WOE 범주,시군구(해외는 나라),sgg,시군구,나라,woe_sgg
+WOE 범주,품목 2단계 전국,p2,적용,적용,woe_p2
+WOE 범주,품목 3단계 전국,p3,적용,적용,woe_p3

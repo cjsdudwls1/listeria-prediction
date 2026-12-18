@@ -1,0 +1,229 @@
+{
+ "mode": "check",
+ "device": "cuda",
+ "y_cut": "2026-06-30",
+ "missing_units": "stop",
+ "chunk": 0,
+ "resources": {
+  "available_ram_gb": 92.28997802734375,
+  "free_disk_gb": 18.817699432373047,
+  "package_min_available_ram_gb": 15,
+  "used_min_available_ram_gb": null,
+  "min_free_disk_gb": 10
+ },
+ "gpu_mem_frac": 0.4,
+ "inputs_used_md5": {
+  "samples": {
+   "file": "s0/0-1/apply/samples.parquet",
+   "md5": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "run_meta_md5": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "domestic_weather": {
+   "file": "s0/0-4_v2/시군구_일별_기상_0-4_합본.parquet",
+   "md5": "733aba408994f2d420e18831ad87dcff",
+   "run_meta_md5": "733aba408994f2d420e18831ad87dcff",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "overseas_weather": {
+   "file": "해외_나라_일별_기상_1차_q3.parquet",
+   "md5": "934e0a2236b0fbbcb843d86a5e8a59d7",
+   "package_file": "s0/0-4_weather_overseas/해외_나라_일별_기상_1차.parquet",
+   "run_meta_md5": "6d952dcfcd94475f657781d20e568f50",
+   "status": "바꿔 씀(ov_weather_q3.py 로 09-30 까지 늘린 표 — 06-30 까지 패키지 표와 칸마다 같음은 ov_weather_q3_report.json)"
+  },
+  "spi_domestic_obs": {
+   "file": "s0/0-4_spi/SPI_국내_관측_0-4.parquet",
+   "md5": "47b75105feb574aabbe2da227e3e1ace",
+   "run_meta_md5": "47b75105feb574aabbe2da227e3e1ace",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "spi_domestic_fc": {
+   "file": "s0/0-4_spi/SPI_국내_예보_0-4.parquet",
+   "md5": "220c915895f12f1d4bf5aab2286fb4a6",
+   "run_meta_md5": "220c915895f12f1d4bf5aab2286fb4a6",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "spi_overseas": {
+   "file": "SPI_해외_q3.parquet",
+   "md5": "bce878073ce8716dd59cccdd757cfe15",
+   "package_file": "s0/0-4_spi/SPI_해외_0-4.parquet",
+   "run_meta_md5": "54d4ee3407a4ac74039045887bb4b56c",
+   "status": "바꿔 씀(ov_weather_q3.py 로 09-30 까지 늘린 표 — 06-30 까지 패키지 표와 칸마다 같음은 ov_weather_q3_report.json)"
+  },
+  "food_table": {
+   "file": "s0/0-6_static_v2/식품_고정표.parquet",
+   "md5": "aa888a8374b6e20e9e075870a03d6213",
+   "run_meta_md5": "aa888a8374b6e20e9e075870a03d6213",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "livestock": {
+   "file": "s0/0-6_static/축사_L1.parquet",
+   "md5": "bad888b041fb9b6cff4d759c7f282ad7",
+   "run_meta_md5": "bad888b041fb9b6cff4d759c7f282ad7",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "missing_lists": {
+   "file": "s0/0-6_missing/missing_lists.json",
+   "md5": "bab62b3586af0582d345f47becd13a2d",
+   "run_meta_md5": "bab62b3586af0582d345f47becd13a2d",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "soil": {
+   "file": "데이터/데이터셋/식정원_db_토양/시군구_일별_토양.parquet",
+   "md5": "25b219c71d012801fb86e3a2f5178e0e",
+   "run_meta_md5": "25b219c71d012801fb86e3a2f5178e0e",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "global_soil_ph": {
+   "file": "데이터/추출_20261107/global_soil_ph.parquet",
+   "md5": "b13fa749f60f996f0a44fc0070d6fe53",
+   "run_meta_md5": "b13fa749f60f996f0a44fc0070d6fe53",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "eco": {
+   "file": "데이터/데이터셋/외부_지표/친환경_인증비율.parquet",
+   "md5": "9651572282858f5a9a78ceb1ad7d947f",
+   "run_meta_md5": "9651572282858f5a9a78ceb1ad7d947f",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  },
+  "gw": {
+   "file": "데이터/데이터셋/외부_지표/지하수_정기수질검사.parquet",
+   "md5": "85d78fd894f4ffc7cb9273674a59942e",
+   "run_meta_md5": "85d78fd894f4ffc7cb9273674a59942e",
+   "status": "패키지 파일 그대로 — run_meta 와 같음"
+  }
+ },
+ "y_cut_changed": {
+  "package_config": "2025-06-30",
+  "this_run": "2026-06-30",
+  "why": "이력 모집단 끝(확정 사항 2: C = T 직전 06-30 → 3분기 T 는 2026-06-30)"
+ },
+ "chunk_rule": {
+  "chunk": 0,
+  "pred_batch": 8192
+ },
+ "units_missing_in_tables": {
+  "wx": [],
+  "spi_obs": [],
+  "spi_fc": []
+ },
+ "table_gate": {
+  "report": "ov_weather_q3_report.json",
+  "max_E": "2026-06-26",
+  "domestic_tables": {
+   "domestic_weather": {
+    "date_max": "2026-10-13",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 0,
+    "window_nan_cells_nonzero": {}
+   },
+   "spi_domestic_obs": {
+    "date_max": "2026-10-06",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 512,
+    "window_nan_cells_nonzero": {
+     "spi3": 256,
+     "spi6": 256
+    }
+   },
+   "spi_domestic_fc": {
+    "date_max": "2026-10-13",
+    "window": [
+     "2026-03-07",
+     "2026-09-30"
+    ],
+    "window_rows": 53248,
+    "window_nan_cells_total": 0,
+    "window_nan_cells_nonzero": {}
+   }
+  },
+  "stops": []
+ },
+ "history_direct_check": {
+  "columns": [
+   "hist_rate5y_p3_k100",
+   "hist_rate5y_sgg_k100",
+   "hist_rate5y_u_k100",
+   "hist_rate1y_p3_k100",
+   "hist_rate1y_sgg_k100",
+   "hist_rate1y_u_k100",
+   "hist_logn5y_p3",
+   "hist_logn5y_sgg",
+   "hist_logn5y_u",
+   "hist_logn1y_p3",
+   "hist_logn1y_sgg",
+   "hist_logn1y_u",
+   "woe_sido",
+   "woe_sgg",
+   "woe_p2",
+   "woe_p3",
+   "hist_unc1y_p3_k100",
+   "hist_unc1y_sgg_k100",
+   "hist_unc1y_u_k100"
+  ],
+  "tolerance_abs": 1e-06,
+  "by_C": {
+   "2025-06-30": {
+    "pairs": 250,
+    "population_rows": 585102,
+    "raw_mean": {
+     "hist_rate1y_p3_k100": 0.0023762543685734274,
+     "hist_rate1y_sgg_k100": 0.0022382453083992005,
+     "hist_rate1y_u_k100": 0.002251951768994331,
+     "hist_logn1y_p3": 9.013665390014648,
+     "hist_logn1y_sgg": 6.191483974456787,
+     "hist_logn1y_u": 4.6440673828125
+    }
+   }
+  },
+  "h_checked": [
+   1,
+   10,
+   11,
+   30,
+   60
+  ],
+  "cells": 4750,
+  "byte_same_cells": 4750,
+  "max_abs_diff": 0.0,
+  "indicator_mismatch": 0,
+  "pass": true
+ },
+ "pairs": 3000,
+ "max_abs_diff": 2.4274857277073458e-08,
+ "max_rel_diff": 3.8146527789869824e-06,
+ "median_rel_diff": 4.7474748447803227e-07,
+ "rank_corr": 0.9999999999999999,
+ "byte_same_pairs": 1332,
+ "compare_06_sample": null,
+ "oov_pairs": {
+  "sido": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "sgg": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "p2": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  },
+  "p3": {
+   "not_in_vocab": 0,
+   "in_vocab_not_seen": 0
+  }
+ },
+ "pass": true,
+ "criteria": "상대 ≤ 0.001 · 절대 ≤ 0.0001 · 순위 상관 ≥ 0.99999 · 이력 칸 직접 대조 통과",
+ "scope": "공통 경로 회귀 확인 — C = 2025-06-30·E ≤ 06-30·번호표 안 쌍이라 3분기 전용 부분(C = 2026-06-30 이력, 06-30 뒤 해외 기상·SPI, 번호표 밖 → 0)은 거치지 않음(그것은 q3 모드 직접 대조가 맡음)"
+}

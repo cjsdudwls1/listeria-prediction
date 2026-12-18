@@ -1,0 +1,17 @@
+﻿변수명,구분,날마다 계산하는 값,입력,window 요약,결측 규칙,입력 원천,상태
+gr1_mean,"gr1 온도 생장 적합도 γ_T(최종 모델 계산식, 모수: Silva et al., 2020)","γ_T(θ) = (θ−Tmax)(θ−Tmin)² ÷ {(Topt−Tmin)[(Topt−Tmin)(θ−Topt) − (Topt−Tmax)(Topt+Tmin−2θ)]}, Tmin < θ < Tmax 밖 0 (Tmin -1.273·Topt 37.26·Tmax 45.12)",θ,window 60일 평균,"그날 θ 결측 → 그날 결측, 요약은 결측 날 제외하고(값 있는 날 0 이면 결측)",일평균기온,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr1_mean10,,,,최근 10일(E−9 ~ E) 평균,,,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr1_sum,,,,window 합,,,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr1_npos,,,,값 있는 날 중 γ_T(θ) > 0 인 날 수,,,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr2_mu_mean,"gr2 최대 성장 속도 µmax(최종 모델 계산식, 모수: Silva et al., 2020, µopt 0.409: 연구원 자료 비고란 값)","µmax = µopt·γ_T(θ)·γ_pH(pH)·γ_aw(aw), µopt 0.409 - γ_pH = (pH−pHmax)(pH−pHmin) ÷ [(pHopt−pHmin)(pH−pHopt) − (pHopt−pHmax)(pHmin−pH)] (4.303·7.085·9.483), γ_aw = γ_T 와 같은 형태(awmin 0.894·awopt 0.995·awmax 1.00), 범위 밖 0",θ·aw·pH,window 60일 평균,그날 θ·aw·pH 중 하나라도 결측 → 그날 결측(식품 특성 표 결측 품목은 모든 날 결측),일평균기온 + 식품 aw·pH,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr2_mu_mean10,,,,최근 10일(E−9 ~ E) 평균,,,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr2_mu_max,,,,window 최댓값,,,식 확정(학습에 쓴 코드 식) - 출처 표기·주 문구만 연구원 확인 전
+gr2_pscotta_mean,"gr2 성장 확률 P - Scott A 균주(Tienungoon et al., 2000)","logit P = b0 + b1·ln(θ−Tmin) + b2·ln²(θ−Tmin) + b3·ln{1 − exp(0.536(θ−48))} + b4·ln(aw−awmin) + b5·v + b6·v², v = ln{1 − 10의 (pHmin−pH)제곱}, P = 1 ÷ {1 + exp(−logit P)}, 젖산 항 0, 로그 안이 0 이하면 P = 0 (Scott A 계수)",,window 60일 평균,,,확정
+gr2_pscotta_mean10,,,,최근 10일(E−9 ~ E) 평균,,,확정
+gr2_pscotta_max,,,,window 최댓값,,,확정
+gr2_pl5_mean,"gr2 성장 확률 P - L5 균주(Tienungoon et al., 2000)","같은 식, L5 계수",,window 60일 평균,,,확정
+gr2_pl5_mean10,,,,최근 10일(E−9 ~ E) 평균,,,확정
+gr2_pl5_max,,,,window 최댓값,,,확정
+gr3_mean,"gr3 Listeria spp. 검출확률(자연환경 토양 303개 위치, Ivanek et al., 2009)","logit P = -1.79 + 0.13 × (날 t 의 2일 전 강수량, mm), P = 1 ÷ {1 + exp(−logit P)}",날 t 의 2일 전 강수량,window 60일 평균,그날의 2일 전 강수량이 결측 → 그날 결측,일강수량,확정
+gr3_mean10,,,,최근 10일(E−9 ~ E) 평균,,,확정
+gr3_max,,,,window 최댓값,,,확정

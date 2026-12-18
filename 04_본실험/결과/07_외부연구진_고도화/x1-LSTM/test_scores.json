@@ -1,0 +1,149 @@
+{
+ "kind": "test",
+ "permit_stage": "4",
+ "report": {
+  "pr_auc_band_weighted": 0.020519207302408658,
+  "pr_auc_h01_20": 0.020519207302408658,
+  "pr_auc_h21_40": null,
+  "pr_auc_h41_60": null,
+  "pr_auc_pooled": 0.020519207302408658,
+  "pr_auc_by_h": [
+   0.020519207302408658,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "sklearn_default_band_weighted": 0.020176147571959527,
+  "sklearn_default_pooled": 0.020176147571959527,
+  "lift_band_weighted": 6.043106153743225,
+  "lift_pooled": 6.043106153743225,
+  "top_q_capture": {
+   "1": 0.14396887159533073,
+   "5": 0.17509727626459143,
+   "10": 0.27626459143968873,
+   "20": 0.3463035019455253
+  },
+  "n_pairs": 75689,
+  "n_pos": 257,
+  "common_d_band_weighted": 0.029370448810203707,
+  "threshold_metrics": {
+   "threshold": 0.10742231933370992,
+   "recall": 0.7120622568093385,
+   "recall_band_weighted": 0.7120622568093385,
+   "precision": 0.00477221164628263,
+   "f1": 0.009480882810071495,
+   "f2": 0.023238095238095238,
+   "tp": 183,
+   "fn": 74,
+   "fp": 38164,
+   "tn": 37268
+  }
+ },
+ "incomplete": {
+  "months": [
+   [
+    "overseas",
+    "2026-06"
+   ]
+  ],
+  "n_pairs": 0,
+  "n_pos": 0,
+  "counts": [
+   {
+    "src_route": "domestic",
+    "band": "h01_20",
+    "n_pairs": 0,
+    "n_pos": 0
+   },
+   {
+    "src_route": "domestic",
+    "band": "h21_40",
+    "n_pairs": 0,
+    "n_pos": 0
+   },
+   {
+    "src_route": "domestic",
+    "band": "h41_60",
+    "n_pairs": 0,
+    "n_pos": 0
+   },
+   {
+    "src_route": "overseas",
+    "band": "h01_20",
+    "n_pairs": 0,
+    "n_pos": 0
+   },
+   {
+    "src_route": "overseas",
+    "band": "h21_40",
+    "n_pairs": 0,
+    "n_pos": 0
+   },
+   {
+    "src_route": "overseas",
+    "band": "h41_60",
+    "n_pairs": 0,
+    "n_pos": 0
+   }
+  ],
+  "pr_auc_band_weighted": null,
+  "pr_auc_pooled": null
+ },
+ "h_composition_changed": false
+}

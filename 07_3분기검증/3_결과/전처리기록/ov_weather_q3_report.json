@@ -1,0 +1,130 @@
+{
+ "use_end": "2026-09-30",
+ "resources": {
+  "available_ram_gb": 4.422634124755859,
+  "free_disk_gb": 715.6426658630371,
+  "package_min_available_ram_gb": 15,
+  "used_min_available_ram_gb": 3.0,
+  "min_free_disk_gb": 10
+ },
+ "use_end_package": "2026-06-30",
+ "global_weather_info_md5": "fbf7aabd6abbdd781ef44a16250aa9a5",
+ "db_last_day_min_max": [
+  "2026-09-30",
+  "2026-09-30"
+ ],
+ "nations_db_end_before_use_end": [],
+ "overseas_weather_le_package_end": {
+  "rows": [
+   1045551,
+   1045551
+  ],
+  "columns_same": true,
+  "value_diff": {},
+  "identical": true,
+  "within_abs_1e-09": true,
+  "ok": true
+ },
+ "overseas_weather_after_package_end": {
+  "rows": 22908,
+  "nations": 249,
+  "non_null_cells": {
+   "avg_temp": 22908,
+   "max_temp": 22908,
+   "min_temp": 22908,
+   "rain": 22908,
+   "avg_wind": 22908,
+   "max_wind": 22908,
+   "sunshine": 22908,
+   "solar_rad": 22908,
+   "avg_rhm": 22908,
+   "soil_moist": 22908
+  },
+  "nations_all_nan_rain": []
+ },
+ "spi_overseas_le_package_end": {
+  "rows": [
+   1045551,
+   1045551
+  ],
+  "columns_same": true,
+  "value_diff": {
+   "spi3": {
+    "n": 2587,
+    "nan_mismatch": 0,
+    "max_abs": 1.3322676295501878e-13
+   },
+   "spi6": {
+    "n": 1900,
+    "nan_mismatch": 0,
+    "max_abs": 7.571721027943568e-14
+   }
+  },
+  "identical": false,
+  "within_abs_1e-09": true,
+  "ok": true
+ },
+ "spi_overseas_after_package_end": {
+  "rows": 22908,
+  "non_null": {
+   "spi3": 22879,
+   "spi6": 22908
+  }
+ },
+ "domestic_tables_window": {
+  "window": [
+   "2026-03-07",
+   "2026-09-30"
+  ],
+  "domestic_weather": {
+   "date_max": "2026-10-13",
+   "units": 256,
+   "window_rows": 53248,
+   "window_nan_cells": {
+    "avg_temp": 0,
+    "max_temp": 0,
+    "min_temp": 0,
+    "rain": 0,
+    "avg_wind": 0,
+    "max_wind": 0,
+    "sunshine": 0,
+    "solar_rad": 0,
+    "soil_t5": 0,
+    "soil_t10": 0,
+    "soil_t20": 0,
+    "soil_t30": 0,
+    "soil_t_nas": 0,
+    "soil_moist": 0,
+    "no2": 0,
+    "co": 0,
+    "so2": 0,
+    "wind_dir_sin": 0,
+    "wind_dir_cos": 0,
+    "rh": 0,
+    "td": 0
+   }
+  },
+  "spi_domestic_obs": {
+   "date_max": "2026-10-06",
+   "units": 256,
+   "window_rows": 53248,
+   "window_nan_cells": {
+    "spi3": 256,
+    "spi6": 256
+   }
+  },
+  "spi_domestic_fc": {
+   "date_max": "2026-10-13",
+   "units": 256,
+   "window_rows": 53248,
+   "window_nan_cells": {
+    "spi3": 0,
+    "spi6": 0
+   }
+  }
+ },
+ "outputs_md5": {
+  "해외_나라_일별_기상_1차_q3.parquet": "934e0a2236b0fbbcb843d86a5e8a59d7",
+  "SPI_해외_q3.parquet": "bce878073ce8716dd59cccdd757cfe15"
+ }
+}

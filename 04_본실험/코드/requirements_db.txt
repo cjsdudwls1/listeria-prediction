@@ -1,0 +1,4 @@
+# DB 에서 자료를 받는 PC 에만 필요(scripts/s0_db_extract.py)
+psycopg[binary]==3.3.5
+python-dotenv==1.2.3
+pyarrow==25.0.1

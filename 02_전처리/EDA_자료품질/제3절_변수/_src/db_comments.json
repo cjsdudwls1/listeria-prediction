@@ -1,0 +1,1472 @@
+{
+ "api_data_info.kma_asos_daily_info": {
+  "table_comment": null,
+  "columns": [
+   {
+    "name": "stn_id",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "stn_nm",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "meas_date",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "avg_ta",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_ta",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_ta_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "max_ta",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ta_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "sum_rn_dur",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "mi_10_max_rn",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "mi_10_max_rn_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "hr_1_max_rn",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "hr_1_max_rn_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "sum_rn",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ins_ws",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ins_ws_wd",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ins_ws_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "max_ws",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ws_wd",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ws_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "avg_ws",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "hr_24_sum_rws",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ws1",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_td",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_rhm",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_rhm_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "avg_rhm",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_pv",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_pa",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ps",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "max_ps_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "min_ps",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_ps_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "avg_ps",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "ss_dur",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "sum_sshr",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "hr_1_max_icsr_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "hr_1_max_icsr",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "sum_gsr",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "dd_mefs",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "dd_mefs_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "dd_mes",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "dd_mes_hrmt",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "sum_dpth_fhsc",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_tca",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_lmac",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_ts",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "min_tg",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_cm5_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_cm10_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_cm20_tes",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_cm30_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_m05_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_m10_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_m15_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_m30_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "avg_m50_te",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "sum_lrg_ev",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "sum_sml_ev",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "n99_rn",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "sum_fog_dur",
+    "type": "double precision",
+    "comment": null
+   }
+  ]
+ },
+ "api_data_info.nas_agri_weather_daily_info": {
+  "table_comment": "농촌진흥청 국립농업과학원_농업기상 기본 관측데이터 조회",
+  "columns": [
+   {
+    "name": "obsr_spot_code",
+    "type": "character varying(10)",
+    "comment": "관측지점코드"
+   },
+   {
+    "name": "stn_name",
+    "type": "character varying(40)",
+    "comment": "관측지점명"
+   },
+   {
+    "name": "meas_date",
+    "type": "date",
+    "comment": "관측일"
+   },
+   {
+    "name": "temp",
+    "type": "numeric(3,1)",
+    "comment": "기온(℃)"
+   },
+   {
+    "name": "hghst_artmp",
+    "type": "numeric(3,1)",
+    "comment": "최고기온(℃)"
+   },
+   {
+    "name": "lowst_artmp",
+    "type": "numeric(3,1)",
+    "comment": "최저기온(℃)"
+   },
+   {
+    "name": "hum",
+    "type": "numeric(4,1)",
+    "comment": "습도(%)"
+   },
+   {
+    "name": "widdir",
+    "type": "numeric(4,1)",
+    "comment": "풍향"
+   },
+   {
+    "name": "wind",
+    "type": "numeric(3,1)",
+    "comment": "풍속(m/s)"
+   },
+   {
+    "name": "max_wind",
+    "type": "numeric(3,1)",
+    "comment": "최대풍속(m/s)"
+   },
+   {
+    "name": "rn",
+    "type": "numeric(4,1)",
+    "comment": "강수량(mm)"
+   },
+   {
+    "name": "sun_time",
+    "type": "character varying(4)",
+    "comment": "일조시간(MM)"
+   },
+   {
+    "name": "srqty",
+    "type": "numeric(4,1)",
+    "comment": "일사량(MJ/m²)"
+   },
+   {
+    "name": "condens_time",
+    "type": "character varying(4)",
+    "comment": "결로시간(MM)"
+   },
+   {
+    "name": "gr_temp",
+    "type": "numeric(3,1)",
+    "comment": "초상온도(℃)"
+   },
+   {
+    "name": "soil_temp",
+    "type": "numeric(3,1)",
+    "comment": "지중온도(℃)"
+   },
+   {
+    "name": "soil_wt",
+    "type": "numeric(4,1)",
+    "comment": "토양수분보정값(%)"
+   }
+  ]
+ },
+ "api_data_info.keco_airkorea_fine_dust_info": {
+  "table_comment": "한국환경공단_에어코리아_대기오염통계 현황",
+  "columns": [
+   {
+    "name": "station_nm",
+    "type": "character varying(50)",
+    "comment": "측정소명"
+   },
+   {
+    "name": "msur_dt",
+    "type": "date",
+    "comment": "측정일"
+   },
+   {
+    "name": "so2_value",
+    "type": "numeric(4,3)",
+    "comment": "아황산가스 평균농도"
+   },
+   {
+    "name": "co_value",
+    "type": "numeric(4,3)",
+    "comment": "일산화탄소 평균농도"
+   },
+   {
+    "name": "o3_value",
+    "type": "numeric(4,3)",
+    "comment": "오존 평균농도"
+   },
+   {
+    "name": "no2_value",
+    "type": "numeric(4,3)",
+    "comment": "이산화질소 평균농도"
+   },
+   {
+    "name": "pm10_value",
+    "type": "numeric(4,1)",
+    "comment": "미세먼지(PM10) 평균농도"
+   },
+   {
+    "name": "pm25_value",
+    "type": "numeric(4,1)",
+    "comment": "미세먼지(PM25) 평균농도"
+   }
+  ]
+ },
+ "api_data_info.soil_ph_info": {
+  "table_comment": "토양산도 정보",
+  "columns": [
+   {
+    "name": "pnu_cd",
+    "type": "character varying(20)",
+    "comment": "필지고유번호(19 자리), 2026 일부데이터부터 필지코드가 아닌 법정동코드로 변경"
+   },
+   {
+    "name": "any_year",
+    "type": "character(4)",
+    "comment": "시료채취년도"
+   },
+   {
+    "name": "exam_day",
+    "type": "date",
+    "comment": "토양검정일"
+   },
+   {
+    "name": "exam_type",
+    "type": "character varying(2)",
+    "comment": "경지구분코드"
+   },
+   {
+    "name": "pnu_nm",
+    "type": "character varying(150)",
+    "comment": "필지명"
+   },
+   {
+    "name": "acid",
+    "type": "numeric(10,2)",
+    "comment": "산도"
+   },
+   {
+    "name": "vldpha",
+    "type": "numeric(10,2)",
+    "comment": "유효인산"
+   },
+   {
+    "name": "vldsia",
+    "type": "numeric(10,2)",
+    "comment": "유효 규산"
+   },
+   {
+    "name": "om",
+    "type": "numeric(10,2)",
+    "comment": "유기물"
+   },
+   {
+    "name": "posifert_mg",
+    "type": "numeric(10,2)",
+    "comment": "마그네슘"
+   },
+   {
+    "name": "posifert_k",
+    "type": "numeric(10,2)",
+    "comment": "칼륨"
+   },
+   {
+    "name": "posifert_ca",
+    "type": "numeric(10,2)",
+    "comment": "칼슘"
+   },
+   {
+    "name": "elcd",
+    "type": "numeric(10,2)",
+    "comment": "전기전도도"
+   },
+   {
+    "name": "soil_ph_seq",
+    "type": "bigint",
+    "comment": "토양산도 SEQ"
+   },
+   {
+    "name": "legal_dong_code",
+    "type": "character varying(20)",
+    "comment": "법정동코드"
+   },
+   {
+    "name": "legal_dong_nm",
+    "type": "character varying(60)",
+    "comment": "법정동명"
+   }
+  ]
+ },
+ "api_data_info.global_weather_info": {
+  "table_comment": "글로벌_날씨_정보",
+  "columns": [
+   {
+    "name": "alpha_3",
+    "type": "character varying(5)",
+    "comment": "ISO3166 3자리 구분코드"
+   },
+   {
+    "name": "date",
+    "type": "date",
+    "comment": "측정일"
+   },
+   {
+    "name": "sunshine_duration",
+    "type": "numeric",
+    "comment": "일조시간"
+   },
+   {
+    "name": "precipitation_sum",
+    "type": "numeric",
+    "comment": "강수량 합계"
+   },
+   {
+    "name": "wind_speed_max",
+    "type": "numeric",
+    "comment": "최대 풍속"
+   },
+   {
+    "name": "wind_speed_mean",
+    "type": "numeric",
+    "comment": "평균 풍속"
+   },
+   {
+    "name": "temperature_min",
+    "type": "numeric",
+    "comment": "최저 기온"
+   },
+   {
+    "name": "temperature_max",
+    "type": "numeric",
+    "comment": "최대 기온"
+   },
+   {
+    "name": "temperature_mean",
+    "type": "numeric",
+    "comment": "평균 기온"
+   },
+   {
+    "name": "relative_humidity_mean",
+    "type": "numeric",
+    "comment": "평균 상대 습도"
+   },
+   {
+    "name": "shortwave_radiation_sum",
+    "type": "numeric",
+    "comment": "일일 일사랑 합계"
+   },
+   {
+    "name": "soil_moisture_mean",
+    "type": "numeric",
+    "comment": "평균 토양 수분 함량"
+   },
+   {
+    "name": "lat",
+    "type": "numeric",
+    "comment": "인접 측정소 위도"
+   },
+   {
+    "name": "lon",
+    "type": "numeric",
+    "comment": "인접 측정소 경도"
+   },
+   {
+    "name": "country_lat",
+    "type": "numeric",
+    "comment": "국가기준 위도"
+   },
+   {
+    "name": "country_lon",
+    "type": "numeric",
+    "comment": "국가기준 경도"
+   },
+   {
+    "name": "name_ko",
+    "type": "character varying(60)",
+    "comment": "국가명(한글)"
+   }
+  ]
+ },
+ "api_data_info.global_soil_ph": {
+  "table_comment": null,
+  "columns": [
+   {
+    "name": "iso3",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "name_ko",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "nation_code",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "sub_region",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "ph_mean",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "ph_std",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "n_pixels",
+    "type": "double precision",
+    "comment": null
+   }
+  ]
+ },
+ "api_data_info.kma_ground_obs_station_info": {
+  "table_comment": "기상청_지상관측_지점정보",
+  "columns": [
+   {
+    "name": "stn_id",
+    "type": "character varying(4)",
+    "comment": "지점번호"
+   },
+   {
+    "name": "lat",
+    "type": "numeric(11,8)",
+    "comment": "위도"
+   },
+   {
+    "name": "lon",
+    "type": "numeric(11,8)",
+    "comment": "경도"
+   },
+   {
+    "name": "stn_sp",
+    "type": "character varying(6)",
+    "comment": "지점 특성코드"
+   },
+   {
+    "name": "ht",
+    "type": "numeric(5,2)",
+    "comment": "노장 해발고도 (m)"
+   },
+   {
+    "name": "ht_pa",
+    "type": "numeric(5,2)",
+    "comment": "기압계 해발고도 (m)"
+   },
+   {
+    "name": "ht_ta",
+    "type": "numeric(3,2)",
+    "comment": "온도계 지상높이 (m)"
+   },
+   {
+    "name": "ht_wd",
+    "type": "numeric(4,2)",
+    "comment": "풍향/풍속계 지상높이 (m)"
+   },
+   {
+    "name": "ht_rn",
+    "type": "numeric(3,2)",
+    "comment": "우량계 지상높이 (m)"
+   },
+   {
+    "name": "stn_ko",
+    "type": "character varying(20)",
+    "comment": "지점명(한글)"
+   },
+   {
+    "name": "stn_en",
+    "type": "character varying(20)",
+    "comment": "지점명(영문)"
+   },
+   {
+    "name": "stn_ad",
+    "type": "character varying(20)",
+    "comment": "관리관서번호"
+   },
+   {
+    "name": "fct_id",
+    "type": "character varying(10)",
+    "comment": "예보구역코드"
+   },
+   {
+    "name": "legaldong_code",
+    "type": "character varying(11)",
+    "comment": "법정동코드"
+   },
+   {
+    "name": "basin",
+    "type": "character varying(10)",
+    "comment": "수계코드"
+   },
+   {
+    "name": "stn_addr",
+    "type": "character varying(300)",
+    "comment": "법정동주소"
+   },
+   {
+    "name": "reg_dt",
+    "type": "date",
+    "comment": "등록일"
+   },
+   {
+    "name": "chg_dt",
+    "type": "date",
+    "comment": "변경일"
+   },
+   {
+    "name": "use_yn",
+    "type": "character varying(1)",
+    "comment": "현재 운영 여부"
+   },
+   {
+    "name": "oper_start_dt",
+    "type": "date",
+    "comment": "관측 시작일"
+   },
+   {
+    "name": "oper_end_dt",
+    "type": "date",
+    "comment": "관측 종료일"
+   }
+  ]
+ },
+ "api_data_info.nas_agri_weather_obs_station": {
+  "table_comment": "농촌진흥청 국립농업과학원_농업기상 관측지점 상세정보",
+  "columns": [
+   {
+    "name": "obsr_spot_code",
+    "type": "character varying(10)",
+    "comment": "관측지점코드"
+   },
+   {
+    "name": "obsr_spot_nm",
+    "type": "character varying(50)",
+    "comment": "관측지점명"
+   },
+   {
+    "name": "do_se_code",
+    "type": "character varying(3)",
+    "comment": "도구분코드"
+   },
+   {
+    "name": "mgc_code",
+    "type": "character varying(5)",
+    "comment": "관리기관코드"
+   },
+   {
+    "name": "clmt_zone_code",
+    "type": "character varying(3)",
+    "comment": "기후지대코드"
+   },
+   {
+    "name": "comm_mthd_code",
+    "type": "character varying(3)",
+    "comment": "통신방식코드"
+   },
+   {
+    "name": "instl_la",
+    "type": "numeric(16,13)",
+    "comment": "AWS 설치 위도"
+   },
+   {
+    "name": "instl_lo",
+    "type": "numeric(16,13)",
+    "comment": "AWS 설치 경도"
+   },
+   {
+    "name": "instl_al",
+    "type": "numeric(5,1)",
+    "comment": "AWS 설치 고도"
+   },
+   {
+    "name": "instl_adres",
+    "type": "character varying(500)",
+    "comment": "설치주소"
+   },
+   {
+    "name": "obsr_begin_datetm",
+    "type": "date",
+    "comment": "관측시작일"
+   },
+   {
+    "name": "use_yn",
+    "type": "character varying(1)",
+    "comment": null
+   },
+   {
+    "name": "reg_date",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "chg_dt",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "obsr_end_datetm",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "legaldong_code",
+    "type": "character varying(11)",
+    "comment": null
+   }
+  ]
+ },
+ "api_data_info.keco_airkorea_obs_station": {
+  "table_comment": "한국환경공사_에어코리아_측정소_정보",
+  "columns": [
+   {
+    "name": "station_nm",
+    "type": "character varying(50)",
+    "comment": "측정소 명"
+   },
+   {
+    "name": "addr",
+    "type": "character varying(600)",
+    "comment": "측정소 주소"
+   },
+   {
+    "name": "year",
+    "type": "character varying(5)",
+    "comment": "설치년도"
+   },
+   {
+    "name": "mang_name",
+    "type": "character varying(200)",
+    "comment": "측정망"
+   },
+   {
+    "name": "item",
+    "type": "character varying(50)",
+    "comment": "측정항목"
+   },
+   {
+    "name": "dm_x",
+    "type": "numeric(13,10)",
+    "comment": "WGS84 기반 X 좌표"
+   },
+   {
+    "name": "dm_y",
+    "type": "numeric(13,10)",
+    "comment": "WGS84 기반 Y 좌표"
+   },
+   {
+    "name": "year_end",
+    "type": "character varying(5)",
+    "comment": "종료연도"
+   },
+   {
+    "name": "use_yn",
+    "type": "character varying(1)",
+    "comment": null
+   },
+   {
+    "name": "reg_dt",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "chg_dt",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "legaldong_code",
+    "type": "character varying(11)",
+    "comment": null
+   }
+  ]
+ },
+ "api_data_info.kma_sigungu_point": {
+  "table_comment": "시군구 대표 좌표: 시군구 안 측정소(농업기상·에어코리아·ASOS) 좌표의 평균. 예보 수집 대상 좌표",
+  "columns": [
+   {
+    "name": "sigungu_code",
+    "type": "character varying(5)",
+    "comment": null
+   },
+   {
+    "name": "sigungu_nm",
+    "type": "character varying(60)",
+    "comment": null
+   },
+   {
+    "name": "lat",
+    "type": "numeric(6,3)",
+    "comment": null
+   },
+   {
+    "name": "lon",
+    "type": "numeric(7,3)",
+    "comment": null
+   },
+   {
+    "name": "n_points",
+    "type": "integer",
+    "comment": null
+   },
+   {
+    "name": "sources",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "method",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp without time zone",
+    "comment": null
+   }
+  ]
+ },
+ "ba_data.t_aw_cl": {
+  "table_comment": null,
+  "columns": [
+   {
+    "name": "prdlst_cd",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "kor_nm",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "lv",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "aw",
+    "type": "text",
+    "comment": "수분활성도"
+   },
+   {
+    "name": "mc",
+    "type": "text",
+    "comment": "수분함량"
+   },
+   {
+    "name": "ph",
+    "type": "text",
+    "comment": "식품pH"
+   },
+   {
+    "name": "na",
+    "type": "text",
+    "comment": "염도"
+   },
+   {
+    "name": "aflatoxin_aw",
+    "type": "text",
+    "comment": "아플라톡신_수분활성도"
+   },
+   {
+    "name": "aw_source",
+    "type": "text",
+    "comment": null
+   }
+  ]
+ },
+ "ba_data.t_prdlst_cl": {
+  "table_comment": "식품코드",
+  "columns": [
+   {
+    "name": "prdlst_cd",
+    "type": "character varying(20)",
+    "comment": "품목_코드"
+   },
+   {
+    "name": "kor_nm",
+    "type": "character varying(100)",
+    "comment": "한글_명"
+   },
+   {
+    "name": "eng_nm",
+    "type": "text",
+    "comment": "영문_명"
+   },
+   {
+    "name": "ncknm",
+    "type": "text",
+    "comment": "이명"
+   },
+   {
+    "name": "dfn",
+    "type": "text",
+    "comment": "정의"
+   },
+   {
+    "name": "vald_begn_dt",
+    "type": "text",
+    "comment": "유효_개시_일자"
+   },
+   {
+    "name": "vald_end_dt",
+    "type": "text",
+    "comment": "VALD_END_DT"
+   },
+   {
+    "name": "lv",
+    "type": "double precision",
+    "comment": "레벨"
+   },
+   {
+    "name": "attrb_seq",
+    "type": "text",
+    "comment": "속성_일련번호"
+   },
+   {
+    "name": "hrnk_prdlst_cd",
+    "type": "text",
+    "comment": "상위_품목_코드"
+   },
+   {
+    "name": "htrk_prdlst_cd",
+    "type": "text",
+    "comment": "최상위_품목_코드"
+   },
+   {
+    "name": "mxtr_prdlst_yn",
+    "type": "character varying(1)",
+    "comment": "조합_품목_여부"
+   },
+   {
+    "name": "prdlst_yn",
+    "type": "character varying(1)",
+    "comment": "품목_여부"
+   },
+   {
+    "name": "updt_prvns",
+    "type": "text",
+    "comment": "수정_사유"
+   },
+   {
+    "name": "use_yn",
+    "type": "character varying(1)",
+    "comment": "사용_여부"
+   },
+   {
+    "name": "cretr_id",
+    "type": "text",
+    "comment": "생성자_아이디"
+   },
+   {
+    "name": "cret_dtm",
+    "type": "text",
+    "comment": "생성_일시"
+   },
+   {
+    "name": "last_updtr_id",
+    "type": "text",
+    "comment": "최종_수정자_아이디"
+   },
+   {
+    "name": "last_updt_dtm",
+    "type": "text",
+    "comment": "최종_수정_일시"
+   },
+   {
+    "name": "rm",
+    "type": "character varying(1)",
+    "comment": "비고"
+   },
+   {
+    "name": "slfctrl_relm_use_yn",
+    "type": "character varying(1)",
+    "comment": "자율_영역_사용_여부"
+   },
+   {
+    "name": "uncl_prdlst_cd_yn",
+    "type": "character varying(1)",
+    "comment": "미분류_품목_코드_여부"
+   },
+   {
+    "name": "fdgrp_yn",
+    "type": "text",
+    "comment": "식품군_여부"
+   },
+   {
+    "name": "dis_order",
+    "type": "double precision",
+    "comment": "순서"
+   },
+   {
+    "name": "artcl_gun_code",
+    "type": "text",
+    "comment": "식품군코드"
+   },
+   {
+    "name": "chd_smbl_fd_yn",
+    "type": "character varying(1)",
+    "comment": "어린이기호식품여부"
+   },
+   {
+    "name": "fd_applc_gd",
+    "type": "text",
+    "comment": "식품해당여부(고열량,저영양) 안내문구"
+   },
+   {
+    "name": "fd_applc_yn",
+    "type": "character varying(1)",
+    "comment": "식품해당여부(고열량,저영양)"
+   },
+   {
+    "name": "food_hf_ls_cl_cd",
+    "type": "integer",
+    "comment": "식품_건기_축산_분류_코드_FHL1"
+   },
+   {
+    "name": "ntrt_essntl_yn",
+    "type": "character varying(1)",
+    "comment": "영양성분필수여부"
+   }
+  ]
+ },
+ "ba_data_info.korea_region_code": {
+  "table_comment": "법정동_코드",
+  "columns": [
+   {
+    "name": "legal_dong_code",
+    "type": "text",
+    "comment": "법정동_코드"
+   },
+   {
+    "name": "legal_dong_nm",
+    "type": "text",
+    "comment": "법정동_명"
+   },
+   {
+    "name": "molit_use_yn",
+    "type": "text",
+    "comment": "국토교통부_폐지여부"
+   },
+   {
+    "name": "level",
+    "type": "text",
+    "comment": "시군구, 읍면동, 리 지역 단위"
+   },
+   {
+    "name": "kw_query",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "kw_matched_name",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "addr_matched_name",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "lon",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "lat",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "use_at",
+    "type": "text",
+    "comment": null
+   }
+  ]
+ },
+ "ba_data_info.nation_code": {
+  "table_comment": "국가_코드",
+  "columns": [
+   {
+    "name": "name_en",
+    "type": "character varying(100)",
+    "comment": "국가명(영문)"
+   },
+   {
+    "name": "name_ko",
+    "type": "character varying(50)",
+    "comment": "국가명(국문)"
+   },
+   {
+    "name": "synonyms",
+    "type": "character varying(200)",
+    "comment": "이명"
+   },
+   {
+    "name": "alpha_2",
+    "type": "character(2)",
+    "comment": "2자리 국가코드"
+   },
+   {
+    "name": "alpha_3",
+    "type": "character(3)",
+    "comment": "3자리 국가코드"
+   },
+   {
+    "name": "nation_code",
+    "type": "character(3)",
+    "comment": "국가 숫자 코드"
+   },
+   {
+    "name": "iso_3166_2",
+    "type": "character varying(20)",
+    "comment": "하위행정구역 코드"
+   },
+   {
+    "name": "region_en",
+    "type": "character varying(20)",
+    "comment": "지역(영문)"
+   },
+   {
+    "name": "region_ko",
+    "type": "character varying(20)",
+    "comment": "지역(국문)"
+   },
+   {
+    "name": "region_code",
+    "type": "character(3)",
+    "comment": "지역 코드"
+   },
+   {
+    "name": "continent_en",
+    "type": "character varying(20)",
+    "comment": "대륙명(영문)"
+   },
+   {
+    "name": "continent_ko",
+    "type": "character varying(20)",
+    "comment": "대륙명(국문)"
+   },
+   {
+    "name": "sub_region",
+    "type": "character varying(40)",
+    "comment": "세부지역(영문)"
+   },
+   {
+    "name": "sub_region_code",
+    "type": "character(3)",
+    "comment": "세부지역 코드"
+   },
+   {
+    "name": "intermediate_region",
+    "type": "character varying(30)",
+    "comment": "중간지역(영문)"
+   },
+   {
+    "name": "intermediate_region_code",
+    "type": "character(3)",
+    "comment": "중간지역 코드"
+   },
+   {
+    "name": "capital_name",
+    "type": "character varying(100)",
+    "comment": "수도명(영문)"
+   },
+   {
+    "name": "capital_lat",
+    "type": "numeric(10,7)",
+    "comment": "수도 위도"
+   },
+   {
+    "name": "capital_lon",
+    "type": "numeric(10,7)",
+    "comment": "수도 경도"
+   },
+   {
+    "name": "nation_lat",
+    "type": "numeric(10,7)",
+    "comment": "국가 중심 위도"
+   },
+   {
+    "name": "nation_lon",
+    "type": "numeric(10,7)",
+    "comment": "국가 중심 경도"
+   }
+  ]
+ },
+ "staging_data.export_body_listeria": {
+  "table_comment": null,
+  "columns": [
+   {
+    "name": "lims_data_key",
+    "type": "character varying",
+    "comment": null
+   },
+   {
+    "name": "hazard_label",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "judge_result",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "src_route",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "data_source",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "expr_iem_nm",
+    "type": "character varying(200)",
+    "comment": null
+   },
+   {
+    "name": "result_value",
+    "type": "character varying(400)",
+    "comment": null
+   },
+   {
+    "name": "result_value_num",
+    "type": "numeric",
+    "comment": null
+   },
+   {
+    "name": "judge_stdr",
+    "type": "character varying",
+    "comment": null
+   },
+   {
+    "name": "judge_stdr_num",
+    "type": "numeric",
+    "comment": null
+   },
+   {
+    "name": "inspct_instt_code",
+    "type": "character varying(7)",
+    "comment": null
+   },
+   {
+    "name": "prdlst_code",
+    "type": "character varying(20)",
+    "comment": null
+   },
+   {
+    "name": "train_prdlst_code",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "train_prdlst_nm",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "train_prdlst_code_2",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "train_prdlst_nm_2",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "prduct_nm",
+    "type": "character varying(2000)",
+    "comment": null
+   },
+   {
+    "name": "mnfctur_cmpny_nm",
+    "type": "character varying(300)",
+    "comment": null
+   },
+   {
+    "name": "mnfctur_de",
+    "type": "date",
+    "comment": null
+   },
+   {
+    "name": "date_basis",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "addr",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "addr_source",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "legal_dong_code",
+    "type": "text",
+    "comment": null
+   },
+   {
+    "name": "lat",
+    "type": "double precision",
+    "comment": null
+   },
+   {
+    "name": "lon",
+    "type": "double precision",
+    "comment": null
+   }
+  ]
+ }
+}

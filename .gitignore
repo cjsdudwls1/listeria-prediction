@@ -1,0 +1,39 @@
+# 원자료·DB 추출·모델 입력(데이터/ 아래 자료 파일)과 50MB 이상 파일은 올리지 않는다.
+# 용량(GitHub 100MB 제한) + 기관 DB 자료 외부 반출 주의. 원본은 리스테리아.zip, 목록은 제외_파일목록.csv
+데이터/**/*.parquet
+데이터/**/*.csv
+데이터/**/*.zip
+데이터/**/*.npz
+데이터/**/*.pkl
+데이터/**/*.feather
+데이터/**/*.xlsx
+데이터/**/*.xls
+데이터/**/*.npy
+데이터/**/*.h5
+데이터/**/*.pt
+데이터/**/*.joblib
+데이터/**/*.db
+데이터/**/*.sqlite
+데이터/**/*.json
+데이터/**/*.txt
+데이터/**/*.gz
+!데이터/데이터사전/**
+!데이터/데이터_출처표.csv
+
+# 50MB 이상 (데이터/ 밖)
+05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold1.parquet
+05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold2.parquet
+05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold3.parquet
+05_최종모델/개별보고서_3-0-LSTM/예측/pred_refit.parquet
+05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold1.parquet
+05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold2.parquet
+05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold3.parquet
+05_최종모델/연구보고서_5-LSTM-KO/예측/pred_refit.parquet
+06_사후분석/02_재예측대조_SHAP_연구보고서/결과/shap/shap_arrays.npz
+
+# 캐시·임시
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+.env

@@ -1,0 +1,639 @@
+{
+ "stage": "⑥⑦",
+ "first_3_0": "3-0-LSTM",
+ "first_3_0_selection": {
+  "selected": "3-0-LSTM",
+  "ranking": [
+   "3-0-LSTM",
+   "3-0-GRU",
+   "3-0-TRF",
+   "3-0-RF",
+   "3-0-TCN",
+   "3-0-ET",
+   "3-0-CMB",
+   "3-0-LSTMA",
+   "3-0-CMBV",
+   "3-0-CAT",
+   "3-0-LR",
+   "3-0-LGB",
+   "3-0-XGB"
+  ],
+  "cv": {
+   "3-0-LSTM": 0.03354817207877047,
+   "3-0-GRU": 0.03265628689750921,
+   "3-0-TRF": 0.0315059457514282,
+   "3-0-RF": 0.028662411612115694,
+   "3-0-TCN": 0.02854545278800956,
+   "3-0-ET": 0.027736941988268413,
+   "3-0-CMB": 0.025598978619934102,
+   "3-0-LSTMA": 0.02387595726306016,
+   "3-0-CMBV": 0.023116206265837855,
+   "3-0-CAT": 0.020982407166982794,
+   "3-0-LR": 0.020617586163099295,
+   "3-0-LGB": 0.012321550421103562,
+   "3-0-XGB": 0.010399415479521048
+  },
+  "rescored": {},
+  "ranking_rescore": null,
+  "rescore_same_top": null,
+  "alerts": []
+ },
+ "boards_3_0": {
+  "3-0-XGB": {
+   "structure": "XGB",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-XGB",
+   "cv": 0.010399415479521048,
+   "fold": {
+    "fold1": 0.0076305337351953335,
+    "fold2": 0.01599153270239627,
+    "fold3": 0.007576180000971539
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": true
+  },
+  "3-0-LGB": {
+   "structure": "LGB",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-LGB",
+   "cv": 0.012321550421103562,
+   "fold": {
+    "fold1": 0.009787660405201164,
+    "fold2": 0.017444627079864477,
+    "fold3": 0.009732363778245047
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": true
+  },
+  "3-0-CAT": {
+   "structure": "CAT",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-CAT",
+   "cv": 0.020982407166982794,
+   "fold": {
+    "fold1": 0.014320255128059043,
+    "fold2": 0.035769079111820534,
+    "fold3": 0.012857887261068807
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-RF": {
+   "structure": "RF",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-RF",
+   "cv": 0.028662411612115694,
+   "fold": {
+    "fold1": 0.024488352059960257,
+    "fold2": 0.05388862650055502,
+    "fold3": 0.007610256275831798
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": true
+  },
+  "3-0-ET": {
+   "structure": "ET",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-ET",
+   "cv": 0.027736941988268413,
+   "fold": {
+    "fold1": 0.0136983171077029,
+    "fold2": 0.06192375817035558,
+    "fold3": 0.007588750686746764
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": true
+  },
+  "3-0-LR": {
+   "structure": "LR",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-LR",
+   "cv": 0.020617586163099295,
+   "fold": {
+    "fold1": 0.029984332792140286,
+    "fold2": 0.02245873293231612,
+    "fold3": 0.009409692764841474
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-LSTM": {
+   "structure": "LSTM",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "cv": 0.03354817207877047,
+   "fold": {
+    "fold1": 0.028568833495860688,
+    "fold2": 0.06144235577173278,
+    "fold3": 0.010633326968717934
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-GRU": {
+   "structure": "GRU",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-GRU",
+   "cv": 0.03265628689750921,
+   "fold": {
+    "fold1": 0.029461873143628487,
+    "fold2": 0.05782232383794211,
+    "fold3": 0.01068466371095704
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-TRF": {
+   "structure": "TRF",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-TRF",
+   "cv": 0.0315059457514282,
+   "fold": {
+    "fold1": 0.02905676054146576,
+    "fold2": 0.05382694252113753,
+    "fold3": 0.01163413419168131
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-LSTMA": {
+   "structure": "LSTMA",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-LSTMA",
+   "cv": 0.02387595726306016,
+   "fold": {
+    "fold1": 0.03464337669878951,
+    "fold2": 0.026480854550187043,
+    "fold3": 0.010503640540203939
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-TCN": {
+   "structure": "TCN",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-TCN",
+   "cv": 0.02854545278800956,
+   "fold": {
+    "fold1": 0.02957620044149706,
+    "fold2": 0.04407930663349292,
+    "fold3": 0.011980851289038693
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-CMB": {
+   "structure": "CMB",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-CMB",
+   "cv": 0.025598978619934102,
+   "fold": {
+    "fold1": 0.02634224214126342,
+    "fold2": 0.036058387377558836,
+    "fold3": 0.014396306340980053
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  },
+  "3-0-CMBV": {
+   "structure": "CMBV",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-CMBV",
+   "cv": 0.023116206265837855,
+   "fold": {
+    "fold1": 0.025923639344889667,
+    "fold2": 0.030609735107501472,
+    "fold3": 0.012815244345122429
+   },
+   "version": {
+    "include_ids": [
+     "WEATHER",
+     "HIS1",
+     "HIS2",
+     "HIS3",
+     "HIS4",
+     "WX1",
+     "WX2",
+     "WX3",
+     "WX4",
+     "WX5",
+     "WX6",
+     "WX7",
+     "FD1",
+     "SO1",
+     "X1",
+     "X2",
+     "L1"
+    ],
+    "k": 100,
+    "n_ma": 7,
+    "n_ma_dl": 7
+   },
+   "train_count": 4,
+   "many_ties": false
+  }
+ },
+ "tree_rank_3_0": [
+  "3-0-RF",
+  "3-0-ET",
+  "3-0-CAT",
+  "3-0-LR",
+  "3-0-LGB",
+  "3-0-XGB"
+ ],
+ "tree_top3": [
+  "3-0-RF",
+  "3-0-ET",
+  "3-0-CAT"
+ ],
+ "tree_target": "3-0-RF",
+ "current_inputs": {
+  "RF": {
+   "include_ids": [
+    "WEATHER",
+    "HIS1",
+    "HIS2",
+    "HIS3",
+    "HIS4",
+    "WX1",
+    "WX2",
+    "WX3",
+    "WX4",
+    "WX5",
+    "WX6",
+    "WX7",
+    "FD1",
+    "SO1",
+    "X1",
+    "X2",
+    "L1"
+   ],
+   "k": 100,
+   "n_ma": 7,
+   "n_ma_dl": 7
+  },
+  "ET": {
+   "include_ids": [
+    "WEATHER",
+    "HIS1",
+    "HIS2",
+    "HIS3",
+    "HIS4",
+    "WX1",
+    "WX2",
+    "WX3",
+    "WX4",
+    "WX5",
+    "WX6",
+    "WX7",
+    "FD1",
+    "SO1",
+    "X1",
+    "X2",
+    "L1"
+   ],
+   "k": 100,
+   "n_ma": 7,
+   "n_ma_dl": 7
+  },
+  "CAT": {
+   "include_ids": [
+    "WEATHER",
+    "HIS1",
+    "HIS2",
+    "HIS3",
+    "HIS4",
+    "WX1",
+    "WX2",
+    "WX3",
+    "WX4",
+    "WX5",
+    "WX6",
+    "WX7",
+    "FD1",
+    "SO1",
+    "X1",
+    "X2",
+    "L1"
+   ],
+   "k": 100,
+   "n_ma": 7,
+   "n_ma_dl": 7
+  }
+ },
+ "baseline_1": {
+  "name": "1-CAT-W060-sum",
+  "cv": 0.028253970601609165
+ },
+ "candidates": {
+  "x7-D": 0.003802508697194645,
+  "x6-LSTMA": 0.003446214443252606
+ },
+ "ranking": [
+  "x7-D",
+  "x6-LSTMA"
+ ],
+ "top": "x7-D",
+ "judge": {
+  "candidate": "x7-D",
+  "current": "3-0-LSTM",
+  "adopt": false,
+  "rescore": null,
+  "alerts": []
+ },
+ "adopted": false,
+ "current_best_before": "3-0-LSTM",
+ "current_best_after": "3-0-LSTM",
+ "current_best_after_dir": "s3/3-0-D/3-0-LSTM",
+ "replacement_adopted": false,
+ "alerts": [],
+ "utc": "2026-11-09T16:51:11+00:00"
+}

@@ -1,0 +1,22 @@
+﻿약어,의미,식·내용,비고
+gr1·gr2·gr3,생장식 지수(변수군),"gr1 온도 생장 적합도, gr2 µmax·성장 확률, gr3 Listeria spp. 검출확률",
+mu·pscotta·pl5,µmax·Scott A 균주 P·L5 균주 P,gr2 안의 세 식,
+mean·mean10·sum·npos·max,window 요약,60일 평균·최근 10일 평균·합·γ_T > 0 날 수·최댓값,
+rg,생장 범위(range),최적·한계 범위 안 여부와 거리,
+opt·lim·dist·out_lim,최적·한계·거리·한계 밖,,
+tmax·tavg·t·soilt·soilph,최고기온·평균기온·기온·5cm 지중온도·토양 pH,,
+anom7,이동평균 차감(7일),그날 값 − 앞 7일 평균,N = 7
+spi3·spi6,표준강수지수 3·6개월,,
+t3·trange7,앞 3일 평균기온·앞 7일 일교차 평균,,단기 기상
+rain_lag2·rain_mean25·wind_lag2·solar_23,2일 전 강수·앞 25일 평균 강수·2일 전 평균풍속·2·3일 전 일사량 평균,,단기 기상
+rh1·td1,하루 전 상대습도·이슬점,,
+food_aw·food_ph·food_na,식품 수분활성도·pH·염도,품목 3단계 대표값,
+aw_label,수분활성도 값 표기,단일값·중앙·이상·이하·초과·미만·하위중앙·결측,
+soil_ph·soil_om·soil_vldpha,토양 산도·유기물·유효인산,앞 3년 토양검정 중앙값,
+eco_ratio·gw_pass_rate,친환경 인증 면적 비율·지하수 정기수질검사 적합률,최근 5개 자료연도 중 값 있는 해의 평균,
+L1,축사 밀도,10km²당 전체 농장 수,
+__na,결측 표시,그 변수가 결측이면 1,
+ov_struct_na,해외 구조적 결측,해외 행 1·국내 행 0,
+g_div50,예측 시차 g ÷ 50,g = d − E,
+src_route01,국내·해외 0/1,해외 = 1,
+S·E·R·T·d·h·C,"window 시작·끝, 단기 기상 기준점, 예측 기준일, 시료 기준일, 예측 간격, 이력 기준일","T = d − h, E = min(d, T + 10), S = E − 59, R = min(d, E + 1)",

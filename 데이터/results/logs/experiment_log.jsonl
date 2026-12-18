@@ -1,0 +1,2 @@
+{"utc": "2026-11-07T01:41:01+00:00", "pid": 1793328, "event": "cv_scored", "stage": "0-10", "name": "7-a-5y-ku010-kp010", "kind": "7-a 격자", "n_settings": 75, "count_before": 0, "count": 75}
+{"utc": "2026-11-07T01:41:02+00:00", "pid": 1793328, "event": "mlflow_logged", "stage": "0-10", "name": "7-a-5y-ku010-kp010", "run_id": "b1b24c13ca36443baf8cb0a35102f101"}

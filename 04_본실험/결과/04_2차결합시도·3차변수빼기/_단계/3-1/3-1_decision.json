@@ -1,0 +1,298 @@
+{
+ "stage": "3-1",
+ "candidate": "3-1-RF-VAE",
+ "adopted": false,
+ "judge": {
+  "current_before": "3-0-LSTM",
+  "stacking": {
+   "ranking": [
+    "3-1-RF-VAE"
+   ],
+   "cv": {
+    "3-1-RF-VAE": 0.014741646150407538
+   },
+   "top": "3-1-RF-VAE",
+   "against": "3-0-LSTM",
+   "judge": {
+    "candidate": "3-1-RF-VAE",
+    "current": "3-0-LSTM",
+    "adopt": false,
+    "rescore": null,
+    "alerts": []
+   }
+  },
+  "replacement": null,
+  "current_after": "3-0-LSTM"
+ },
+ "tree_target_before_after": {
+  "tree_target": "3-0-RF",
+  "tree_target_cv": 0.028662411612115694,
+  "with_vae": "3-1-RF-VAE",
+  "with_vae_cv": 0.014741646150407538,
+  "tree_target_is_current_best": false
+ },
+ "vae_standalone": {
+  "name": "3-1-VAEt",
+  "cv": 0.014060702641713696,
+  "role": "비교만"
+ },
+ "state_before": {
+  "after_step": "⑥⑦",
+  "current_best": {
+   "name": "3-0-LSTM",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "source": "3-0-LSTM",
+   "cv": 0.03354817207877047,
+   "many_ties": false,
+   "train_count": 4,
+   "kind": "dl",
+   "algorithm": "LSTM",
+   "replacement": false
+  },
+  "tree_target": {
+   "name": "3-0-RF",
+   "algorithm": "RF",
+   "dir": "s3/3-0-T/3-0-RF",
+   "kind": "tree"
+  },
+  "tree_top3": [
+   {
+    "name": "3-0-RF",
+    "algorithm": "RF",
+    "dir": "s3/3-0-T/3-0-RF"
+   },
+   {
+    "name": "3-0-ET",
+    "algorithm": "ET",
+    "dir": "s3/3-0-T/3-0-ET"
+   },
+   {
+    "name": "3-0-CAT",
+    "algorithm": "CAT",
+    "dir": "s3/3-0-T/3-0-CAT"
+   }
+  ],
+  "current_inputs": {
+   "RF": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "ET": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "CAT": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   }
+  },
+  "anomaly_adopted": false,
+  "adopted_3_2": false,
+  "board_3_1": null,
+  "boards_3_2": null,
+  "sources": {
+   "x67_md5": "906a439e3e75b5be7ddb686dfc3c8526"
+  }
+ },
+ "state_after": {
+  "after_step": "3-1",
+  "current_best": {
+   "name": "3-0-LSTM",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "source": "3-0-LSTM",
+   "cv": 0.03354817207877047,
+   "many_ties": false,
+   "train_count": 4,
+   "kind": "dl",
+   "algorithm": "LSTM",
+   "replacement": false
+  },
+  "tree_target": {
+   "name": "3-0-RF",
+   "algorithm": "RF",
+   "dir": "s3/3-0-T/3-0-RF",
+   "kind": "tree"
+  },
+  "tree_top3": [
+   {
+    "name": "3-0-RF",
+    "algorithm": "RF",
+    "dir": "s3/3-0-T/3-0-RF"
+   },
+   {
+    "name": "3-0-ET",
+    "algorithm": "ET",
+    "dir": "s3/3-0-T/3-0-ET"
+   },
+   {
+    "name": "3-0-CAT",
+    "algorithm": "CAT",
+    "dir": "s3/3-0-T/3-0-CAT"
+   }
+  ],
+  "current_inputs": {
+   "RF": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "ET": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "CAT": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   }
+  },
+  "anomaly_adopted": false,
+  "adopted_3_2": false,
+  "board_3_1": {
+   "name": "3-1-RF-VAE",
+   "algorithm": "RF",
+   "dir": "s3/3-1/3-1-RF-VAE",
+   "cv": 0.014741646150407538
+  },
+  "boards_3_2": null
+ },
+ "alerts": [],
+ "code_md5": "a100b81685695e4f399f6b51f98f254a",
+ "utc": "2026-11-09T17:58:04+00:00"
+}

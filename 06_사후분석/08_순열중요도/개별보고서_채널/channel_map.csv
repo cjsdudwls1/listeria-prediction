@@ -1,0 +1,195 @@
+column,channel
+x_seq:avg_temp,기온·열환경
+x_seq:max_temp,기온·열환경
+x_seq:min_temp,기온·열환경
+x_seq:rain,습도·수분환경
+x_seq:avg_wind,바람
+x_seq:max_wind,바람
+x_seq:sunshine,기온·열환경
+x_seq:solar_rad,기온·열환경
+x_seq:soil_t5,토양환경
+x_seq:soil_t10,토양환경
+x_seq:soil_t20,토양환경
+x_seq:soil_t30,토양환경
+x_seq:soil_t_nas,토양환경
+x_seq:soil_moist,습도·수분환경
+x_seq:no2,대기질
+x_seq:co,대기질
+x_seq:so2,대기질
+x_seq:wind_dir_sin,바람
+x_seq:wind_dir_cos,바람
+x_seq:avg_temp_anom7,기온·열환경
+x_seq:max_temp_anom7,기온·열환경
+x_seq:min_temp_anom7,기온·열환경
+x_seq:rain_anom7,습도·수분환경
+x_seq:avg_wind_anom7,바람
+x_seq:max_wind_anom7,바람
+x_seq:sunshine_anom7,기온·열환경
+x_seq:solar_rad_anom7,기온·열환경
+x_seq:soil_t5_anom7,토양환경
+x_seq:soil_t10_anom7,토양환경
+x_seq:soil_t20_anom7,토양환경
+x_seq:soil_t30_anom7,토양환경
+x_seq:soil_t_nas_anom7,토양환경
+x_seq:soil_moist_anom7,습도·수분환경
+x_seq:no2_anom7,대기질
+x_seq:co_anom7,대기질
+x_seq:so2_anom7,대기질
+x_seq:wind_dir_sin_anom7,바람
+x_seq:wind_dir_cos_anom7,바람
+x_seq:spi3,습도·수분환경
+x_seq:spi6,습도·수분환경
+x_seq:avg_temp__na,기온·열환경
+x_seq:max_temp__na,기온·열환경
+x_seq:min_temp__na,기온·열환경
+x_seq:rain__na,습도·수분환경
+x_seq:avg_wind__na,바람
+x_seq:max_wind__na,바람
+x_seq:sunshine__na,기온·열환경
+x_seq:solar_rad__na,기온·열환경
+x_seq:soil_moist__na,습도·수분환경
+x_seq:avg_temp_anom7__na,기온·열환경
+x_seq:max_temp_anom7__na,기온·열환경
+x_seq:min_temp_anom7__na,기온·열환경
+x_seq:rain_anom7__na,습도·수분환경
+x_seq:avg_wind_anom7__na,바람
+x_seq:max_wind_anom7__na,바람
+x_seq:sunshine_anom7__na,기온·열환경
+x_seq:solar_rad_anom7__na,기온·열환경
+x_seq:soil_moist_anom7__na,습도·수분환경
+x_seq:spi3__na,습도·수분환경
+x_seq:spi6__na,습도·수분환경
+x_static:g_div50,계절·예측 시차
+x_static:src_route01,생산 지역·원산국
+x_static:ov_struct_na,생산 지역·원산국
+x_static:t3,기온·열환경
+x_static:trange7,기온·열환경
+x_static:gr1_mean,리스테리아 생장 조건
+x_static:gr1_mean10,리스테리아 생장 조건
+x_static:gr1_sum,리스테리아 생장 조건
+x_static:gr1_npos,리스테리아 생장 조건
+x_static:gr2_mu_mean,리스테리아 생장 조건
+x_static:gr2_mu_mean10,리스테리아 생장 조건
+x_static:gr2_mu_max,리스테리아 생장 조건
+x_static:gr2_pscotta_mean,리스테리아 생장 조건
+x_static:gr2_pscotta_mean10,리스테리아 생장 조건
+x_static:gr2_pscotta_max,리스테리아 생장 조건
+x_static:gr2_pl5_mean,리스테리아 생장 조건
+x_static:gr2_pl5_mean10,리스테리아 생장 조건
+x_static:gr2_pl5_max,리스테리아 생장 조건
+x_static:rg_tmax_opt_mean,리스테리아 생장 조건
+x_static:rg_tmax_opt_mean10,리스테리아 생장 조건
+x_static:rg_tavg_opt_dist_mean,리스테리아 생장 조건
+x_static:rg_tavg_opt_dist_mean10,리스테리아 생장 조건
+x_static:rg_t_out_lim_mean,리스테리아 생장 조건
+x_static:rg_t_out_lim_mean10,리스테리아 생장 조건
+x_static:rain_lag2,습도·수분환경
+x_static:rain_mean25,습도·수분환경
+x_static:gr3_mean,리스테리아 생장 조건
+x_static:gr3_mean10,리스테리아 생장 조건
+x_static:gr3_max,리스테리아 생장 조건
+x_static:wind_lag2,바람
+x_static:solar_23,기온·열환경
+x_static:rg_soilt_opt_mean,리스테리아 생장 조건
+x_static:rg_soilt_opt_mean10,리스테리아 생장 조건
+x_static:rg_soilt_lim_mean,리스테리아 생장 조건
+x_static:rg_soilt_lim_mean10,리스테리아 생장 조건
+x_static:rg_soilt_opt_dist_mean,리스테리아 생장 조건
+x_static:rg_soilt_opt_dist_mean10,리스테리아 생장 조건
+x_static:rh1,습도·수분환경
+x_static:td1,습도·수분환경
+x_static:season_봄,계절·예측 시차
+x_static:season_여름,계절·예측 시차
+x_static:season_가을,계절·예측 시차
+x_static:season_겨울,계절·예측 시차
+x_static:hist_rate5y_p3_k100,검사·검출 이력
+x_static:hist_rate5y_sgg_k100,검사·검출 이력
+x_static:hist_rate5y_u_k100,검사·검출 이력
+x_static:hist_rate1y_p3_k100,검사·검출 이력
+x_static:hist_rate1y_sgg_k100,검사·검출 이력
+x_static:hist_rate1y_u_k100,검사·검출 이력
+x_static:hist_logn5y_p3,검사·검출 이력
+x_static:hist_logn5y_sgg,검사·검출 이력
+x_static:hist_logn5y_u,검사·검출 이력
+x_static:hist_logn1y_p3,검사·검출 이력
+x_static:hist_logn1y_sgg,검사·검출 이력
+x_static:hist_logn1y_u,검사·검출 이력
+x_static:woe_sido,검사·검출 이력
+x_static:woe_sgg,검사·검출 이력
+x_static:woe_p2,검사·검출 이력
+x_static:woe_p3,검사·검출 이력
+x_static:hist_unc1y_p3_k100,검사·검출 이력
+x_static:hist_unc1y_sgg_k100,검사·검출 이력
+x_static:hist_unc1y_u_k100,검사·검출 이력
+x_static:food_aw,식품 분류·품목
+x_static:aw_label_단일값,식품 분류·품목
+x_static:aw_label_중앙,식품 분류·품목
+x_static:aw_label_이상,식품 분류·품목
+x_static:aw_label_이하,식품 분류·품목
+x_static:aw_label_초과,식품 분류·품목
+x_static:aw_label_미만,식품 분류·품목
+x_static:aw_label_하위중앙,식품 분류·품목
+x_static:aw_label_결측,식품 분류·품목
+x_static:food_ph,식품 분류·품목
+x_static:food_na,식품 분류·품목
+x_static:rg_aw_lim,리스테리아 생장 조건
+x_static:rg_aw_opt_dist,리스테리아 생장 조건
+x_static:rg_ph_lim,리스테리아 생장 조건
+x_static:rg_ph_opt_dist,리스테리아 생장 조건
+x_static:soil_ph,토양환경
+x_static:soil_om,토양환경
+x_static:soil_vldpha,토양환경
+x_static:rg_soilph_opt,리스테리아 생장 조건
+x_static:rg_soilph_lim,리스테리아 생장 조건
+x_static:rg_soilph_opt_dist,리스테리아 생장 조건
+x_static:eco_ratio,지역 외부 지표
+x_static:gw_pass_rate,지역 외부 지표
+x_static:L1,지역 외부 지표
+x_static:gr2_mu_mean__na,리스테리아 생장 조건
+x_static:gr2_mu_mean10__na,리스테리아 생장 조건
+x_static:gr2_mu_max__na,리스테리아 생장 조건
+x_static:gr2_pscotta_mean__na,리스테리아 생장 조건
+x_static:gr2_pscotta_mean10__na,리스테리아 생장 조건
+x_static:gr2_pscotta_max__na,리스테리아 생장 조건
+x_static:gr2_pl5_mean__na,리스테리아 생장 조건
+x_static:gr2_pl5_mean10__na,리스테리아 생장 조건
+x_static:gr2_pl5_max__na,리스테리아 생장 조건
+x_static:hist_rate5y_p3_k100__na,검사·검출 이력
+x_static:hist_rate5y_sgg_k100__na,검사·검출 이력
+x_static:hist_rate5y_u_k100__na,검사·검출 이력
+x_static:hist_rate1y_p3_k100__na,검사·검출 이력
+x_static:hist_rate1y_sgg_k100__na,검사·검출 이력
+x_static:hist_rate1y_u_k100__na,검사·검출 이력
+x_static:hist_logn5y_p3__na,검사·검출 이력
+x_static:hist_logn5y_sgg__na,검사·검출 이력
+x_static:hist_logn5y_u__na,검사·검출 이력
+x_static:hist_logn1y_p3__na,검사·검출 이력
+x_static:hist_logn1y_sgg__na,검사·검출 이력
+x_static:hist_logn1y_u__na,검사·검출 이력
+x_static:woe_sido__na,검사·검출 이력
+x_static:woe_sgg__na,검사·검출 이력
+x_static:woe_p2__na,검사·검출 이력
+x_static:woe_p3__na,검사·검출 이력
+x_static:hist_unc1y_p3_k100__na,검사·검출 이력
+x_static:hist_unc1y_sgg_k100__na,검사·검출 이력
+x_static:hist_unc1y_u_k100__na,검사·검출 이력
+x_static:food_aw__na,식품 분류·품목
+x_static:food_ph__na,식품 분류·품목
+x_static:food_na__na,식품 분류·품목
+x_static:rg_aw_lim__na,리스테리아 생장 조건
+x_static:rg_aw_opt_dist__na,리스테리아 생장 조건
+x_static:rg_ph_lim__na,리스테리아 생장 조건
+x_static:rg_ph_opt_dist__na,리스테리아 생장 조건
+x_static:soil_ph__na,토양환경
+x_static:soil_om__na,토양환경
+x_static:soil_vldpha__na,토양환경
+x_static:rg_soilph_opt__na,리스테리아 생장 조건
+x_static:rg_soilph_lim__na,리스테리아 생장 조건
+x_static:rg_soilph_opt_dist__na,리스테리아 생장 조건
+x_static:eco_ratio__na,지역 외부 지표
+x_static:gw_pass_rate__na,지역 외부 지표
+x_static:L1__na,지역 외부 지표
+x_cat:sido,생산 지역·원산국
+x_cat:sgg,생산 지역·원산국
+x_cat:p2,식품 분류·품목
+x_cat:p3,식품 분류·품목

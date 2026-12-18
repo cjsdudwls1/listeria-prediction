@@ -1,0 +1,440 @@
+{
+ "what": "저장 모델 재예측·재채점 대조(재학습 없음)",
+ "started": "2026-11-18T22:22:15",
+ "paths": {
+  "vdir": "<서버 작업 폴더>/results/s3/3-0-D-food2/3-0-LSTM",
+  "code_root": "<서버 작업 폴더>/results/s3/3-0-D-food2/_code",
+  "config": "<서버 작업 폴더>/results/s3/3-0-D-food2/_code/configs/s3_0_D_food2x.json",
+  "inputs_root": "<서버 작업 폴더>/results",
+  "data_root": "<서버 작업 폴더>/data",
+  "out": "<서버 작업 폴더>/report_1118/predict"
+ },
+ "scripts": {
+  "dir": "<서버 작업 폴더>/report_1118/scripts",
+  "md5": {
+   "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+   "shap_run.py": "cc817a33740936e581b97bceeb589a5e",
+   "r1118_common.py": "87f8c9295eb6c456ec235599a253b95d",
+   "run_all.sh": "965077e369945f8ac08cef55eb94d7f6"
+  }
+ },
+ "args": {
+  "splits": [
+   "fold1",
+   "fold2",
+   "fold3",
+   "refit"
+  ],
+  "device": "cuda",
+  "gpu_fraction": 0.4,
+  "min_free_gib": 6.0,
+  "tol": 1e-09,
+  "score_only": false,
+  "resume": true
+ },
+ "run": {
+  "name": "3-0-LSTM",
+  "stage": "3-0",
+  "spec_md5": "0fbc4d9f40b5a0e7626e1610669d6e1d",
+  "code_md5": "441a4e579cbc0867e2986f986e50dadb",
+  "cv_band_weighted_done_json": 0.03192125898879967,
+  "ref_md5": {
+   "cv_scores.json": "829968fa230a5de91ebaeca0cfcb37cf",
+   "test_scores.json": "6e00ad358357845bd4b7efefaae5b154",
+   "h_metrics.csv": "f116865c5f5c4b8b92dabd050b5f0a46"
+  },
+  "model_md5": {
+   "fold1": "a6b3c2fb72df3ba23a524d0f798117f3",
+   "fold2": "38a36c33f9a15fcc02c368e0843fda8c",
+   "fold3": "1679c70fd15fd09222bfbbddd60d3d1b",
+   "refit": "c6052b0f89258659a830093e6740b04f"
+  },
+  "prep_md5": {
+   "fold1": "e187215a5717caeebac974ce6a3c6a87",
+   "fold2": "0afdbe2743c14b99b2b8a3918a548eb0",
+   "fold3": "597f3a82b3a3bd9d527884c1259fd2cf",
+   "refit": "50351a3a7e9f26ffe6c8181496edf79c"
+  },
+  "run_meta_md5": "463861a9bc72fd1889b1bde5d61cb6ba",
+  "report_numbers": {
+   "cv_band_weighted": 0.03192125898879967,
+   "cv_band_weighted_cv_scores": 0.03192125898879967,
+   "test_pr_auc_band_weighted": 0.01807816562068324,
+   "threshold": 0.0018081426114138946
+  },
+  "config_md5": "82fa7d8217afd6352b88230b7b89a6dd"
+ },
+ "inputs_md5": {
+  "n_files": 15,
+  "equal_to_run_meta": true,
+  "files": {
+   "inputs:s0/0-1/apply/samples.parquet": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "inputs:s0/0-4_spi/SPI_국내_관측_0-4.parquet": "47b75105feb574aabbe2da227e3e1ace",
+   "inputs:s0/0-4_spi/SPI_국내_예보_0-4.parquet": "220c915895f12f1d4bf5aab2286fb4a6",
+   "inputs:s0/0-4_spi/SPI_해외_0-4.parquet": "54d4ee3407a4ac74039045887bb4b56c",
+   "inputs:s0/0-4_v2/시군구_일별_기상_0-4_합본.parquet": "733aba408994f2d420e18831ad87dcff",
+   "inputs:s0/0-4_weather_overseas/해외_나라_일별_기상_1차.parquet": "6d952dcfcd94475f657781d20e568f50",
+   "inputs:s0/0-6_missing/missing_lists.json": "bab62b3586af0582d345f47becd13a2d",
+   "inputs:s0/0-6_static/축사_L1.parquet": "bad888b041fb9b6cff4d759c7f282ad7",
+   "inputs:s0/0-6_static_v2/식품_고정표.parquet": "aa888a8374b6e20e9e075870a03d6213",
+   "root:데이터/데이터셋/식정원_db_토양/시군구_일별_토양.parquet": "25b219c71d012801fb86e3a2f5178e0e",
+   "root:데이터/데이터셋/외부_지표/지하수_정기수질검사.parquet": "85d78fd894f4ffc7cb9273674a59942e",
+   "root:데이터/데이터셋/외부_지표/친환경_인증비율.parquet": "9651572282858f5a9a78ceb1ad7d947f",
+   "root:데이터/추출_20261107/global_soil_ph.parquet": "b13fa749f60f996f0a44fc0070d6fe53",
+   "s0/0-1/apply/12_incomplete_months.json": "b354de1d62a3915dfa00a3dcf944fec5",
+   "s0/0-1/apply/samples.parquet": "752a87088d6f3d3e694d1f7d7a5010d8"
+  }
+ },
+ "env": {
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "torch": "2.13.0+cu126",
+  "torch_cuda": "12.6",
+  "cudnn": 91002,
+  "nvidia_driver": "580.159.03",
+  "numpy_from_venv": true,
+  "torch_from_venv": true,
+  "threads_env": {
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8",
+   "OPENBLAS_NUM_THREADS": "8",
+   "NUMEXPR_NUM_THREADS": "8"
+  },
+  "cublas_workspace_config": ":4096:8",
+  "cuda_visible_devices": null
+ },
+ "predict": {
+  "fold1": {
+   "n_pairs": 3765795,
+   "n_pairs_run_meta": 3765795,
+   "device": "cuda:0",
+   "pred_min": 1.4513317893321646e-06,
+   "pred_max": 0.2657101379503066,
+   "pred_mean": 0.004657062656936729,
+   "n_unique_pred": 1586540,
+   "seconds_load": 1.7,
+   "seconds_predict_incl_inputs": 588.4,
+   "seconds_run_meta_eval_inputs_plus_predict": 595.8,
+   "determinism_diff_vs_fit": {},
+   "cuda_num_ooms_during": 0,
+   "cuda_max_memory_reserved_gib": 5.555,
+   "cuda_max_memory_allocated_gib": 2.975,
+   "file": "pred_fold1.parquet",
+   "file_md5": "ab5ea7be68e65ec9cf209d8ead07dcb0",
+   "sig": {
+    "spec_md5": "0fbc4d9f40b5a0e7626e1610669d6e1d",
+    "code_md5": "441a4e579cbc0867e2986f986e50dadb",
+    "model_md5": "a6b3c2fb72df3ba23a524d0f798117f3",
+    "prep_md5": "e187215a5717caeebac974ce6a3c6a87",
+    "seed": 42,
+    "torch_threads": 4,
+    "script_md5": {
+     "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+     "r1118_common.py": "87f8c9295eb6c456ec235599a253b95d"
+    },
+    "device": "cuda",
+    "env": {
+     "torch": "2.13.0+cu126",
+     "torch_cuda": "12.6",
+     "cudnn": 91002,
+     "nvidia_driver": "580.159.03",
+     "numpy": "2.5.3",
+     "pandas": "2.3.3"
+    }
+   },
+   "env": {
+    "torch": "2.13.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 91002,
+    "nvidia_driver": "580.159.03",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3"
+   },
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "fold2": {
+   "n_pairs": 4070067,
+   "n_pairs_run_meta": 4070067,
+   "device": "cuda:0",
+   "pred_min": 3.4593574189116836e-08,
+   "pred_max": 0.23372072504211375,
+   "pred_mean": 0.004709909125638986,
+   "n_unique_pred": 1671220,
+   "seconds_load": 0.0,
+   "seconds_predict_incl_inputs": 623.3,
+   "seconds_run_meta_eval_inputs_plus_predict": 657.2,
+   "determinism_diff_vs_fit": {},
+   "cuda_num_ooms_during": 0,
+   "cuda_max_memory_reserved_gib": 3.053,
+   "cuda_max_memory_allocated_gib": 2.975,
+   "file": "pred_fold2.parquet",
+   "file_md5": "3b1d168cad1a6117c357fe23e6fc01c2",
+   "sig": {
+    "spec_md5": "0fbc4d9f40b5a0e7626e1610669d6e1d",
+    "code_md5": "441a4e579cbc0867e2986f986e50dadb",
+    "model_md5": "38a36c33f9a15fcc02c368e0843fda8c",
+    "prep_md5": "0afdbe2743c14b99b2b8a3918a548eb0",
+    "seed": 42,
+    "torch_threads": 4,
+    "script_md5": {
+     "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+     "r1118_common.py": "87f8c9295eb6c456ec235599a253b95d"
+    },
+    "device": "cuda",
+    "env": {
+     "torch": "2.13.0+cu126",
+     "torch_cuda": "12.6",
+     "cudnn": 91002,
+     "nvidia_driver": "580.159.03",
+     "numpy": "2.5.3",
+     "pandas": "2.3.3"
+    }
+   },
+   "env": {
+    "torch": "2.13.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 91002,
+    "nvidia_driver": "580.159.03",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3"
+   },
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "fold3": {
+   "n_pairs": 4430181,
+   "n_pairs_run_meta": 4430181,
+   "device": "cuda:0",
+   "pred_min": 2.2425017912838083e-08,
+   "pred_max": 0.357189055949015,
+   "pred_mean": 0.0038177311366793423,
+   "n_unique_pred": 1709739,
+   "seconds_load": 0.0,
+   "seconds_predict_incl_inputs": 680.8,
+   "seconds_run_meta_eval_inputs_plus_predict": 691.1,
+   "determinism_diff_vs_fit": {},
+   "cuda_num_ooms_during": 0,
+   "cuda_max_memory_reserved_gib": 3.053,
+   "cuda_max_memory_allocated_gib": 2.975,
+   "file": "pred_fold3.parquet",
+   "file_md5": "2360a6470ca86baba0b255402de6c58c",
+   "sig": {
+    "spec_md5": "0fbc4d9f40b5a0e7626e1610669d6e1d",
+    "code_md5": "441a4e579cbc0867e2986f986e50dadb",
+    "model_md5": "1679c70fd15fd09222bfbbddd60d3d1b",
+    "prep_md5": "597f3a82b3a3bd9d527884c1259fd2cf",
+    "seed": 42,
+    "torch_threads": 4,
+    "script_md5": {
+     "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+     "r1118_common.py": "87f8c9295eb6c456ec235599a253b95d"
+    },
+    "device": "cuda",
+    "env": {
+     "torch": "2.13.0+cu126",
+     "torch_cuda": "12.6",
+     "cudnn": 91002,
+     "nvidia_driver": "580.159.03",
+     "numpy": "2.5.3",
+     "pandas": "2.3.3"
+    }
+   },
+   "env": {
+    "torch": "2.13.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 91002,
+    "nvidia_driver": "580.159.03",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3"
+   },
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "refit": {
+   "n_pairs": 4611605,
+   "n_pairs_run_meta": 4611605,
+   "device": "cuda:0",
+   "pred_min": 1.252009365311562e-09,
+   "pred_max": 0.4797544293434139,
+   "pred_mean": 0.0025879556128844163,
+   "n_unique_pred": 1743746,
+   "seconds_load": 0.0,
+   "seconds_predict_incl_inputs": 702.2,
+   "seconds_run_meta_eval_inputs_plus_predict": 760.2,
+   "determinism_diff_vs_fit": {},
+   "cuda_num_ooms_during": 0,
+   "cuda_max_memory_reserved_gib": 3.053,
+   "cuda_max_memory_allocated_gib": 2.975,
+   "file": "pred_refit.parquet",
+   "file_md5": "3805f20291ba6029c93c1abc5fbf674d",
+   "sig": {
+    "spec_md5": "0fbc4d9f40b5a0e7626e1610669d6e1d",
+    "code_md5": "441a4e579cbc0867e2986f986e50dadb",
+    "model_md5": "c6052b0f89258659a830093e6740b04f",
+    "prep_md5": "50351a3a7e9f26ffe6c8181496edf79c",
+    "seed": 42,
+    "torch_threads": 4,
+    "script_md5": {
+     "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+     "r1118_common.py": "87f8c9295eb6c456ec235599a253b95d"
+    },
+    "device": "cuda",
+    "env": {
+     "torch": "2.13.0+cu126",
+     "torch_cuda": "12.6",
+     "cudnn": 91002,
+     "nvidia_driver": "580.159.03",
+     "numpy": "2.5.3",
+     "pandas": "2.3.3"
+    }
+   },
+   "env": {
+    "torch": "2.13.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 91002,
+    "nvidia_driver": "580.159.03",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3"
+   },
+   "gpu": "NVIDIA A100-PCIE-40GB"
+  }
+ },
+ "gpu": {
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "capability": [
+   8,
+   0
+  ],
+  "free_gib": 39.08,
+  "total_gib": 39.49,
+  "fraction": 0.4,
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true
+ },
+ "context_seconds": 10.3,
+ "pred_files_checked": {
+  "fold1": "끝 표시 서명(판·코드·모델·전처리기·스크립트)·md5 맞음",
+  "fold2": "끝 표시 서명(판·코드·모델·전처리기·스크립트)·md5 맞음",
+  "fold3": "끝 표시 서명(판·코드·모델·전처리기·스크립트)·md5 맞음",
+  "refit": "끝 표시 서명(판·코드·모델·전처리기·스크립트)·md5 맞음"
+ },
+ "test_permit": {
+  "stage": "3-0",
+  "reason": "report_1118 재예측 대조 — 저장 모델로 다시 낸 test 예측의 점수가 판 기록과 같은지(재학습 없음)",
+  "at": "2026-11-18T23:07:40"
+ },
+ "scores": {
+  "pred_files": [
+   "fold1",
+   "fold2",
+   "fold3",
+   "refit"
+  ],
+  "cv_scores": {
+   "text_equal": true,
+   "max_abs_diff": 0.0,
+   "n_numbers": 254,
+   "n_over_tol": 0,
+   "over_tol_head": [],
+   "pass": true
+  },
+  "cv_key_numbers": {
+   "cv_band_weighted": {
+    "기록": 0.03192125898879967,
+    "다시": 0.03192125898879967
+   },
+   "fold_band_weighted": {
+    "fold1": {
+     "기록": 0.02840624241674773,
+     "다시": 0.02840624241674773
+    },
+    "fold2": {
+     "기록": 0.05750178730955605,
+     "다시": 0.05750178730955605
+    },
+    "fold3": {
+     "기록": 0.00985574724009522,
+     "다시": 0.00985574724009522
+    }
+   },
+   "threshold": {
+    "기록": 0.0018081426114138946,
+    "다시": 0.0018081426114138946
+   },
+   "n_pairs": {
+    "기록": 12266043,
+    "다시": 12266043
+   },
+   "n_pos": {
+    "기록": 30359,
+    "다시": 30359
+   }
+  },
+  "test_scores": {
+   "text_equal": true,
+   "max_abs_diff": 0.0,
+   "n_numbers": 100,
+   "n_over_tol": 0,
+   "over_tol_head": [],
+   "pass": true
+  },
+  "test_key_numbers": {
+   "pr_auc_band_weighted": {
+    "기록": 0.01807816562068324,
+    "다시": 0.01807816562068324
+   },
+   "pr_auc_h01_20": {
+    "기록": 0.019742939320967975,
+    "다시": 0.019742939320967975
+   },
+   "pr_auc_h21_40": {
+    "기록": 0.016144530922944125,
+    "다시": 0.016144530922944125
+   },
+   "pr_auc_h41_60": {
+    "기록": 0.016816683416580075,
+    "다시": 0.016816683416580075
+   },
+   "pr_auc_pooled": {
+    "기록": 0.016430197758488044,
+    "다시": 0.016430197758488044
+   },
+   "n_pairs": {
+    "기록": 4609526,
+    "다시": 4609526
+   },
+   "n_pos": {
+    "기록": 14280,
+    "다시": 14280
+   },
+   "incomplete_n_pairs": {
+    "기록": 2079,
+    "다시": 2079
+   }
+  },
+  "h_metrics": {
+   "splits": [
+    "fold1",
+    "fold2",
+    "fold3",
+    "test"
+   ],
+   "rows_old": 240,
+   "rows_new": 240,
+   "rows_old_file": 240,
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "over_tol": [],
+   "text_equal": true,
+   "pass": true
+  }
+ },
+ "checks": {
+  "cv_scores": true,
+  "test_scores": true,
+  "h_metrics": true
+ },
+ "pass": true,
+ "seconds_total": 2800.4,
+ "finished": "2026-11-18T23:08:56"
+}

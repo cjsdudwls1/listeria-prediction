@@ -1,0 +1,18 @@
+ls: cannot access '/dev/shm/_m_db_basis.py': No such file or directory
+n_joined 676150 missing_basis 0
+src_route,date_basis,n,pos
+domestic,제조일,295794,595
+domestic,의뢰일,332772,1249
+overseas,선적일,47052,125
+overseas,의뢰일,446,0
+overseas,제조일,66,0
+domestic,선적일,20,0
+RAW676520 raw_route,date_basis,n
+RAW,domestic,제조일,295903
+RAW,domestic,의뢰일,332966
+RAW,overseas,선적일,47063
+RAW,overseas,의뢰일,446
+RAW,overseas,제조일,133
+RAW,domestic,선적일,9
+d_eq_mnfctur_de 676150 of 676150
+judge_result vs y: [{'judge_result': '불검출', 'y': 0, 'y_count': 674181}, {'judge_result': '검출', 'y': 1, 'y_count': 1969}]

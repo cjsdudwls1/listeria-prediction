@@ -1,0 +1,86 @@
+{
+ "record": {
+  "step": "4",
+  "before": "3-0b-LSTM-end",
+  "parts": [
+   {
+    "kind": "쌓는 후보",
+    "ranking": [
+     "4-a0-LSTM"
+    ],
+    "cv": {
+     "4-a0-LSTM": 0.007737862007771656
+    },
+    "top": "4-a0-LSTM",
+    "against": "3-0b-LSTM-end",
+    "judge": {
+     "candidate": "4-a0-LSTM",
+     "current": "3-0b-LSTM-end",
+     "adopt": false,
+     "rescore": null,
+     "alerts": []
+    },
+    "adopted": false
+   },
+   {
+    "kind": "교체 후보",
+    "ranking": [
+     "x2-NN60"
+    ],
+    "cv": {
+     "x2-NN60": 0.009964993903789228
+    },
+    "top": "x2-NN60",
+    "against": "3-0b-LSTM-end",
+    "judge": {
+     "candidate": "x2-NN60",
+     "current": "3-0b-LSTM-end",
+     "adopt": false,
+     "rescore": null,
+     "alerts": []
+    },
+    "adopted": false
+   }
+  ],
+  "after": "3-0b-LSTM-end",
+  "tree_target_after": "3-0-RF",
+  "utc": "2026-11-10T23:05:08+00:00"
+ },
+ "state_out": "logs/chain_state_4.json",
+ "stage4": {
+  "start_best": {
+   "name": "3-0b-LSTM-end",
+   "kind": "dl",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "replacement": false,
+   "members": [
+    {
+     "name": "3-0-LSTM",
+     "dir": "s3/3-0-D/3-0-LSTM",
+     "anomaly": null,
+     "stack4": null,
+     "row_plan": null,
+     "catenc_k": null
+    }
+   ]
+  },
+  "start_tree_target": {
+   "name": "3-0-RF",
+   "kind": "tree",
+   "dir": "s3/3-0-T/3-0-RF",
+   "replacement": false,
+   "members": [
+    {
+     "name": "3-0-RF",
+     "dir": "s3/3-0-T/3-0-RF",
+     "anomaly": null,
+     "stack4": null,
+     "row_plan": null,
+     "catenc_k": null
+    }
+   ]
+  },
+  "adopted": false,
+  "stage4_first": "4-a0-LSTM"
+ }
+}

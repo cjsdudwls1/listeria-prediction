@@ -1,0 +1,75 @@
+{
+ "cols": [
+  [
+   "pnu_cd",
+   "character varying"
+  ],
+  [
+   "any_year",
+   "character"
+  ],
+  [
+   "exam_day",
+   "date"
+  ],
+  [
+   "exam_type",
+   "character varying"
+  ],
+  [
+   "pnu_nm",
+   "character varying"
+  ],
+  [
+   "acid",
+   "numeric"
+  ],
+  [
+   "vldpha",
+   "numeric"
+  ],
+  [
+   "vldsia",
+   "numeric"
+  ],
+  [
+   "om",
+   "numeric"
+  ],
+  [
+   "posifert_mg",
+   "numeric"
+  ],
+  [
+   "posifert_k",
+   "numeric"
+  ],
+  [
+   "posifert_ca",
+   "numeric"
+  ],
+  [
+   "elcd",
+   "numeric"
+  ],
+  [
+   "soil_ph_seq",
+   "bigint"
+  ],
+  [
+   "legal_dong_code",
+   "character varying"
+  ],
+  [
+   "legal_dong_nm",
+   "character varying"
+  ]
+ ],
+ "comment": "토양산도 정보",
+ "n": 6280656,
+ "range_exam_day": [
+  "2015-01-01",
+  "2026-07-20",
+  0
+ ]
+}

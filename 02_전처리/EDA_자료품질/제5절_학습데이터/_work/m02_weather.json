@@ -1,0 +1,48 @@
+{
+ "SPI": {
+  "spi3": {
+   "dom_obs_rate": 0.006953389652696354,
+   "dom_fc_rate": 0.0,
+   "dom_all_rate": 0.005765556730774555,
+   "dom_nan_obs": 187407,
+   "dom_nan_fc": 0,
+   "ov_rate": 0.00014107028913643458,
+   "dom_samples_with_nan": 86761
+  },
+  "spi6": {
+   "dom_obs_rate": 0.006687582700597891,
+   "dom_fc_rate": 1.9810221678181506e-06,
+   "dom_all_rate": 0.005545495434797189,
+   "dom_nan_obs": 180243,
+   "dom_nan_fc": 11,
+   "ov_rate": 0.0005654343196721942,
+   "dom_samples_with_nan": 79598
+  }
+ },
+ "n_dom": 541743,
+ "n_ov": 43359,
+ "feb29": {
+  "dates": [
+   "2016-02-29",
+   "2020-02-29",
+   "2024-02-29"
+  ],
+  "per_var": 768
+ },
+ "td_override": {
+  "date": "2025-06-14",
+  "raw": 79.7
+ },
+ "spi_zero_rows": 256638,
+ "miss150": {
+  "n_samples": 4,
+  "d": [
+   "2015-05-21"
+  ],
+  "nations": [
+   "OVNZL"
+  ],
+  "n_gap_d116": 0,
+  "ov_weather_first_day": "2015-01-01"
+ }
+}

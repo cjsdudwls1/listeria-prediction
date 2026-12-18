@@ -1,0 +1,81 @@
+{
+ "current": {
+  "name": "3-0-LSTM",
+  "cv": 0.03192125898879967,
+  "cv_round4": 0.0319,
+  "test": 0.01807816562068324,
+  "test_round4": 0.0181
+ },
+ "new": {
+  "name": "3-0-LSTM-tuned",
+  "cv": 0.036121277265029735,
+  "cv_round4": 0.0361,
+  "test": 0.01511161421917877,
+  "test_round4": 0.0151
+ },
+ "val_up": true,
+ "test_same": false,
+ "test_up": false,
+ "case": "val 은 오르나 test 내림",
+ "adopt_as_final": false,
+ "judgement": "지금 최종 유지",
+ "reason": "검증 0.0361 vs 0.0319, test 0.0151 vs 0.0181 — val 은 오르나 test 내림",
+ "rule_adopt": false,
+ "rule_judgement": "지금 최종 유지",
+ "env": {
+  "status": "같음",
+  "hold": false,
+  "problems": [],
+  "notes": [],
+  "t000_check": {
+   "retrained_cv": 0.03192125898879967,
+   "fold_scores": {
+    "fold1": 0.02840624241674773,
+    "fold2": 0.05750178730955605,
+    "fold3": 0.00985574724009522
+   },
+   "target_cv": 0.03192125898879967,
+   "abs_diff": 0.0,
+   "alert": false
+  },
+  "probe_fold1_abs_diff": 0.0,
+  "tol": 0.0001,
+  "message": null
+ },
+ "tune": {
+  "best_trial": "t010",
+  "best_cv": 0.036121277265029735,
+  "t000_cv": 0.03192125898879967,
+  "t000_check": {
+   "retrained_cv": 0.03192125898879967,
+   "fold_scores": {
+    "fold1": 0.02840624241674773,
+    "fold2": 0.05750178730955605,
+    "fold3": 0.00985574724009522
+   },
+   "target_cv": 0.03192125898879967,
+   "abs_diff": 0.0,
+   "alert": false
+  },
+  "params": {
+   "dl": {
+    "batch_size": 2048,
+    "lr": 0.0005426206745606975,
+    "hidden": 256,
+    "layers": 1,
+    "dropout": 0.07244743604561155,
+    "pos_weight": 1.9709695944783967,
+    "loss": "bce"
+   }
+  }
+ },
+ "trial_vs_variant_cv": {
+  "trial": 0.036121277265029735,
+  "variant": 0.036121277265029735,
+  "abs_diff": 0.0
+ },
+ "final_dir": "final/3-0-LSTM-tuned",
+ "final_status": "done",
+ "utc": "2026-11-19T09:19:12+00:00",
+ "script_md5": "6da4cf30539864c1826841e1fedb5833"
+}

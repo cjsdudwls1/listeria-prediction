@@ -1,0 +1,100 @@
+{
+ "what": "학습 자료 Theil's U(검출 | 변수) — 45개 변수(최종 모델 permutation importance 묶음)",
+ "started": "2026-11-25T12:12:43",
+ "paths": {
+  "vdir": "<서버 작업 폴더>/results/s5_6/5-6-T-food2-KO/5-LSTM-KO",
+  "code_root": "<서버 작업 폴더>/results/s5_6/5-6-T-food2-KO/_code",
+  "config": "<서버 작업 폴더>/results/s5_6/5-6-T-food2-KO/_code/configs/s5_6_T_food2_ko.json",
+  "inputs_root": "<서버 작업 폴더>/results",
+  "data_root": "<서버 작업 폴더>/data",
+  "out": "<서버 작업 폴더>/report_1118/assets/prof_shap/theil"
+ },
+ "scripts": {
+  "md5": {
+   "predict_run.py": "904e83d96d5b34d4aea30d751e879c0a",
+   "shap_run.py": "43a55dd4db8c5ba451eb0a15bf97af50",
+   "r1118_common.py": "b0017f013ffdf7d2505e311cbb1f8ada",
+   "theil_run.py": "7879fafc016533142855b88cc40f4e10"
+  }
+ },
+ "run": {
+  "name": "5-LSTM-KO",
+  "stage": "5-6-food2-KO",
+  "spec_md5": "81d64fa0e560972dde56357052c8d1f7",
+  "code_md5": "0a76245c1293a11affe5268cbdba4d2d",
+  "cv_band_weighted_done_json": 0.03466073550603418,
+  "ref_md5": {
+   "cv_scores.json": "d9099e31fb0c9610826eb5960d91a506",
+   "test_scores.json": "ea6b8f142b3b1c13b27481f3da3556bd",
+   "h_metrics.csv": "5bb4bc3a07537c74dae708a7faff7149"
+  },
+  "model_md5": {
+   "fold1": "c8ca3ff2dd0aa3fe32d6647dd5f4a761",
+   "fold2": "2843a6f7f3ad1917ff558df578a584ac",
+   "fold3": "7604a21b9c1ebcedfcde67fc539967da",
+   "refit": "b74523027330d78869f8e9b82059f577"
+  },
+  "prep_md5": {
+   "fold1": "33fd2f24cf08b630a1f98999b68726cc",
+   "fold2": "1eea3e7490dfd007228e061d422d97bb",
+   "fold3": "9003142673e332155e85be21154d2544",
+   "refit": "9c8aa735e7f9d527bd62eedb07a885ed"
+  },
+  "run_meta_md5": "4346bb37503f239d8b915dadf24d29a3",
+  "report_numbers": {
+   "cv_band_weighted": 0.03466073550603418,
+   "cv_band_weighted_cv_scores": 0.03466073550603418,
+   "test_pr_auc_band_weighted": 0.0203771554817208,
+   "threshold": 0.12130972467591292
+  }
+ },
+ "inputs_md5": {
+  "n_files": 15,
+  "equal_to_run_meta": true,
+  "files": {
+   "inputs:s0/0-1/apply/samples.parquet": "752a87088d6f3d3e694d1f7d7a5010d8",
+   "inputs:s0/0-4_spi/SPI_국내_관측_0-4.parquet": "47b75105feb574aabbe2da227e3e1ace",
+   "inputs:s0/0-4_spi/SPI_국내_예보_0-4.parquet": "220c915895f12f1d4bf5aab2286fb4a6",
+   "inputs:s0/0-4_spi/SPI_해외_0-4.parquet": "54d4ee3407a4ac74039045887bb4b56c",
+   "inputs:s0/0-4_v2/시군구_일별_기상_0-4_합본.parquet": "733aba408994f2d420e18831ad87dcff",
+   "inputs:s0/0-4_weather_overseas/해외_나라_일별_기상_1차.parquet": "6d952dcfcd94475f657781d20e568f50",
+   "inputs:s0/0-6_missing/missing_lists.json": "bab62b3586af0582d345f47becd13a2d",
+   "inputs:s0/0-6_static/축사_L1.parquet": "bad888b041fb9b6cff4d759c7f282ad7",
+   "inputs:s0/0-6_static_v2/식품_고정표.parquet": "aa888a8374b6e20e9e075870a03d6213",
+   "root:데이터/데이터셋/식정원_db_토양/시군구_일별_토양.parquet": "25b219c71d012801fb86e3a2f5178e0e",
+   "root:데이터/데이터셋/외부_지표/지하수_정기수질검사.parquet": "85d78fd894f4ffc7cb9273674a59942e",
+   "root:데이터/데이터셋/외부_지표/친환경_인증비율.parquet": "9651572282858f5a9a78ceb1ad7d947f",
+   "root:데이터/추출_20261107/global_soil_ph.parquet": "b13fa749f60f996f0a44fc0070d6fe53",
+   "s0/0-1/apply/12_incomplete_months.json": "b354de1d62a3915dfa00a3dcf944fec5",
+   "s0/0-1/apply/samples.parquet": "752a87088d6f3d3e694d1f7d7a5010d8"
+  }
+ },
+ "data": {
+  "n_rows": 585102,
+  "n_pos": 1682,
+  "pos_rate": 0.002874712443300484,
+  "n_overseas": 43359,
+  "d_min": "2015-05-21",
+  "d_max": "2025-06-30",
+  "h_min": 1,
+  "h_max": 60,
+  "undersampled_refit_rows_for_reference": 8410
+ },
+ "seconds_raw": 150.5,
+ "reference_categorical_u": {
+  "sido": 0.04024954648659667,
+  "sgg": 0.13130438015008386,
+  "p2": 0.10815128813349575,
+  "p3": 0.12623043382624413,
+  "src_route": 0.0001696105214760485,
+  "h": 0.002005736490580952
+ },
+ "entropy_y": 0.019692826326997728,
+ "rules": {
+  "n_bins": 10,
+  "theil": "lst/theil.py theils_u(y, x) — NaN 한 범주",
+  "representative": "칼럼별 U 최댓값과 그 칼럼"
+ },
+ "seconds_total": 179.9,
+ "finished": "2026-11-25T12:15:43"
+}

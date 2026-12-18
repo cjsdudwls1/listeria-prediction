@@ -1,0 +1,33 @@
+{
+ "record": {
+  "step": "5-6",
+  "before": "3-0b-LSTM-end",
+  "parts": [
+   {
+    "kind": "쌓는 후보",
+    "ranking": [
+     "5-LSTM",
+     "6-LSTM"
+    ],
+    "cv": {
+     "5-LSTM": 0.03459757159414746,
+     "6-LSTM": 0.011789936198927176
+    },
+    "top": "5-LSTM",
+    "against": "3-0b-LSTM-end",
+    "judge": {
+     "candidate": "5-LSTM",
+     "current": "3-0b-LSTM-end",
+     "adopt": true,
+     "rescore": null,
+     "alerts": []
+    },
+    "adopted": true
+   }
+  ],
+  "after": "5-LSTM",
+  "tree_target_after": "3-0-RF",
+  "utc": "2026-11-11T00:39:50+00:00"
+ },
+ "state_out": "logs/chain_state_5-6.json"
+}

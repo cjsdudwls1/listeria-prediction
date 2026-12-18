@@ -1,0 +1,232 @@
+{
+ "label": "LSTM",
+ "arch": "LSTM",
+ "member": "3-0-LSTM",
+ "t000": {
+  "cv": 0.03192125898879967,
+  "source": "대상 판 CV(학습 없음)",
+  "params": {}
+ },
+ "t000_check": {
+  "retrained_cv": 0.03192125898879967,
+  "fold_scores": {
+   "fold1": 0.02840624241674773,
+   "fold2": 0.05750178730955605,
+   "fold3": 0.00985574724009522
+  },
+  "target_cv": 0.03192125898879967,
+  "abs_diff": 0.0,
+  "alert": false
+ },
+ "selection": {
+  "adopt": true,
+  "judgement": "채택 후보",
+  "selected": {
+   "event": "trial",
+   "number": 10,
+   "batch": 1,
+   "raw": {
+    "lr": 0.0005426206745606975,
+    "batch_size": 2048,
+    "hidden": 256,
+    "layers": 1,
+    "dropout": 0.07244743604561155,
+    "pos_weight": 1.9709695944783967,
+    "loss": "bce"
+   },
+   "params": {
+    "dl": {
+     "batch_size": 2048,
+     "lr": 0.0005426206745606975,
+     "hidden": 256,
+     "layers": 1,
+     "dropout": 0.07244743604561155,
+     "pos_weight": 1.9709695944783967,
+     "loss": "bce"
+    }
+   },
+   "value": 0.036121277265029735,
+   "result": {
+    "fold_scores": {
+     "fold1": 0.029920303030061893,
+     "fold2": 0.06747520927972335,
+     "fold3": 0.010968319485303964
+    }
+   }
+  },
+  "best_trial": "t010",
+  "best_cv": 0.036121277265029735,
+  "baseline_cv": 0.03192125898879967,
+  "n_trials": 19,
+  "top": [
+   {
+    "trial": "t000",
+    "cv": 0.03192125898879967,
+    "params": "대상 판 설정"
+   },
+   {
+    "trial": "t010",
+    "cv": 0.036121277265029735,
+    "params": {
+     "dl": {
+      "batch_size": 2048,
+      "lr": 0.0005426206745606975,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.07244743604561155,
+      "pos_weight": 1.9709695944783967,
+      "loss": "bce"
+     }
+    }
+   },
+   {
+    "trial": "t013",
+    "cv": 0.03569079038749092,
+    "params": {
+     "dl": {
+      "batch_size": 2048,
+      "lr": 0.0004723946444222622,
+      "hidden": 128,
+      "layers": 1,
+      "dropout": 0.20183762094869795,
+      "pos_weight": 1.251599928101192,
+      "loss": "bce"
+     }
+    }
+   },
+   {
+    "trial": "t015",
+    "cv": 0.03553163773665147,
+    "params": {
+     "dl": {
+      "batch_size": 2048,
+      "lr": 0.0006230686818313687,
+      "hidden": 128,
+      "layers": 1,
+      "dropout": 0.17970906277452267,
+      "pos_weight": 1.0161742125461732,
+      "loss": "bce"
+     }
+    }
+   },
+   {
+    "trial": "t019",
+    "cv": 0.034979026996633196,
+    "params": {
+     "dl": {
+      "batch_size": 2048,
+      "lr": 0.0004411986740535278,
+      "hidden": 64,
+      "layers": 1,
+      "dropout": 0.0230109594019021,
+      "pos_weight": 1.1507176756372361,
+      "loss": "bce"
+     }
+    }
+   },
+   {
+    "trial": "t014",
+    "cv": 0.034127566190786676,
+    "params": {
+     "dl": {
+      "batch_size": 2048,
+      "lr": 0.0002490164091006906,
+      "hidden": 128,
+      "layers": 1,
+      "dropout": 0.3199195111018118,
+      "pos_weight": 1.6763478861420702,
+      "loss": "bce"
+     }
+    }
+   }
+  ]
+ },
+ "adopt": true,
+ "params": {
+  "dl": {
+   "batch_size": 2048,
+   "lr": 0.0005426206745606975,
+   "hidden": 256,
+   "layers": 1,
+   "dropout": 0.07244743604561155,
+   "pos_weight": 1.9709695944783967,
+   "loss": "bce"
+  }
+ },
+ "seed": 42,
+ "batches": [
+  10,
+  3,
+  3,
+  3
+ ],
+ "space": {
+  "lr": {
+   "kind": "float",
+   "low": 0.0001,
+   "high": 0.003,
+   "log": true
+  },
+  "batch_size": {
+   "kind": "categorical",
+   "choices": [
+    256,
+    512,
+    1024,
+    2048
+   ]
+  },
+  "hidden": {
+   "kind": "categorical",
+   "choices": [
+    32,
+    64,
+    128,
+    256
+   ]
+  },
+  "layers": {
+   "kind": "int",
+   "low": 1,
+   "high": 2,
+   "log": false
+  },
+  "dropout": {
+   "kind": "float",
+   "low": 0.0,
+   "high": 0.5,
+   "log": false
+  },
+  "pos_weight": {
+   "kind": "float",
+   "low": 1.0,
+   "high": 4.0,
+   "log": true
+  },
+  "loss": {
+   "kind": "categorical",
+   "choices": [
+    "bce",
+    "focal"
+   ]
+  },
+  "focal_gamma": {
+   "kind": "categorical",
+   "choices": [
+    1,
+    2
+   ],
+   "when": "loss == focal"
+  },
+  "focal_alpha": {
+   "kind": "categorical",
+   "choices": [
+    0.25,
+    0.75
+   ],
+   "when": "loss == focal"
+  }
+ },
+ "n_trials_total": 20,
+ "utc": "2026-11-19T08:11:13+00:00"
+}

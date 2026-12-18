@@ -1,0 +1,20 @@
+n_joined 676150 missing_basis 0
+part,src_route,date_basis,n,pos
+train,domestic,선적일,17,0
+train,domestic,의뢰일,279357,1040
+train,domestic,제조일,262369,538
+train,overseas,선적일,42873,104
+train,overseas,의뢰일,426,0
+train,overseas,제조일,60,0
+eval,domestic,선적일,3,0
+eval,domestic,의뢰일,53289,209
+eval,domestic,제조일,33251,57
+eval,overseas,선적일,4171,21
+eval,overseas,의뢰일,20,0
+eval,overseas,제조일,6,0
+all,domestic,선적일,20,0
+all,domestic,의뢰일,332772,1249
+all,domestic,제조일,295794,595
+all,overseas,선적일,47052,125
+all,overseas,의뢰일,446,0
+all,overseas,제조일,66,0

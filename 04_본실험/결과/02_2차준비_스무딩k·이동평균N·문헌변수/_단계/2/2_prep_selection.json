@@ -1,0 +1,76 @@
+{
+ "W": 60,
+ "W_DL": 60,
+ "tree_mode": "sum",
+ "A": "CAT",
+ "A_variant": "1-CAT-W060-sum",
+ "baseline_1": "1-CAT-W060-sum",
+ "decision_1_3_md5": "d2a9d317ba4c4b2806581cb84b2870ef",
+ "base_2_0": "2-0-CAT",
+ "k": 100,
+ "k_variant": "2-1-k100",
+ "select_2-1": {
+  "selected": "2-1-k100",
+  "ranking": [
+   "2-1-k100",
+   "2-1-k030",
+   "2-1-k050",
+   "2-1-k200",
+   "2-1-k010"
+  ],
+  "cv": {
+   "2-1-k100": 0.029235406138101105,
+   "2-1-k030": 0.027220516953096626,
+   "2-1-k050": 0.026571668154286285,
+   "2-1-k200": 0.025459967049831136,
+   "2-1-k010": 0.024772981673654323
+  },
+  "rescored": {},
+  "ranking_rescore": null,
+  "rescore_same_top": null,
+  "alerts": []
+ },
+ "n_ma": 7,
+ "n_ma_variant": "2-1b-T-N07",
+ "select_2-1b-T": {
+  "selected": "2-1b-T-N07",
+  "ranking": [
+   "2-1b-T-N07",
+   "2-1b-T-N05",
+   "2-1b-T-N30",
+   "2-1b-T-N15"
+  ],
+  "cv": {
+   "2-1b-T-N07": 0.027342160463701446,
+   "2-1b-T-N05": 0.0253792826317169,
+   "2-1b-T-N30": 0.020771310532367127,
+   "2-1b-T-N15": 0.017715195927498064
+  },
+  "rescored": {},
+  "ranking_rescore": null,
+  "rescore_same_top": null,
+  "alerts": []
+ },
+ "n_ma_dl": 7,
+ "n_ma_dl_variant": "2-1b-L-N07",
+ "select_2-1b-L": {
+  "selected": "2-1b-L-N07",
+  "ranking": [
+   "2-1b-L-N07",
+   "2-1b-L-N05",
+   "2-1b-L-N15",
+   "2-1b-L-N30"
+  ],
+  "cv": {
+   "2-1b-L-N07": 0.02789487029176343,
+   "2-1b-L-N05": 0.024124132786282018,
+   "2-1b-L-N15": 0.023580008754296552,
+   "2-1b-L-N30": 0.020420664330527406
+  },
+  "rescored": {},
+  "ranking_rescore": null,
+  "rescore_same_top": null,
+  "alerts": []
+ },
+ "alerts": []
+}

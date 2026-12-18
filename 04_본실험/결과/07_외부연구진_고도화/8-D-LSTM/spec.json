@@ -1,0 +1,61 @@
+{
+ "name": "8-D-LSTM",
+ "stage": "8",
+ "order": "2차",
+ "kind": "dl",
+ "algorithm": "LSTM",
+ "W": 60,
+ "mode": null,
+ "input_set": "8-D-LSTM-입력",
+ "role": "후보",
+ "train_count": 4,
+ "params": {
+  "dl": {
+   "batch_size": 256,
+   "lr": 0.00045061531466840247,
+   "hidden": 256,
+   "layers": 1,
+   "dropout": 0.3147139198976603,
+   "pos_weight": 2.2643328965302136,
+   "loss": "bce"
+  }
+ },
+ "judgement": null,
+ "base_variant": "5-LSTM",
+ "extra": {
+  "version": {
+   "include_ids": [
+    "WEATHER",
+    "HIS1",
+    "HIS2",
+    "HIS3",
+    "HIS4",
+    "WX1",
+    "WX2",
+    "WX3",
+    "WX4",
+    "WX5",
+    "WX6",
+    "WX7",
+    "FD1",
+    "SO1",
+    "X1",
+    "X2",
+    "L1"
+   ],
+   "k": 100,
+   "n_ma": 7,
+   "n_ma_dl": 7
+  },
+  "s4": {
+   "row_plan": {
+    "steps": [
+     "hon5"
+    ],
+    "rep": "own",
+    "sel_dir": "s5_6/sel-hon5"
+   },
+   "model_seed": 0
+  }
+ }
+}

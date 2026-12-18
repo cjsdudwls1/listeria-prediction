@@ -1,0 +1,381 @@
+{
+ "stage": "3-3",
+ "candidate": "3-3-T3",
+ "adopted": false,
+ "judge": {
+  "current_before": "3-0-LSTM",
+  "stacking": {
+   "ranking": [
+    "3-3-T3"
+   ],
+   "cv": {
+    "3-3-T3": 0.031725121885499336
+   },
+   "top": "3-3-T3",
+   "against": "3-0-LSTM",
+   "judge": {
+    "candidate": "3-3-T3",
+    "current": "3-0-LSTM",
+    "adopt": false,
+    "rescore": null,
+    "alerts": []
+   }
+  },
+  "replacement": null,
+  "current_after": "3-0-LSTM"
+ },
+ "pct_cv_band_weighted": 0.035047600759474426,
+ "members": [
+  {
+   "algorithm": "RF",
+   "name": "3-3-RF",
+   "source": "3-0-RF",
+   "pred_dir": "s3/3-0-T/3-0-RF"
+  },
+  {
+   "algorithm": "ET",
+   "name": "3-3-ET",
+   "source": "3-0-ET",
+   "pred_dir": "s3/3-0-T/3-0-ET"
+  },
+  {
+   "algorithm": "CAT",
+   "name": "3-3-CAT",
+   "source": "3-0-CAT",
+   "pred_dir": "s3/3-0-T/3-0-CAT"
+  }
+ ],
+ "state_before": {
+  "after_step": "3-2",
+  "current_best": {
+   "name": "3-0-LSTM",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "source": "3-0-LSTM",
+   "cv": 0.03354817207877047,
+   "many_ties": false,
+   "train_count": 4,
+   "kind": "dl",
+   "algorithm": "LSTM",
+   "replacement": false
+  },
+  "tree_target": {
+   "name": "3-0-RF",
+   "algorithm": "RF",
+   "dir": "s3/3-0-T/3-0-RF",
+   "kind": "tree"
+  },
+  "tree_top3": [
+   {
+    "name": "3-0-RF",
+    "algorithm": "RF",
+    "dir": "s3/3-0-T/3-0-RF"
+   },
+   {
+    "name": "3-0-ET",
+    "algorithm": "ET",
+    "dir": "s3/3-0-T/3-0-ET"
+   },
+   {
+    "name": "3-0-CAT",
+    "algorithm": "CAT",
+    "dir": "s3/3-0-T/3-0-CAT"
+   }
+  ],
+  "current_inputs": {
+   "RF": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "ET": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "CAT": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   }
+  },
+  "anomaly_adopted": false,
+  "adopted_3_2": false,
+  "board_3_1": {
+   "name": "3-1-RF-VAE",
+   "algorithm": "RF",
+   "dir": "s3/3-1/3-1-RF-VAE",
+   "cv": 0.014741646150407538
+  },
+  "boards_3_2": {
+   "RF": {
+    "name": "3-2-RF",
+    "pred_dir": "s3/3-1/3-1-RF-VAE",
+    "reused_from": "3-1-RF-VAE",
+    "end_name": "3-0-RF",
+    "cv": 0.014741646150407538
+   },
+   "ET": {
+    "name": "3-2-ET",
+    "pred_dir": "s3/3-2/3-2-ET",
+    "reused_from": null,
+    "end_name": "3-0-ET",
+    "cv": 0.025396723451730052
+   },
+   "CAT": {
+    "name": "3-2-CAT",
+    "pred_dir": "s3/3-2/3-2-CAT",
+    "reused_from": null,
+    "end_name": "3-0-CAT",
+    "cv": 0.0312890214498194
+   }
+  },
+  "sources": {
+   "3-2_md5": "2ab10e61ce47c6375fd114f6eecea9af"
+  }
+ },
+ "state_after": {
+  "after_step": "3-3",
+  "current_best": {
+   "name": "3-0-LSTM",
+   "dir": "s3/3-0-D/3-0-LSTM",
+   "source": "3-0-LSTM",
+   "cv": 0.03354817207877047,
+   "many_ties": false,
+   "train_count": 4,
+   "kind": "dl",
+   "algorithm": "LSTM",
+   "replacement": false
+  },
+  "tree_target": {
+   "name": "3-0-RF",
+   "algorithm": "RF",
+   "dir": "s3/3-0-T/3-0-RF",
+   "kind": "tree"
+  },
+  "tree_top3": [
+   {
+    "name": "3-0-RF",
+    "algorithm": "RF",
+    "dir": "s3/3-0-T/3-0-RF"
+   },
+   {
+    "name": "3-0-ET",
+    "algorithm": "ET",
+    "dir": "s3/3-0-T/3-0-ET"
+   },
+   {
+    "name": "3-0-CAT",
+    "algorithm": "CAT",
+    "dir": "s3/3-0-T/3-0-CAT"
+   }
+  ],
+  "current_inputs": {
+   "RF": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "ET": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   },
+   "CAT": {
+    "version": {
+     "include_ids": [
+      "WEATHER",
+      "HIS1",
+      "HIS2",
+      "HIS3",
+      "HIS4",
+      "WX1",
+      "WX2",
+      "WX3",
+      "WX4",
+      "WX5",
+      "WX6",
+      "WX7",
+      "FD1",
+      "SO1",
+      "X1",
+      "X2",
+      "L1"
+     ],
+     "k": 100,
+     "n_ma": 7,
+     "n_ma_dl": 7
+    },
+    "anomaly": false
+   }
+  },
+  "anomaly_adopted": false,
+  "adopted_3_2": false,
+  "board_3_1": {
+   "name": "3-1-RF-VAE",
+   "algorithm": "RF",
+   "dir": "s3/3-1/3-1-RF-VAE",
+   "cv": 0.014741646150407538
+  },
+  "boards_3_2": {
+   "RF": {
+    "name": "3-2-RF",
+    "pred_dir": "s3/3-1/3-1-RF-VAE",
+    "reused_from": "3-1-RF-VAE",
+    "end_name": "3-0-RF",
+    "cv": 0.014741646150407538
+   },
+   "ET": {
+    "name": "3-2-ET",
+    "pred_dir": "s3/3-2/3-2-ET",
+    "reused_from": null,
+    "end_name": "3-0-ET",
+    "cv": 0.025396723451730052
+   },
+   "CAT": {
+    "name": "3-2-CAT",
+    "pred_dir": "s3/3-2/3-2-CAT",
+    "reused_from": null,
+    "end_name": "3-0-CAT",
+    "cv": 0.0312890214498194
+   }
+  },
+  "board_3_3": {
+   "name": "3-3-T3",
+   "dir": "s3/3-3/3-3-T3",
+   "cv": 0.031725121885499336,
+   "members": [
+    {
+     "algorithm": "RF",
+     "name": "3-3-RF",
+     "source": "3-0-RF",
+     "pred_dir": "s3/3-0-T/3-0-RF"
+    },
+    {
+     "algorithm": "ET",
+     "name": "3-3-ET",
+     "source": "3-0-ET",
+     "pred_dir": "s3/3-0-T/3-0-ET"
+    },
+    {
+     "algorithm": "CAT",
+     "name": "3-3-CAT",
+     "source": "3-0-CAT",
+     "pred_dir": "s3/3-0-T/3-0-CAT"
+    }
+   ]
+  }
+ },
+ "alerts": [],
+ "code_md5": "a100b81685695e4f399f6b51f98f254a",
+ "utc": "2026-11-09T20:30:38+00:00"
+}

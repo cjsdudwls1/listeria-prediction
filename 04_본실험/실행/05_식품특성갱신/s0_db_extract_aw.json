@@ -1,0 +1,14 @@
+{
+ "env_file": ".env",
+ "chunk_rows": 100000,
+ "statement_timeout_ms": 600000,
+ "tables": [
+  {
+   "name": "t_aw_cl",
+   "table": "ba_data.t_aw_cl",
+   "columns": null,
+   "where": null,
+   "plan": "식품 고정표 원천(부록 A-4) — 2026-11-12 DB 갱신분 다시 받기"
+  }
+ ]
+}

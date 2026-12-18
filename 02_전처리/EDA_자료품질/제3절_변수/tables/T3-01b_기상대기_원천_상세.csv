@@ -1,0 +1,22 @@
+﻿변수명,국내 원천(기본),국내 원천(기본 값이 빈 날 쓰는 원천),2월 29일 채움·원자료 수정,해외 원천(나라 단위),DB 컬럼 설명(기본 / 빈 날 쓰는 원천 / 해외),비고
+avg_temp,api_data_info.kma_asos_daily_info.avg_ta,api_data_info.nas_agri_weather_daily_info.temp,없음,api_data_info.global_weather_info.temperature_mean,없음 / 기온(℃) / 평균 기온,
+max_temp,api_data_info.kma_asos_daily_info.max_ta,api_data_info.nas_agri_weather_daily_info.hghst_artmp,없음,api_data_info.global_weather_info.temperature_max,없음 / 최고기온(℃) / 최대 기온,
+min_temp,api_data_info.kma_asos_daily_info.min_ta,api_data_info.nas_agri_weather_daily_info.lowst_artmp,없음,api_data_info.global_weather_info.temperature_min,없음 / 최저기온(℃) / 최저 기온,
+rain,api_data_info.nas_agri_weather_daily_info.rn,없음,2016·2020·2024년 2월 29일(기존 시군구 표에서 256 시군구 모두 빈 값) = 같은 날 ASOS sum_rn(빈 값 = 무강수 0mm) 가까운 3곳 평균으로 채움,api_data_info.global_weather_info.precipitation_sum,강수량(mm) / - / 강수량 합계,
+avg_wind,api_data_info.kma_asos_daily_info.avg_ws,api_data_info.nas_agri_weather_daily_info.wind,없음,api_data_info.global_weather_info.wind_speed_mean ÷ 3.6(km/h → m/s),없음 / 풍속(m/s) / 평균 풍속,
+max_wind,api_data_info.kma_asos_daily_info.max_ws,api_data_info.nas_agri_weather_daily_info.max_wind,없음,api_data_info.global_weather_info.wind_speed_max ÷ 3.6(km/h → m/s),없음 / 최대풍속(m/s) / 최대 풍속,해외 값은 자료 설명에 '근사'로 표시됨(이유 기록 없음 - 확인 필요)
+wind_dir_sin,api_data_info.kma_asos_daily_info.max_ws1 → 관측소·날짜마다 sin·cos 로 바꾼 뒤 3곳 평균,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)","없음(코드 주석 '최다풍향, 도') / - / -",
+wind_dir_cos,api_data_info.kma_asos_daily_info.max_ws1 → 관측소·날짜마다 sin·cos 로 바꾼 뒤 3곳 평균,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)","없음(코드 주석 '최다풍향, 도') / - / -",
+sunshine,api_data_info.kma_asos_daily_info.sum_sshr,없음,없음,"api_data_info.global_weather_info.sunshine_duration ÷ 3,600(초 → 시간)",없음 / - / 일조시간,해외 값은 자료 설명에 '근사'로 표시됨(이유 기록 없음 - 확인 필요)
+solar_rad,api_data_info.kma_asos_daily_info.sum_gsr,api_data_info.nas_agri_weather_daily_info.srqty,없음,api_data_info.global_weather_info.shortwave_radiation_sum,없음 / 일사량(MJ/m²) / 일일 일사랑 합계,
+soil_t5,api_data_info.kma_asos_daily_info.avg_cm5_te,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",없음 / - / -,
+soil_t10,api_data_info.kma_asos_daily_info.avg_cm10_te,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",없음 / - / -,
+soil_t20,api_data_info.kma_asos_daily_info.avg_cm20_tes,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",없음 / - / -,
+soil_t30,api_data_info.kma_asos_daily_info.avg_cm30_te,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",없음 / - / -,
+soil_t_nas,api_data_info.nas_agri_weather_daily_info.soil_temp,없음,"2016·2020·2024년 2월 29일(256 시군구 모두 빈 값) = 2월 28일 값 + ASOS soil_t10(지중온도 10cm)의 2월 28일 → 29일 변화(둘 다 시군구 값 기준, 하나라도 비면 결측)","없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",지중온도(℃) / - / -,
+soil_moist,api_data_info.nas_agri_weather_daily_info.soil_wt,없음,2016·2020·2024년 2월 29일(256 시군구 모두 빈 값) = 2월 28일 값,api_data_info.global_weather_info.soil_moisture_mean × 100,토양수분보정값(%) / - / 평균 토양 수분 함량,해외 값은 자료 설명에 '근사'로 표시됨(이유 기록 없음 - 확인 필요)
+no2,api_data_info.keco_airkorea_fine_dust_info.no2_value,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",이산화질소 평균농도 / - / -,
+co,api_data_info.keco_airkorea_fine_dust_info.co_value,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",일산화탄소 평균농도 / - / -,
+so2,api_data_info.keco_airkorea_fine_dust_info.so2_value,없음,없음,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",아황산가스 평균농도 / - / -,
+rh,api_data_info.kma_asos_daily_info.avg_rhm,api_data_info.nas_agri_weather_daily_info.hum,없음,api_data_info.global_weather_info.relative_humidity_mean,없음 / 습도(%) / 평균 상대 습도,
+td,api_data_info.kma_asos_daily_info.avg_td,없음,ASOS 지점 295 의 2025-06-14 avg_td 79.7(같은 날 avg_ta 21.0 보다 큼) 1개 값만 결측으로 바꾼 뒤 3곳 평균,"없음(DB 에 없는 변수 - 해외 행은 늘 결측, '해외 구조적 결측'으로 표시)",없음 / - / -,

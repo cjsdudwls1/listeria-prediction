@@ -1,0 +1,135 @@
+{
+ "stage": "3-0b",
+ "first": "3-0-LSTM",
+ "first_kind": "dl",
+ "first_dir": "s3/3-0-D/3-0-LSTM",
+ "first_scores": {
+  "cv": 0.03354817207877047,
+  "fold": {
+   "fold1": 0.028568833495860688,
+   "fold2": 0.06144235577173278,
+   "fold3": 0.010633326968717934
+  }
+ },
+ "replacement": false,
+ "part": "LSTM",
+ "importance_targets": [
+  "기온",
+  "강수",
+  "바람",
+  "햇빛",
+  "지중온도",
+  "토양수분",
+  "습도",
+  "대기질",
+  "계절",
+  "hist_rate5y_p3",
+  "hist_rate5y_sgg",
+  "hist_rate5y_u",
+  "hist_rate1y_p3",
+  "hist_rate1y_sgg",
+  "hist_rate1y_u",
+  "hist_logn5y_p3",
+  "hist_logn5y_sgg",
+  "hist_logn5y_u",
+  "hist_logn1y_p3",
+  "hist_logn1y_sgg",
+  "hist_logn1y_u",
+  "woe_sido",
+  "woe_sgg",
+  "woe_p2",
+  "woe_p3",
+  "hist_unc1y_p3",
+  "hist_unc1y_sgg",
+  "hist_unc1y_u",
+  "food_aw",
+  "food_ph",
+  "food_na",
+  "rg_aw_lim",
+  "rg_aw_opt_dist",
+  "rg_ph_lim",
+  "rg_ph_opt_dist",
+  "soil_ph",
+  "soil_om",
+  "soil_vldpha",
+  "rg_soilph_opt",
+  "rg_soilph_lim",
+  "rg_soilph_opt_dist",
+  "eco_ratio",
+  "gw_pass_rate",
+  "L1"
+ ],
+ "drop_groups": [
+  "hist_rate5y_p3",
+  "hist_rate5y_sgg",
+  "hist_rate5y_u",
+  "hist_unc1y_u"
+ ],
+ "member_groups": {
+  "3-0b-LSTM": [
+   "hist_rate5y_p3",
+   "hist_rate5y_sgg",
+   "hist_rate5y_u",
+   "hist_unc1y_u"
+  ]
+ },
+ "candidate": {
+  "name": "3-0b-LSTM",
+  "cv": 0.030768982211540164,
+  "fold": {
+   "fold1": 0.03216584545824282,
+   "fold2": 0.04850317125925029,
+   "fold3": 0.011637929917127388
+  },
+  "mlflow_run_id": "045f81ccd76a4297942dcdb23c1fa64c"
+ },
+ "candidate_dir": "s3/3-0b-best/3-0b-LSTM",
+ "reused_from": null,
+ "adoption_rule": {
+  "cv_up": false,
+  "fold_up": {
+   "fold1": true,
+   "fold2": false,
+   "fold3": true
+  },
+  "n_fold_up": 2,
+  "adopt": false,
+  "cand_cv": 0.030768982211540164,
+  "base_cv": 0.03354817207877047
+ },
+ "adoption_judge": {
+  "candidate": "3-0b-LSTM",
+  "current": "3-0-LSTM",
+  "adopt": false,
+  "rescore": null,
+  "alerts": []
+ },
+ "adopted": false,
+ "members_cv": null,
+ "end": {
+  "name": "3-0b-LSTM-end",
+  "source": "3-0-LSTM",
+  "source_dir": "s3/3-0-D/3-0-LSTM",
+  "cv": 0.03354817207877047
+ },
+ "current_best_after": {
+  "name": "3-0b-LSTM-end",
+  "kind": "dl",
+  "dir": "s3/3-0-D/3-0-LSTM",
+  "replacement": false,
+  "members": [
+   {
+    "name": "3-0-LSTM",
+    "dir": "s3/3-0-D/3-0-LSTM",
+    "anomaly": null,
+    "stack4": null,
+    "row_plan": null,
+    "catenc_k": null
+   }
+  ]
+ },
+ "tree_target_after": "3-0-RF",
+ "alerts": [],
+ "code_md5": "ad0a5ffea2ed8e78197b4a4b14fbe2ac",
+ "utc": "2026-11-10T21:30:59+00:00"
+}

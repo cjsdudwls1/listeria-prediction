@@ -1,0 +1,120 @@
+﻿column,block,value_rule,unit,group,n_bins,bin_rule,share_missing,theil_u
+avg_temp,x_seq,window(60일) 안 값 있는 날의 평균,avg_temp,기온,10,10분위,0.0,0.0035904324368101754
+max_temp,x_seq,window(60일) 안 값 있는 날의 평균,max_temp,기온,10,10분위,0.0,0.004048964480516696
+min_temp,x_seq,window(60일) 안 값 있는 날의 평균,min_temp,기온,10,10분위,0.0,0.003908666584685299
+rain,x_seq,window(60일) 안 값 있는 날의 평균,rain,강수,10,10분위,0.0,0.0031590527266810867
+avg_wind,x_seq,window(60일) 안 값 있는 날의 평균,avg_wind,바람,10,10분위,0.0,0.00389845809959622
+max_wind,x_seq,window(60일) 안 값 있는 날의 평균,max_wind,바람,10,10분위,0.0,0.0032771560957601275
+sunshine,x_seq,window(60일) 안 값 있는 날의 평균,sunshine,햇빛,10,10분위,0.0,0.003421417807604167
+solar_rad,x_seq,window(60일) 안 값 있는 날의 평균,solar_rad,햇빛,10,10분위,0.0,0.004735518149411884
+soil_t5,x_seq,window(60일) 안 값 있는 날의 평균,soil_t5,지중온도,10,10분위,0.07410502784129946,0.004132697705348628
+soil_t10,x_seq,window(60일) 안 값 있는 날의 평균,soil_t10,지중온도,10,10분위,0.07410502784129946,0.003805262849368769
+soil_t20,x_seq,window(60일) 안 값 있는 날의 평균,soil_t20,지중온도,10,10분위,0.07410502784129946,0.004238394645043482
+soil_t30,x_seq,window(60일) 안 값 있는 날의 평균,soil_t30,지중온도,10,10분위,0.07410502784129946,0.004400947184710803
+soil_t_nas,x_seq,window(60일) 안 값 있는 날의 평균,soil_t_nas,지중온도,10,10분위,0.07410502784129946,0.0037608053483589405
+soil_moist,x_seq,window(60일) 안 값 있는 날의 평균,soil_moist,토양수분,10,10분위,0.0,0.007333509011914619
+no2,x_seq,window(60일) 안 값 있는 날의 평균,no2,대기질,10,10분위,0.07410502784129946,0.00442615664648806
+co,x_seq,window(60일) 안 값 있는 날의 평균,co,대기질,10,10분위,0.07410502784129946,0.0036978445494504383
+so2,x_seq,window(60일) 안 값 있는 날의 평균,so2,대기질,10,10분위,0.07410502784129946,0.005544182727320353
+wind_dir_sin,x_seq,window(60일) 안 값 있는 날의 평균,wind_dir,바람,10,10분위,0.07410502784129946,0.004054124127705738
+wind_dir_cos,x_seq,window(60일) 안 값 있는 날의 평균,wind_dir,바람,10,10분위,0.07410502784129946,0.0021904618274888495
+avg_temp_anom7,x_seq,window(60일) 안 값 있는 날의 평균,avg_temp_anom,기온,10,10분위,0.0,0.0011270709034279197
+max_temp_anom7,x_seq,window(60일) 안 값 있는 날의 평균,max_temp_anom,기온,10,10분위,0.0,0.0012078562158145563
+min_temp_anom7,x_seq,window(60일) 안 값 있는 날의 평균,min_temp_anom,기온,10,10분위,0.0,0.0007820925857386852
+rain_anom7,x_seq,window(60일) 안 값 있는 날의 평균,rain_anom,강수,10,10분위,0.0,0.0008094264824882928
+avg_wind_anom7,x_seq,window(60일) 안 값 있는 날의 평균,avg_wind_anom,바람,10,10분위,0.0,0.0016389070525920613
+max_wind_anom7,x_seq,window(60일) 안 값 있는 날의 평균,max_wind_anom,바람,10,10분위,0.0,0.0003697414518097073
+sunshine_anom7,x_seq,window(60일) 안 값 있는 날의 평균,sunshine_anom,햇빛,10,10분위,0.0,0.0006527100634848994
+solar_rad_anom7,x_seq,window(60일) 안 값 있는 날의 평균,solar_rad_anom,햇빛,10,10분위,0.0,0.0006018073987279045
+soil_t5_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_t5_anom,지중온도,10,10분위,0.07410502784129946,0.0013566944876320676
+soil_t10_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_t10_anom,지중온도,10,10분위,0.07410502784129946,0.001374368525893954
+soil_t20_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_t20_anom,지중온도,10,10분위,0.07410502784129946,0.0016221441623834945
+soil_t30_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_t30_anom,지중온도,10,10분위,0.07410502784129946,0.0015108066701680475
+soil_t_nas_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_t_nas_anom,지중온도,10,10분위,0.07410502784129946,0.0012474519175275783
+soil_moist_anom7,x_seq,window(60일) 안 값 있는 날의 평균,soil_moist_anom,토양수분,10,10분위,0.0,0.002414152158325254
+no2_anom7,x_seq,window(60일) 안 값 있는 날의 평균,no2_anom,대기질,10,10분위,0.07410502784129946,0.002431151909160943
+co_anom7,x_seq,window(60일) 안 값 있는 날의 평균,co_anom,대기질,10,10분위,0.07410502784129946,0.0007423147025680286
+so2_anom7,x_seq,window(60일) 안 값 있는 날의 평균,so2_anom,대기질,10,10분위,0.07410502784129946,0.001515512508565036
+wind_dir_sin_anom7,x_seq,window(60일) 안 값 있는 날의 평균,wind_dir_anom,바람,10,10분위,0.07410502784129946,0.0016622462732908002
+wind_dir_cos_anom7,x_seq,window(60일) 안 값 있는 날의 평균,wind_dir_anom,바람,10,10분위,0.07410502784129946,0.0014684974631462885
+spi3,x_seq,window(60일) 안 값 있는 날의 평균,spi3,강수,10,10분위,0.0,0.0019887935170713003
+spi6,x_seq,window(60일) 안 값 있는 날의 평균,spi6,강수,10,10분위,4.10184890839993e-05,0.007567115345240761
+t3,x_static,값 그대로,t3,기온,10,10분위,0.0,0.0012013900096358426
+trange7,x_static,값 그대로,trange7,기온,10,10분위,0.0,0.0007549908993327183
+gr1_mean,x_static,값 그대로,gr1_mean,기온,10,10분위,0.0,0.0036239100820130866
+gr1_mean10,x_static,값 그대로,gr1_mean10,기온,10,10분위,0.0,0.0022833133680018763
+gr1_sum,x_static,값 그대로,gr1_sum,기온,10,10분위,0.0,0.0036239100820130866
+gr1_npos,x_static,값 그대로,gr1_npos,기온,5,10분위,0.0,0.00334397764799146
+gr2_mu_mean,x_static,값 그대로,gr2_mu_mean,기온,8,10분위,0.47210059100806356,0.025932018671004437
+gr2_mu_mean10,x_static,값 그대로,gr2_mu_mean10,기온,8,10분위,0.47210059100806356,0.026366456981160743
+gr2_mu_max,x_static,값 그대로,gr2_mu_max,기온,8,10분위,0.47210059100806356,0.02778518542576219
+gr2_pscotta_mean,x_static,값 그대로,gr2_pscotta_mean,기온,8,10분위,0.47210059100806356,0.029723810906690233
+gr2_pscotta_mean10,x_static,값 그대로,gr2_pscotta_mean10,기온,8,10분위,0.47210059100806356,0.02703076600618981
+gr2_pscotta_max,x_static,값 그대로,gr2_pscotta_max,기온,8,10분위,0.47210059100806356,0.032208384411787264
+gr2_pl5_mean,x_static,값 그대로,gr2_pl5_mean,기온,8,10분위,0.47210059100806356,0.02996000241695635
+gr2_pl5_mean10,x_static,값 그대로,gr2_pl5_mean10,기온,8,10분위,0.47210059100806356,0.027140812280669065
+gr2_pl5_max,x_static,값 그대로,gr2_pl5_max,기온,7,10분위,0.47210059100806356,0.030419200832974183
+rg_tmax_opt_mean,x_static,값 그대로,rg_tmax_opt_mean,기온,5,10분위,0.0,0.0005797368506599711
+rg_tmax_opt_mean10,x_static,값 그대로,rg_tmax_opt_mean10,기온,3,10분위,0.0,0.0004138139839480755
+rg_tavg_opt_dist_mean,x_static,값 그대로,rg_tavg_opt_dist_mean,기온,10,10분위,0.0,0.0035920479152038525
+rg_tavg_opt_dist_mean10,x_static,값 그대로,rg_tavg_opt_dist_mean10,기온,10,10분위,0.0,0.0021859858038896
+rg_t_out_lim_mean,x_static,값 그대로,rg_t_out_lim_mean,기온,5,10분위,0.0,0.0034033636089519427
+rg_t_out_lim_mean10,x_static,값 그대로,rg_t_out_lim_mean10,기온,4,10분위,0.0,0.0018282185304873914
+rain_lag2,x_static,값 그대로,rain_lag2,강수,4,10분위,0.0,0.00016950629628486826
+rain_mean25,x_static,값 그대로,rain_mean25,강수,10,10분위,0.0,0.0020155588517054967
+gr3_mean,x_static,값 그대로,gr3_mean,강수,10,10분위,0.0,0.001991419201069864
+gr3_mean10,x_static,값 그대로,gr3_mean10,강수,10,10분위,0.0,0.001424723577987976
+gr3_max,x_static,값 그대로,gr3_max,강수,10,10분위,0.0,0.002780076341752914
+wind_lag2,x_static,값 그대로,wind_lag2,바람,10,10분위,0.0,0.00040778948037490796
+solar_23,x_static,값 그대로,solar_23,햇빛,10,10분위,0.0,0.0009911043433936536
+rg_soilt_opt_mean,x_static,값 그대로,rg_soilt_opt_mean,지중온도,6,10분위,0.07410502784129946,0.001685764541690599
+rg_soilt_opt_mean10,x_static,값 그대로,rg_soilt_opt_mean10,지중온도,4,10분위,0.07410502784129946,0.0012723004532544137
+rg_soilt_lim_mean,x_static,값 그대로,rg_soilt_lim_mean,지중온도,8,10분위,0.07410502784129946,0.004612030989527851
+rg_soilt_lim_mean10,x_static,값 그대로,rg_soilt_lim_mean10,지중온도,4,10분위,0.07410502784129946,0.002426495132390874
+rg_soilt_opt_dist_mean,x_static,값 그대로,rg_soilt_opt_dist_mean,지중온도,10,10분위,0.07410502784129946,0.001403112778545573
+rg_soilt_opt_dist_mean10,x_static,값 그대로,rg_soilt_opt_dist_mean10,지중온도,10,10분위,0.07410502784129946,0.0018269947159650689
+rh1,x_static,값 그대로,rh1,습도,10,10분위,0.0,0.0009936958053941296
+td1,x_static,값 그대로,td1,습도,10,10분위,0.07410502784129946,0.0013750901385710718
+hist_rate5y_p3_k100,x_static,값 그대로,hist_rate5y_p3,hist_rate5y_p3,10,10분위,4.272759279577709e-05,0.0640643544150472
+hist_rate5y_sgg_k100,x_static,값 그대로,hist_rate5y_sgg,hist_rate5y_sgg,10,10분위,4.272759279577709e-05,0.034761576526477087
+hist_rate5y_u_k100,x_static,값 그대로,hist_rate5y_u,hist_rate5y_u,10,10분위,4.272759279577709e-05,0.049255314564320564
+hist_rate1y_p3_k100,x_static,값 그대로,hist_rate1y_p3,hist_rate1y_p3,10,10분위,4.272759279577709e-05,0.07231076924199342
+hist_rate1y_sgg_k100,x_static,값 그대로,hist_rate1y_sgg,hist_rate1y_sgg,10,10분위,4.272759279577709e-05,0.04386298232070549
+hist_rate1y_u_k100,x_static,값 그대로,hist_rate1y_u,hist_rate1y_u,10,10분위,4.272759279577709e-05,0.04278642555234156
+hist_logn5y_p3,x_static,값 그대로,hist_logn5y_p3,hist_logn5y_p3,10,10분위,4.272759279577709e-05,0.014951939714058829
+hist_logn5y_sgg,x_static,값 그대로,hist_logn5y_sgg,hist_logn5y_sgg,10,10분위,4.272759279577709e-05,0.009123688570710015
+hist_logn5y_u,x_static,값 그대로,hist_logn5y_u,hist_logn5y_u,10,10분위,4.272759279577709e-05,0.008732630203794885
+hist_logn1y_p3,x_static,값 그대로,hist_logn1y_p3,hist_logn1y_p3,10,10분위,4.272759279577709e-05,0.015025360810204908
+hist_logn1y_sgg,x_static,값 그대로,hist_logn1y_sgg,hist_logn1y_sgg,10,10분위,4.272759279577709e-05,0.010430625151657345
+hist_logn1y_u,x_static,값 그대로,hist_logn1y_u,hist_logn1y_u,10,10분위,4.272759279577709e-05,0.011029745795420187
+woe_sido,x_static,값 그대로,woe_sido,woe_sido,10,10분위,4.272759279577709e-05,0.01940607674020206
+woe_sgg,x_static,값 그대로,woe_sgg,woe_sgg,10,10분위,4.272759279577709e-05,0.025297783184422388
+woe_p2,x_static,값 그대로,woe_p2,woe_p2,10,10분위,4.272759279577709e-05,0.06221909194763509
+woe_p3,x_static,값 그대로,woe_p3,woe_p3,10,10분위,4.272759279577709e-05,0.06804488025401129
+hist_unc1y_p3_k100,x_static,값 그대로,hist_unc1y_p3,hist_unc1y_p3,8,10분위,4.272759279577709e-05,0.07484318844116797
+hist_unc1y_sgg_k100,x_static,값 그대로,hist_unc1y_sgg,hist_unc1y_sgg,5,10분위,4.272759279577709e-05,0.042880918642958565
+hist_unc1y_u_k100,x_static,값 그대로,hist_unc1y_u,hist_unc1y_u,3,10분위,4.272759279577709e-05,0.048545518128228556
+food_aw,x_static,값 그대로,food_aw,food_aw,10,10분위,0.4687661296662804,0.03676101877706381
+food_ph,x_static,값 그대로,food_ph,food_ph,10,10분위,0.4719860810593709,0.028676102211524036
+food_na,x_static,값 그대로,food_na,food_na,10,10분위,0.47228175600151767,0.02719047012786476
+rg_aw_lim,x_static,값 그대로,rg_aw_lim,rg_aw_lim,2,서로 다른 값 2개 이하 — 값 그대로,0.4687661296662804,0.0215854427235984
+rg_aw_opt_dist,x_static,값 그대로,rg_aw_opt_dist,rg_aw_opt_dist,8,10분위,0.4687661296662804,0.030606668975702144
+rg_ph_lim,x_static,값 그대로,rg_ph_lim,rg_ph_lim,2,서로 다른 값 2개 이하 — 값 그대로,0.4719860810593709,0.0200653939119951
+rg_ph_opt_dist,x_static,값 그대로,rg_ph_opt_dist,rg_ph_opt_dist,10,10분위,0.4719860810593709,0.037689609884323544
+soil_ph,x_static,값 그대로,soil_ph,soil_ph,9,10분위,0.008246425409586755,0.012394242872203245
+soil_om,x_static,값 그대로,soil_om,soil_om,10,10분위,0.08275138351945477,0.012926519121457243
+soil_vldpha,x_static,값 그대로,soil_vldpha,soil_vldpha,10,10분위,0.08227454358385378,0.017916602612675466
+rg_soilph_opt,x_static,값 그대로,rg_soilph_opt,rg_soilph_opt,2,서로 다른 값 2개 이하 — 값 그대로,0.008246425409586755,0.0005025694677211288
+rg_soilph_lim,x_static,값 그대로,rg_soilph_lim,rg_soilph_lim,2,서로 다른 값 2개 이하 — 값 그대로,0.008246425409586755,0.00042331803384204364
+rg_soilph_opt_dist,x_static,값 그대로,rg_soilph_opt_dist,rg_soilph_opt_dist,6,10분위,0.008246425409586755,0.008931799643345352
+eco_ratio,x_static,값 그대로,eco_ratio,eco_ratio,10,10분위,0.15616593346117424,0.014130031487059104
+gw_pass_rate,x_static,값 그대로,gw_pass_rate,gw_pass_rate,10,10분위,0.07566885773762522,0.012066750852941798
+L1,x_static,값 그대로,L1,L1,10,10분위,0.7668885083284624,0.03863505863749674
+gr4_ko_broth_mean,x_static,값 그대로,gr4_ko_broth_mean,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+gr4_ko_broth_mean10,x_static,값 그대로,gr4_ko_broth_mean10,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+gr4_ko_broth_max,x_static,값 그대로,gr4_ko_broth_max,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+gr4_ko_agar_mean,x_static,값 그대로,gr4_ko_agar_mean,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+gr4_ko_agar_mean10,x_static,값 그대로,gr4_ko_agar_mean10,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+gr4_ko_agar_max,x_static,값 그대로,gr4_ko_agar_max,생육확률(Koutsoumanis),1,10분위,0.47210059100806356,0.019233032879621262
+season,x_static,원-핫 4칸을 범주 하나로,season,계절,4,범주 그대로,0.0,0.001071839651833896
+aw_label,x_static,원-핫 8칸을 범주 하나로,food_aw,food_aw,3,범주 그대로,0.0,0.019353186088021293

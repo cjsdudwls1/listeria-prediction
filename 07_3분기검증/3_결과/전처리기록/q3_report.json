@@ -1,0 +1,143 @@
+{
+ "mode": "q3",
+ "resources": {
+  "available_ram_gb": 4.578205108642578,
+  "free_disk_gb": 715.6032028198242,
+  "package_min_available_ram_gb": 15,
+  "used_min_available_ram_gb": 3.0,
+  "min_free_disk_gb": 10
+ },
+ "coord_dtype": "float32",
+ "ref_first": true,
+ "inputs_md5": {
+  "raw": "9761f4d0b3f725999cbbe98851683daa",
+  "first_raw": "2025fbf3d98b7f4c17bb0603fbb61228",
+  "sgg_file": "5c61cc14c8751080863c89f092563576",
+  "pair_lookup": "6132e0c3b9127a207a52345c4d145a54",
+  "s_org": "da799bf1bad00eee31166eaa1921dad7",
+  "hazard": "fb771d5b3a71a4d3c011bcda4da2554f"
+ },
+ "sgg_rule": "학습 짝 = 짝 표 시군구(한 묶음 02 결과와 다르면 멈춤) · 새 짝 = 02 규칙(대응표 자리 = 짝 표 mapping(needs_override 짝), 참고 행 = 첫 적재분 국내 행 한 묶음 — 서버판 xlsx 한 묶음과 같은 경로)",
+ "raw_rows": 19270,
+ "raw_cols": 25,
+ "d_range": [
+  "2026-07-01",
+  "2026-09-30"
+ ],
+ "d_outside_q3": 0,
+ "sgg02_ref_rows_first_load": 628878,
+ "sgg02_assign_info": {
+  "unk_keys": 0,
+  "unk_used_keys": 0,
+  "unk_rows": 0,
+  "abol_keys": 155,
+  "abol_used_keys": 155,
+  "abol_rows": 3030,
+  "road_idx_keys": 23274,
+  "pending4c_keys": 223
+ },
+ "sgg_mapping_premise": {
+  "premise": "시군구 대응표(xlsx)는 첫 적재분 (코드, 주소) 짝에만 걸린다(3분기 새 짝에는 안 걸림)",
+  "q3_rows_hit_mapping_outside_first_pairs": 0,
+  "mapping_keys": {
+   "unk": 0,
+   "abol": 155
+  },
+  "status": "로컬 — 전제 미확인: 서버 xlsx·서버 02 실행 기록이 없어 원 xlsx 키 수·첫 적재분 밖 키 유무를 확인 못 함. 부분 근거: 패키지 손으로_만든_자료_재현방법.md 92줄 기록(대응표 = 시군구 000 행 1,488 + 폐지 코드 1,528 = 3,016행) = 짝 표 needs_override 행 수 3,016(x02 (b))"
+ },
+ "sgg_lookup_rule": {
+  "rows_train_pair": 15076,
+  "rows_new_pair": 3924,
+  "det_train_pair": 32,
+  "det_new_pair": 16,
+  "distinct_new_pairs": 1116,
+  "train_pair_rows_needs_override": 14,
+  "train_pair_rows_dropped_in_lookup": 2,
+  "train_pair_rows_differ_lookup_vs_mapping_batch": 0,
+  "new_pair_rows_unassigned": 277,
+  "new_pair_rows_by_rule": {
+   "1 이름 변경 1": 653,
+   "3 주소 구 이름": 425,
+   "A 그대로": 2504,
+   "2b/2c 후보 안 같은 이름 1곳": 63,
+   "4c 같은 도로명+건물번호 시료 한 곳": 2,
+   "X 후보 없음(폐지 코드, 규칙 밖)": 253,
+   "X 4c 같은 도로명+건물번호 시료 없음": 24
+  },
+  "rows_differ_vs_old_local_empty_batch(참고)": 0,
+  "new_pair_rows_differ_vs_old_local_empty_batch(참고)": 0,
+  "train_pair_rows_raw_empty_batch_differ_lookup(참고)": 14
+ },
+ "sgg02_q3_rows_differ_ref_vs_q3only": 0,
+ "sgg02_assigned": 18721,
+ "sgg02_unassigned": 279,
+ "sgg02_unassigned_by_reason": {
+  "기타:X 후보 없음(폐지 코드, 규칙 밖)": 253,
+  "A": 26
+ },
+ "coord_country_differs_float32_vs_float64": 0,
+ "samples_rows": 18991,
+ "samples_by_route": {
+  "domestic": {
+   "n": 18721,
+   "pos": 44
+  },
+  "overseas": {
+   "n": 270,
+   "pos": 2
+  }
+ },
+ "samples_by_month": {
+  "2026-07": {
+   "n": 7145,
+   "pos": 12
+  },
+  "2026-08": {
+   "n": 5832,
+   "pos": 18
+  },
+  "2026-09": {
+   "n": 6014,
+   "pos": 16
+  }
+ },
+ "excluded_by_rule": {
+  "RR2": {
+   "n": 279,
+   "pos": 4
+  }
+ },
+ "excluded_by_detail": {
+  "기타:X 후보 없음(폐지 코드, 규칙 밖)": 253,
+  "A": 26
+ },
+ "rr1_moved": 0,
+ "new_categories": {
+  "sido": {
+   "rows_not_in_package_samples": 0,
+   "rows_not_in_vocab": 0,
+   "rows_in_vocab_not_seen": 0,
+   "values_not_in_vocab": []
+  },
+  "sgg": {
+   "rows_not_in_package_samples": 0,
+   "rows_not_in_vocab": 0,
+   "rows_in_vocab_not_seen": 0,
+   "values_not_in_vocab": []
+  },
+  "p2": {
+   "rows_not_in_package_samples": 0,
+   "rows_not_in_vocab": 0,
+   "rows_in_vocab_not_seen": 0,
+   "values_not_in_vocab": []
+  },
+  "p3": {
+   "rows_not_in_package_samples": 2,
+   "rows_not_in_vocab": 2,
+   "rows_in_vocab_not_seen": 0,
+   "values_not_in_vocab": [
+    "E0347000000000"
+   ]
+  }
+ }
+}

@@ -1,0 +1,2949 @@
+{
+ "viewdef_m_lims_listeria_judge": " SELECT lims_data_key,\n    label,\n    result_value,\n    ba_data.jz_num(result_value::text, 'micro'::text) AS \"수치\",\n    ba_data.jz_judge(result_value::text, 'micro'::text, NULL::numeric) AS judge_result\n   FROM ba_data.m_org_lims_data_info\n  WHERE label::text = '리스테리아'::text AND ba_data.jz_judgeable(result_value::text);",
+ "viewdef_s_lims_listeria_judge": " SELECT lims_seq,\n    label,\n    result_value,\n    ba_data.jz_num(result_value::text, 'micro'::text) AS \"수치\",\n    ba_data.jz_judge(result_value::text, 'micro'::text, NULL::numeric) AS judge_result\n   FROM ba_data.s_org_lims_data_info\n  WHERE label::text = '리스테리아'::text AND ba_data.jz_judgeable(result_value::text);",
+ "viewdef_t_lims_listeria_judge": " SELECT lims_data_key,\n    label,\n    result_value,\n    ba_data.jz_num(result_value::text, 'micro'::text) AS \"수치\",\n    ba_data.jz_judge(result_value::text, 'micro'::text, NULL::numeric) AS judge_result\n   FROM ba_data.t_org_lims_data_info\n  WHERE label::text = '리스테리아'::text AND ba_data.jz_judgeable(result_value::text);",
+ "viewdef_a_org_collect_insp_judge": " WITH base AS (\n         SELECT a.id,\n            a.task_se,\n            a.joint_clct,\n            a.anals_se,\n            a.rqst_inst,\n            a.anals_inst,\n            a.rqst_de,\n            a.clct_de,\n            a.rcept_de,\n            a.rcept_no,\n            a.smp_no,\n            a.confm_no,\n            a.fclty_se,\n            a.lclas,\n            a.prdct_nm,\n            a.cultr_stle1,\n            a.cultr_stle2,\n            a.clct_step,\n            a.clct_sido,\n            a.clct_gugun,\n            a.clct_plc,\n            a.cultr_plc,\n            a.invst_area,\n            a.invst_qty,\n            a.shipmnt_prearng_de,\n            a.anals_de,\n            a.sutb,\n            a.shipmnt_posbl_de,\n            a.notice_de,\n            a.export_se,\n            a.detect_cmpnt,\n            a.detect_val,\n            a.permit_stdr,\n            a.hflf_aplcn_yn,\n            a.cmpnt_sutb,\n            a.shipmnt_posbl_dt,\n            a.permit_stdr_export,\n            a.aplcn_stdr,\n            a.label,\n            COALESCE(NULLIF(btrim(a.permit_stdr), ''::text), f.permit_stdr) AS std_final,\n                CASE\n                    WHEN NULLIF(btrim(a.permit_stdr), ''::text) IS NULL AND f.permit_stdr IS NOT NULL THEN f.lv\n                    ELSE NULL::text\n                END AS std_source\n           FROM ba_data.a_org_collect_insp a\n             LEFT JOIN LATERAL ( SELECT b.permit_stdr,\n                        CASE\n                            WHEN btrim(b.prdct_nm) = btrim(a.prdct_nm) THEN '완전일치'::text\n                            ELSE '상위품목'::text\n                        END AS lv\n                   FROM ba_data.a_org_collect_insp b\n                  WHERE NULLIF(btrim(b.permit_stdr), ''::text) IS NOT NULL AND NOT b.label IS DISTINCT FROM a.label AND NOT b.anals_se IS DISTINCT FROM a.anals_se AND NOT b.lclas IS DISTINCT FROM a.lclas AND (btrim(b.prdct_nm) = btrim(a.prdct_nm) OR split_part(btrim(b.prdct_nm), '/'::text, 1) = split_part(btrim(a.prdct_nm), '/'::text, 1))\n                  ORDER BY (btrim(b.prdct_nm) = btrim(a.prdct_nm)) DESC, (\"left\"(btrim(b.clct_de), 4)) DESC\n                 LIMIT 1) f ON true\n          WHERE ba_data.jz_judgeable(a.detect_val)\n        )\n SELECT id,\n    label,\n    detect_val AS result_value,\n    permit_stdr AS permit_stdr_org,\n    std_final AS permit_stdr,\n    std_source,\n    ba_data.jz_num(detect_val, 'chem'::text) AS detect_num,\n    ba_data.jz_judge(detect_val, 'chem'::text, NULL::numeric) AS judge_result_org,\n    ba_data.jz_judge(detect_val, 'chem'::text,\n        CASE\n            WHEN label ~ '아플라톡신'::text THEN NULL::numeric\n            ELSE ba_data.jz_stdr(std_final)\n        END) AS judge_result\n   FROM base;",
+ "viewdef_v_org_lims_union": " SELECT m_org_lims_data_info.lims_data_key,\n    m_org_lims_data_info.inspct_instt_code,\n    m_org_lims_data_info.reqest_sys_code,\n    m_org_lims_data_info.splore_reqest_no,\n    m_org_lims_data_info.reqest_de,\n    m_org_lims_data_info.inspct_purps_code,\n    m_org_lims_data_info.inspct_knd_code,\n    m_org_lims_data_info.cntc_reqest_sn,\n    m_org_lims_data_info.splore_sn,\n    m_org_lims_data_info.expr_iem_sn,\n    m_org_lims_data_info.expr_iem_code,\n    m_org_lims_data_info.expr_iem_nm,\n    m_org_lims_data_info.cntc_splore_sn,\n    m_org_lims_data_info.cntc_expr_iem_sn,\n    m_org_lims_data_info.stndrd_value,\n    m_org_lims_data_info.stdr_se_code,\n    m_org_lims_data_info.jdgmnt_fom_code,\n    m_org_lims_data_info.mxmm_value_se_code,\n    m_org_lims_data_info.mxmm_value,\n    m_org_lims_data_info.result_value,\n    m_org_lims_data_info.jdgmnt_word_code,\n    m_org_lims_data_info.inspct_splore_cnt,\n    m_org_lims_data_info.mxmm_perm_splore_cnt,\n    m_org_lims_data_info.entrps_nm,\n    m_org_lims_data_info.entrps_adres,\n    m_org_lims_data_info.client_adres,\n    m_org_lims_data_info.client_detail_adres,\n    m_org_lims_data_info.prdlst_code,\n    m_org_lims_data_info.prdlst_nm,\n    m_org_lims_data_info.splore_rcept_no,\n    m_org_lims_data_info.rcept_de,\n    m_org_lims_data_info.reqest_instt_rcept_no,\n    m_org_lims_data_info.splore_nm,\n    m_org_lims_data_info.cnvync_sttus_tp,\n    m_org_lims_data_info.cnvync_sttus_tp_unit_code,\n    m_org_lims_data_info.cnvync_mth_code,\n    m_org_lims_data_info.orgplce_nation_code,\n    m_org_lims_data_info.import_nation_code,\n    m_org_lims_data_info.mnfctur_cmpny_nm,\n    m_org_lims_data_info.mnfctur_cmpny_locplc_nm,\n    m_org_lims_data_info.valid_tmlmt,\n    m_org_lims_data_info.bsn_sttemnt_no,\n    m_org_lims_data_info.prdlst_mnfctur_sttemnt_no,\n    m_org_lims_data_info.process_tmlmt,\n    m_org_lims_data_info.process_de,\n    m_org_lims_data_info.inspct_compt_de,\n    m_org_lims_data_info.prduct_code,\n    m_org_lims_data_info.prduct_nm,\n    m_org_lims_data_info.mnfctur_de,\n    m_org_lims_data_info.distb_de,\n    m_org_lims_data_info.expr_se_nm,\n    m_org_lims_data_info.reqest_sys_rcept_no,\n    m_org_lims_data_info.reqest_instt_code,\n    m_org_lims_data_info.upper_prdlst_code,\n    m_org_lims_data_info.upper_prdlst_nm,\n    m_org_lims_data_info.prdlst_korean_nm,\n    m_org_lims_data_info.prdlst_eng_nm,\n    m_org_lims_data_info.splore_sttus_code,\n    m_org_lims_data_info.import_entrps_nm,\n    m_org_lims_data_info.import_entrps_adres,\n    m_org_lims_data_info.inspct_reqest_dt,\n    m_org_lims_data_info.inspct_begin_de,\n    m_org_lims_data_info.inspct_end_de,\n    m_org_lims_data_info.prdctn_nation_code,\n    m_org_lims_data_info.prdctn_nation_nm,\n    m_org_lims_data_info.xport_nation_code,\n    m_org_lims_data_info.xport_nation_nm,\n    m_org_lims_data_info.cntc_sys_key1,\n    m_org_lims_data_info.cntc_sys_key2,\n    m_org_lims_data_info.cntc_sys_key3,\n    m_org_lims_data_info.pick_de,\n    m_org_lims_data_info.inspct_instt_nm,\n    m_org_lims_data_info.label\n   FROM ba_data.m_org_lims_data_info\nUNION ALL\n SELECT t_org_lims_data_info.lims_data_key,\n    t_org_lims_data_info.inspct_instt_code,\n    t_org_lims_data_info.reqest_sys_code,\n    t_org_lims_data_info.splore_reqest_no,\n    t_org_lims_data_info.reqest_de,\n    t_org_lims_data_info.inspct_purps_code,\n    t_org_lims_data_info.inspct_knd_code,\n    t_org_lims_data_info.cntc_reqest_sn,\n    t_org_lims_data_info.splore_sn,\n    t_org_lims_data_info.expr_iem_sn,\n    t_org_lims_data_info.expr_iem_code,\n    t_org_lims_data_info.expr_iem_nm,\n    t_org_lims_data_info.cntc_splore_sn,\n    t_org_lims_data_info.cntc_expr_iem_sn,\n    t_org_lims_data_info.stndrd_value,\n    t_org_lims_data_info.stdr_se_code,\n    t_org_lims_data_info.jdgmnt_fom_code,\n    t_org_lims_data_info.mxmm_value_se_code,\n    t_org_lims_data_info.mxmm_value,\n    t_org_lims_data_info.result_value,\n    t_org_lims_data_info.jdgmnt_word_code,\n    t_org_lims_data_info.inspct_splore_cnt,\n    t_org_lims_data_info.mxmm_perm_splore_cnt,\n    t_org_lims_data_info.entrps_nm,\n    t_org_lims_data_info.entrps_adres,\n    t_org_lims_data_info.client_adres,\n    t_org_lims_data_info.client_detail_adres,\n    t_org_lims_data_info.prdlst_code,\n    t_org_lims_data_info.prdlst_nm,\n    t_org_lims_data_info.splore_rcept_no,\n    t_org_lims_data_info.rcept_de,\n    t_org_lims_data_info.reqest_instt_rcept_no,\n    t_org_lims_data_info.splore_nm,\n    t_org_lims_data_info.cnvync_sttus_tp,\n    t_org_lims_data_info.cnvync_sttus_tp_unit_code,\n    t_org_lims_data_info.cnvync_mth_code,\n    t_org_lims_data_info.orgplce_nation_code,\n    t_org_lims_data_info.import_nation_code,\n    t_org_lims_data_info.mnfctur_cmpny_nm,\n    t_org_lims_data_info.mnfctur_cmpny_locplc_nm,\n    t_org_lims_data_info.valid_tmlmt,\n    t_org_lims_data_info.bsn_sttemnt_no,\n    t_org_lims_data_info.prdlst_mnfctur_sttemnt_no,\n    t_org_lims_data_info.process_tmlmt,\n    t_org_lims_data_info.process_de,\n    t_org_lims_data_info.inspct_compt_de,\n    t_org_lims_data_info.prduct_code,\n    t_org_lims_data_info.prduct_nm,\n    t_org_lims_data_info.mnfctur_de,\n    t_org_lims_data_info.distb_de,\n    t_org_lims_data_info.expr_se_nm,\n    t_org_lims_data_info.reqest_sys_rcept_no,\n    t_org_lims_data_info.reqest_instt_code,\n    t_org_lims_data_info.upper_prdlst_code,\n    t_org_lims_data_info.upper_prdlst_nm,\n    t_org_lims_data_info.prdlst_korean_nm,\n    t_org_lims_data_info.prdlst_eng_nm,\n    t_org_lims_data_info.splore_sttus_code,\n    t_org_lims_data_info.import_entrps_nm,\n    t_org_lims_data_info.import_entrps_adres,\n    t_org_lims_data_info.inspct_reqest_dt,\n    t_org_lims_data_info.inspct_begin_de,\n    t_org_lims_data_info.inspct_end_de,\n    t_org_lims_data_info.prdctn_nation_code,\n    t_org_lims_data_info.prdctn_nation_nm,\n    t_org_lims_data_info.xport_nation_code,\n    t_org_lims_data_info.xport_nation_nm,\n    t_org_lims_data_info.cntc_sys_key1,\n    t_org_lims_data_info.cntc_sys_key2,\n    t_org_lims_data_info.cntc_sys_key3,\n    t_org_lims_data_info.pick_de,\n    t_org_lims_data_info.inspct_instt_nm,\n    t_org_lims_data_info.label\n   FROM ba_data.t_org_lims_data_info;",
+ "cols_staging_data.lims_hazard_registry": [
+  [
+   "label",
+   "text"
+  ],
+  [
+   "src_label",
+   "text"
+  ],
+  [
+   "judge_view",
+   "text"
+  ],
+  [
+   "item_include_regex",
+   "text"
+  ],
+  [
+   "item_exclude_regex",
+   "text"
+  ],
+  [
+   "code_exclude_regex",
+   "text"
+  ],
+  [
+   "note",
+   "text"
+  ],
+  [
+   "src_table",
+   "text"
+  ],
+  [
+   "join_key",
+   "text"
+  ]
+ ],
+ "cols_staging_data.lims_hazard_merged": [
+  [
+   "lims_data_key",
+   "character varying"
+  ],
+  [
+   "inspct_instt_code",
+   "character varying"
+  ],
+  [
+   "reqest_sys_code",
+   "character varying"
+  ],
+  [
+   "splore_reqest_no",
+   "character varying"
+  ],
+  [
+   "reqest_de",
+   "date"
+  ],
+  [
+   "inspct_purps_code",
+   "character varying"
+  ],
+  [
+   "inspct_knd_code",
+   "character varying"
+  ],
+  [
+   "cntc_reqest_sn",
+   "numeric"
+  ],
+  [
+   "splore_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_code",
+   "character varying"
+  ],
+  [
+   "expr_iem_nm",
+   "character varying"
+  ],
+  [
+   "cntc_splore_sn",
+   "numeric"
+  ],
+  [
+   "cntc_expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "stndrd_value",
+   "character varying"
+  ],
+  [
+   "stdr_se_code",
+   "character varying"
+  ],
+  [
+   "jdgmnt_fom_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value_se_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value",
+   "character varying"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "jdgmnt_word_code",
+   "character varying"
+  ],
+  [
+   "inspct_splore_cnt",
+   "numeric"
+  ],
+  [
+   "mxmm_perm_splore_cnt",
+   "numeric"
+  ],
+  [
+   "entrps_nm",
+   "character varying"
+  ],
+  [
+   "entrps_adres",
+   "character varying"
+  ],
+  [
+   "client_adres",
+   "character varying"
+  ],
+  [
+   "client_detail_adres",
+   "character varying"
+  ],
+  [
+   "prdlst_code",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "splore_rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "reqest_instt_rcept_no",
+   "character varying"
+  ],
+  [
+   "splore_nm",
+   "character varying"
+  ],
+  [
+   "cnvync_sttus_tp",
+   "numeric"
+  ],
+  [
+   "cnvync_sttus_tp_unit_code",
+   "character varying"
+  ],
+  [
+   "cnvync_mth_code",
+   "character varying"
+  ],
+  [
+   "orgplce_nation_code",
+   "character varying"
+  ],
+  [
+   "import_nation_code",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_locplc_nm",
+   "character varying"
+  ],
+  [
+   "valid_tmlmt",
+   "numeric"
+  ],
+  [
+   "bsn_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "prdlst_mnfctur_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "process_tmlmt",
+   "numeric"
+  ],
+  [
+   "process_de",
+   "date"
+  ],
+  [
+   "inspct_compt_de",
+   "date"
+  ],
+  [
+   "prduct_code",
+   "character varying"
+  ],
+  [
+   "prduct_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "distb_de",
+   "date"
+  ],
+  [
+   "expr_se_nm",
+   "character varying"
+  ],
+  [
+   "reqest_sys_rcept_no",
+   "character varying"
+  ],
+  [
+   "reqest_instt_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_korean_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_eng_nm",
+   "character varying"
+  ],
+  [
+   "splore_sttus_code",
+   "character varying"
+  ],
+  [
+   "import_entrps_nm",
+   "character varying"
+  ],
+  [
+   "import_entrps_adres",
+   "character varying"
+  ],
+  [
+   "inspct_reqest_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "inspct_begin_de",
+   "date"
+  ],
+  [
+   "inspct_end_de",
+   "date"
+  ],
+  [
+   "prdctn_nation_code",
+   "character varying"
+  ],
+  [
+   "prdctn_nation_nm",
+   "character varying"
+  ],
+  [
+   "xport_nation_code",
+   "character varying"
+  ],
+  [
+   "xport_nation_nm",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key1",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key2",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key3",
+   "character varying"
+  ],
+  [
+   "pick_de",
+   "date"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "shipng_de",
+   "date"
+  ],
+  [
+   "hazard_label",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "dup_count",
+   "bigint"
+  ],
+  [
+   "splore_cnt",
+   "bigint"
+  ],
+  [
+   "expr_iem_cnt",
+   "bigint"
+  ]
+ ],
+ "cols_staging_data.s_lims_hazard_merged": [
+  [
+   "lims_seq",
+   "bigint"
+  ],
+  [
+   "rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "prcs_de",
+   "date"
+  ],
+  [
+   "impt_prpos_cd",
+   "character varying"
+  ],
+  [
+   "prpos_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_cd",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prduct_cd",
+   "character varying"
+  ],
+  [
+   "prduct_nm_eng",
+   "character varying"
+  ],
+  [
+   "prduct_nm_kor",
+   "character varying"
+  ],
+  [
+   "hsk_no",
+   "character varying"
+  ],
+  [
+   "prduct_dvs_cd",
+   "character varying"
+  ],
+  [
+   "dclr_prduct_dvs",
+   "character varying"
+  ],
+  [
+   "mnf_nation_cd",
+   "character varying"
+  ],
+  [
+   "mnf_nation_nm",
+   "character varying"
+  ],
+  [
+   "impt_ownr_no",
+   "character varying"
+  ],
+  [
+   "impt_ownr_nm",
+   "character varying"
+  ],
+  [
+   "impt_ownr_induty",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_cd",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_nm",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_addr",
+   "character varying"
+  ],
+  [
+   "packng_plc_cd",
+   "character varying"
+  ],
+  [
+   "packng_plc_addr",
+   "character varying"
+  ],
+  [
+   "inspct_kind",
+   "character varying"
+  ],
+  [
+   "inspct_kind_dtl",
+   "character varying"
+  ],
+  [
+   "inspct_kind_cd",
+   "character varying"
+  ],
+  [
+   "distb_bgn_de",
+   "date"
+  ],
+  [
+   "distb_end_de",
+   "date"
+  ],
+  [
+   "bl_no",
+   "character varying"
+  ],
+  [
+   "shipng_de",
+   "date"
+  ],
+  [
+   "entrpt_de",
+   "date"
+  ],
+  [
+   "wrhous_cd",
+   "character varying"
+  ],
+  [
+   "custom_cd",
+   "character varying"
+  ],
+  [
+   "bonded_area_cd",
+   "character varying"
+  ],
+  [
+   "wrhous_no",
+   "character varying"
+  ],
+  [
+   "inspct_carry_plc",
+   "character varying"
+  ],
+  [
+   "wrhous_carry_de",
+   "date"
+  ],
+  [
+   "inspct_instt_cd",
+   "character varying"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "sample_no",
+   "character varying"
+  ],
+  [
+   "inspct_reqst_de",
+   "date"
+  ],
+  [
+   "inspct_cmptn_de",
+   "date"
+  ],
+  [
+   "test_item",
+   "character varying"
+  ],
+  [
+   "lims_stdr",
+   "character varying"
+  ],
+  [
+   "lims_rm",
+   "character varying"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "result_rm",
+   "character varying"
+  ],
+  [
+   "stdr_value",
+   "character varying"
+  ],
+  [
+   "stdr_dc",
+   "character varying"
+  ],
+  [
+   "stdr_value_dc",
+   "character varying"
+  ],
+  [
+   "test_result",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "cmpn_cd",
+   "text"
+  ],
+  [
+   "cmpn_nm",
+   "text"
+  ],
+  [
+   "hazard_label",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "dup_count",
+   "bigint"
+  ],
+  [
+   "test_item_cnt",
+   "bigint"
+  ]
+ ],
+ "cols_staging_data.a_lims_hazard_merged": [
+  [
+   "id",
+   "bigint"
+  ],
+  [
+   "task_se",
+   "text"
+  ],
+  [
+   "joint_clct",
+   "text"
+  ],
+  [
+   "anals_se",
+   "text"
+  ],
+  [
+   "rqst_inst",
+   "text"
+  ],
+  [
+   "anals_inst",
+   "text"
+  ],
+  [
+   "rqst_de",
+   "text"
+  ],
+  [
+   "clct_de",
+   "text"
+  ],
+  [
+   "rcept_de",
+   "text"
+  ],
+  [
+   "rcept_no",
+   "text"
+  ],
+  [
+   "smp_no",
+   "text"
+  ],
+  [
+   "confm_no",
+   "text"
+  ],
+  [
+   "fclty_se",
+   "text"
+  ],
+  [
+   "lclas",
+   "text"
+  ],
+  [
+   "prdct_nm",
+   "text"
+  ],
+  [
+   "cultr_stle1",
+   "text"
+  ],
+  [
+   "cultr_stle2",
+   "text"
+  ],
+  [
+   "clct_step",
+   "text"
+  ],
+  [
+   "clct_sido",
+   "text"
+  ],
+  [
+   "clct_gugun",
+   "text"
+  ],
+  [
+   "clct_plc",
+   "text"
+  ],
+  [
+   "cultr_plc",
+   "text"
+  ],
+  [
+   "invst_area",
+   "text"
+  ],
+  [
+   "invst_qty",
+   "text"
+  ],
+  [
+   "shipmnt_prearng_de",
+   "text"
+  ],
+  [
+   "anals_de",
+   "text"
+  ],
+  [
+   "sutb",
+   "text"
+  ],
+  [
+   "shipmnt_posbl_de",
+   "text"
+  ],
+  [
+   "notice_de",
+   "text"
+  ],
+  [
+   "export_se",
+   "text"
+  ],
+  [
+   "detect_cmpnt",
+   "text"
+  ],
+  [
+   "detect_val",
+   "text"
+  ],
+  [
+   "permit_stdr",
+   "text"
+  ],
+  [
+   "hflf_aplcn_yn",
+   "text"
+  ],
+  [
+   "cmpnt_sutb",
+   "text"
+  ],
+  [
+   "shipmnt_posbl_dt",
+   "text"
+  ],
+  [
+   "permit_stdr_export",
+   "text"
+  ],
+  [
+   "aplcn_stdr",
+   "text"
+  ],
+  [
+   "label",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "dedup_key",
+   "text"
+  ],
+  [
+   "merged_judge_result",
+   "text"
+  ],
+  [
+   "dup_count",
+   "bigint"
+  ]
+ ],
+ "cols_staging_data.lims_hazard_merged_2026q3": [
+  [
+   "lims_data_key",
+   "character varying"
+  ],
+  [
+   "inspct_instt_code",
+   "character varying"
+  ],
+  [
+   "reqest_sys_code",
+   "character varying"
+  ],
+  [
+   "splore_reqest_no",
+   "character varying"
+  ],
+  [
+   "reqest_de",
+   "date"
+  ],
+  [
+   "inspct_purps_code",
+   "character varying"
+  ],
+  [
+   "inspct_knd_code",
+   "character varying"
+  ],
+  [
+   "cntc_reqest_sn",
+   "numeric"
+  ],
+  [
+   "splore_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_code",
+   "character varying"
+  ],
+  [
+   "expr_iem_nm",
+   "character varying"
+  ],
+  [
+   "cntc_splore_sn",
+   "numeric"
+  ],
+  [
+   "cntc_expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "stndrd_value",
+   "character varying"
+  ],
+  [
+   "stdr_se_code",
+   "character varying"
+  ],
+  [
+   "jdgmnt_fom_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value_se_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value",
+   "character varying"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "jdgmnt_word_code",
+   "character varying"
+  ],
+  [
+   "inspct_splore_cnt",
+   "numeric"
+  ],
+  [
+   "mxmm_perm_splore_cnt",
+   "numeric"
+  ],
+  [
+   "entrps_nm",
+   "character varying"
+  ],
+  [
+   "entrps_adres",
+   "character varying"
+  ],
+  [
+   "client_adres",
+   "character varying"
+  ],
+  [
+   "client_detail_adres",
+   "character varying"
+  ],
+  [
+   "prdlst_code",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "splore_rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "reqest_instt_rcept_no",
+   "character varying"
+  ],
+  [
+   "splore_nm",
+   "character varying"
+  ],
+  [
+   "cnvync_sttus_tp",
+   "numeric"
+  ],
+  [
+   "cnvync_sttus_tp_unit_code",
+   "character varying"
+  ],
+  [
+   "cnvync_mth_code",
+   "character varying"
+  ],
+  [
+   "orgplce_nation_code",
+   "character varying"
+  ],
+  [
+   "import_nation_code",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_locplc_nm",
+   "character varying"
+  ],
+  [
+   "valid_tmlmt",
+   "numeric"
+  ],
+  [
+   "bsn_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "prdlst_mnfctur_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "process_tmlmt",
+   "numeric"
+  ],
+  [
+   "process_de",
+   "date"
+  ],
+  [
+   "inspct_compt_de",
+   "date"
+  ],
+  [
+   "prduct_code",
+   "character varying"
+  ],
+  [
+   "prduct_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "distb_de",
+   "date"
+  ],
+  [
+   "expr_se_nm",
+   "character varying"
+  ],
+  [
+   "reqest_sys_rcept_no",
+   "character varying"
+  ],
+  [
+   "reqest_instt_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_korean_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_eng_nm",
+   "character varying"
+  ],
+  [
+   "splore_sttus_code",
+   "character varying"
+  ],
+  [
+   "import_entrps_nm",
+   "character varying"
+  ],
+  [
+   "import_entrps_adres",
+   "character varying"
+  ],
+  [
+   "inspct_reqest_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "inspct_begin_de",
+   "date"
+  ],
+  [
+   "inspct_end_de",
+   "date"
+  ],
+  [
+   "prdctn_nation_code",
+   "character varying"
+  ],
+  [
+   "prdctn_nation_nm",
+   "character varying"
+  ],
+  [
+   "xport_nation_code",
+   "character varying"
+  ],
+  [
+   "xport_nation_nm",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key1",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key2",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key3",
+   "character varying"
+  ],
+  [
+   "pick_de",
+   "date"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "shipng_de",
+   "date"
+  ],
+  [
+   "hazard_label",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "dup_count",
+   "bigint"
+  ],
+  [
+   "splore_cnt",
+   "bigint"
+  ],
+  [
+   "expr_iem_cnt",
+   "bigint"
+  ]
+ ],
+ "cols_staging_data.lims_hazard_merged_2026q3_t": [
+  [
+   "lims_data_key",
+   "text"
+  ],
+  [
+   "inspct_instt_code",
+   "character varying"
+  ],
+  [
+   "reqest_sys_code",
+   "character varying"
+  ],
+  [
+   "splore_reqest_no",
+   "character varying"
+  ],
+  [
+   "reqest_de",
+   "date"
+  ],
+  [
+   "inspct_purps_code",
+   "character varying"
+  ],
+  [
+   "inspct_knd_code",
+   "character varying"
+  ],
+  [
+   "cntc_reqest_sn",
+   "numeric"
+  ],
+  [
+   "splore_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_code",
+   "character varying"
+  ],
+  [
+   "expr_iem_nm",
+   "character varying"
+  ],
+  [
+   "cntc_splore_sn",
+   "numeric"
+  ],
+  [
+   "cntc_expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "stndrd_value",
+   "character varying"
+  ],
+  [
+   "stdr_se_code",
+   "character varying"
+  ],
+  [
+   "jdgmnt_fom_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value_se_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value",
+   "text"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "jdgmnt_word_code",
+   "character varying"
+  ],
+  [
+   "inspct_splore_cnt",
+   "numeric"
+  ],
+  [
+   "mxmm_perm_splore_cnt",
+   "numeric"
+  ],
+  [
+   "entrps_nm",
+   "character varying"
+  ],
+  [
+   "entrps_adres",
+   "character varying"
+  ],
+  [
+   "client_adres",
+   "character varying"
+  ],
+  [
+   "client_detail_adres",
+   "character varying"
+  ],
+  [
+   "prdlst_code",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "splore_rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "reqest_instt_rcept_no",
+   "character varying"
+  ],
+  [
+   "splore_nm",
+   "character varying"
+  ],
+  [
+   "cnvync_sttus_tp",
+   "numeric"
+  ],
+  [
+   "cnvync_sttus_tp_unit_code",
+   "character varying"
+  ],
+  [
+   "cnvync_mth_code",
+   "character varying"
+  ],
+  [
+   "orgplce_nation_code",
+   "character varying"
+  ],
+  [
+   "import_nation_code",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_locplc_nm",
+   "character varying"
+  ],
+  [
+   "valid_tmlmt",
+   "numeric"
+  ],
+  [
+   "bsn_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "prdlst_mnfctur_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "process_tmlmt",
+   "numeric"
+  ],
+  [
+   "process_de",
+   "date"
+  ],
+  [
+   "inspct_compt_de",
+   "date"
+  ],
+  [
+   "prduct_code",
+   "character varying"
+  ],
+  [
+   "prduct_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "distb_de",
+   "date"
+  ],
+  [
+   "expr_se_nm",
+   "character varying"
+  ],
+  [
+   "reqest_sys_rcept_no",
+   "character varying"
+  ],
+  [
+   "reqest_instt_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_korean_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_eng_nm",
+   "character varying"
+  ],
+  [
+   "splore_sttus_code",
+   "character varying"
+  ],
+  [
+   "import_entrps_nm",
+   "character varying"
+  ],
+  [
+   "import_entrps_adres",
+   "character varying"
+  ],
+  [
+   "inspct_reqest_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "inspct_begin_de",
+   "date"
+  ],
+  [
+   "inspct_end_de",
+   "date"
+  ],
+  [
+   "prdctn_nation_code",
+   "character varying"
+  ],
+  [
+   "prdctn_nation_nm",
+   "character varying"
+  ],
+  [
+   "xport_nation_code",
+   "character varying"
+  ],
+  [
+   "xport_nation_nm",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key1",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key2",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key3",
+   "character varying"
+  ],
+  [
+   "pick_de",
+   "date"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "last_change_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "src_file",
+   "text"
+  ],
+  [
+   "shipng_de",
+   "date"
+  ],
+  [
+   "hazard_label",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "dup_count",
+   "bigint"
+  ],
+  [
+   "splore_cnt",
+   "bigint"
+  ],
+  [
+   "expr_iem_cnt",
+   "bigint"
+  ]
+ ],
+ "cols_staging_data.stat_src_hazard": [
+  [
+   "출처순",
+   "smallint"
+  ],
+  [
+   "출처",
+   "text"
+  ],
+  [
+   "위해요소",
+   "text"
+  ],
+  [
+   "전체",
+   "bigint"
+  ],
+  [
+   "판정가능",
+   "bigint"
+  ],
+  [
+   "검출",
+   "bigint"
+  ],
+  [
+   "불검출",
+   "bigint"
+  ],
+  [
+   "판정불가",
+   "bigint"
+  ]
+ ],
+ "cols_staging_ref.ref_registry": [
+  [
+   "src",
+   "text"
+  ],
+  [
+   "note",
+   "text"
+  ]
+ ],
+ "cols_ba_data.m_org_lims_data_info": [
+  [
+   "lims_data_key",
+   "character varying"
+  ],
+  [
+   "inspct_instt_code",
+   "character varying"
+  ],
+  [
+   "reqest_sys_code",
+   "character varying"
+  ],
+  [
+   "splore_reqest_no",
+   "character varying"
+  ],
+  [
+   "reqest_de",
+   "date"
+  ],
+  [
+   "inspct_purps_code",
+   "character varying"
+  ],
+  [
+   "inspct_knd_code",
+   "character varying"
+  ],
+  [
+   "cntc_reqest_sn",
+   "numeric"
+  ],
+  [
+   "splore_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_code",
+   "character varying"
+  ],
+  [
+   "expr_iem_nm",
+   "character varying"
+  ],
+  [
+   "cntc_splore_sn",
+   "numeric"
+  ],
+  [
+   "cntc_expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "stndrd_value",
+   "character varying"
+  ],
+  [
+   "stdr_se_code",
+   "character varying"
+  ],
+  [
+   "jdgmnt_fom_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value_se_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value",
+   "character varying"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "jdgmnt_word_code",
+   "character varying"
+  ],
+  [
+   "inspct_splore_cnt",
+   "numeric"
+  ],
+  [
+   "mxmm_perm_splore_cnt",
+   "numeric"
+  ],
+  [
+   "entrps_nm",
+   "character varying"
+  ],
+  [
+   "entrps_adres",
+   "character varying"
+  ],
+  [
+   "client_adres",
+   "character varying"
+  ],
+  [
+   "client_detail_adres",
+   "character varying"
+  ],
+  [
+   "prdlst_code",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "splore_rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "reqest_instt_rcept_no",
+   "character varying"
+  ],
+  [
+   "splore_nm",
+   "character varying"
+  ],
+  [
+   "cnvync_sttus_tp",
+   "numeric"
+  ],
+  [
+   "cnvync_sttus_tp_unit_code",
+   "character varying"
+  ],
+  [
+   "cnvync_mth_code",
+   "character varying"
+  ],
+  [
+   "orgplce_nation_code",
+   "character varying"
+  ],
+  [
+   "import_nation_code",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_locplc_nm",
+   "character varying"
+  ],
+  [
+   "valid_tmlmt",
+   "numeric"
+  ],
+  [
+   "bsn_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "prdlst_mnfctur_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "process_tmlmt",
+   "numeric"
+  ],
+  [
+   "process_de",
+   "date"
+  ],
+  [
+   "inspct_compt_de",
+   "date"
+  ],
+  [
+   "prduct_code",
+   "character varying"
+  ],
+  [
+   "prduct_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "distb_de",
+   "date"
+  ],
+  [
+   "expr_se_nm",
+   "character varying"
+  ],
+  [
+   "reqest_sys_rcept_no",
+   "character varying"
+  ],
+  [
+   "reqest_instt_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_korean_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_eng_nm",
+   "character varying"
+  ],
+  [
+   "splore_sttus_code",
+   "character varying"
+  ],
+  [
+   "import_entrps_nm",
+   "character varying"
+  ],
+  [
+   "import_entrps_adres",
+   "character varying"
+  ],
+  [
+   "inspct_reqest_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "inspct_begin_de",
+   "date"
+  ],
+  [
+   "inspct_end_de",
+   "date"
+  ],
+  [
+   "prdctn_nation_code",
+   "character varying"
+  ],
+  [
+   "prdctn_nation_nm",
+   "character varying"
+  ],
+  [
+   "xport_nation_code",
+   "character varying"
+  ],
+  [
+   "xport_nation_nm",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key1",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key2",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key3",
+   "character varying"
+  ],
+  [
+   "pick_de",
+   "date"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ]
+ ],
+ "cols_ba_data.s_org_lims_data_info": [
+  [
+   "lims_seq",
+   "bigint"
+  ],
+  [
+   "rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "prcs_de",
+   "date"
+  ],
+  [
+   "impt_prpos_cd",
+   "character varying"
+  ],
+  [
+   "prpos_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_cd",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prduct_cd",
+   "character varying"
+  ],
+  [
+   "prduct_nm_eng",
+   "character varying"
+  ],
+  [
+   "prduct_nm_kor",
+   "character varying"
+  ],
+  [
+   "hsk_no",
+   "character varying"
+  ],
+  [
+   "prduct_dvs_cd",
+   "character varying"
+  ],
+  [
+   "dclr_prduct_dvs",
+   "character varying"
+  ],
+  [
+   "mnf_nation_cd",
+   "character varying"
+  ],
+  [
+   "mnf_nation_nm",
+   "character varying"
+  ],
+  [
+   "impt_ownr_no",
+   "character varying"
+  ],
+  [
+   "impt_ownr_nm",
+   "character varying"
+  ],
+  [
+   "impt_ownr_induty",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_cd",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_nm",
+   "character varying"
+  ],
+  [
+   "ovsmnfst_addr",
+   "character varying"
+  ],
+  [
+   "packng_plc_cd",
+   "character varying"
+  ],
+  [
+   "packng_plc_addr",
+   "character varying"
+  ],
+  [
+   "inspct_kind",
+   "character varying"
+  ],
+  [
+   "inspct_kind_dtl",
+   "character varying"
+  ],
+  [
+   "inspct_kind_cd",
+   "character varying"
+  ],
+  [
+   "distb_bgn_de",
+   "date"
+  ],
+  [
+   "distb_end_de",
+   "date"
+  ],
+  [
+   "bl_no",
+   "character varying"
+  ],
+  [
+   "shipng_de",
+   "date"
+  ],
+  [
+   "entrpt_de",
+   "date"
+  ],
+  [
+   "wrhous_cd",
+   "character varying"
+  ],
+  [
+   "custom_cd",
+   "character varying"
+  ],
+  [
+   "bonded_area_cd",
+   "character varying"
+  ],
+  [
+   "wrhous_no",
+   "character varying"
+  ],
+  [
+   "inspct_carry_plc",
+   "character varying"
+  ],
+  [
+   "wrhous_carry_de",
+   "date"
+  ],
+  [
+   "inspct_instt_cd",
+   "character varying"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "sample_no",
+   "character varying"
+  ],
+  [
+   "inspct_reqst_de",
+   "date"
+  ],
+  [
+   "inspct_cmptn_de",
+   "date"
+  ],
+  [
+   "test_item",
+   "character varying"
+  ],
+  [
+   "lims_stdr",
+   "character varying"
+  ],
+  [
+   "lims_rm",
+   "character varying"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "result_rm",
+   "character varying"
+  ],
+  [
+   "stdr_value",
+   "character varying"
+  ],
+  [
+   "stdr_dc",
+   "character varying"
+  ],
+  [
+   "stdr_value_dc",
+   "character varying"
+  ],
+  [
+   "test_result",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "cmpn_cd",
+   "text"
+  ],
+  [
+   "cmpn_nm",
+   "text"
+  ]
+ ],
+ "cols_ba_data.t_org_lims_data_info": [
+  [
+   "lims_data_key",
+   "text"
+  ],
+  [
+   "inspct_instt_code",
+   "character varying"
+  ],
+  [
+   "reqest_sys_code",
+   "character varying"
+  ],
+  [
+   "splore_reqest_no",
+   "character varying"
+  ],
+  [
+   "reqest_de",
+   "date"
+  ],
+  [
+   "inspct_purps_code",
+   "character varying"
+  ],
+  [
+   "inspct_knd_code",
+   "character varying"
+  ],
+  [
+   "cntc_reqest_sn",
+   "numeric"
+  ],
+  [
+   "splore_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "expr_iem_code",
+   "character varying"
+  ],
+  [
+   "expr_iem_nm",
+   "character varying"
+  ],
+  [
+   "cntc_splore_sn",
+   "numeric"
+  ],
+  [
+   "cntc_expr_iem_sn",
+   "numeric"
+  ],
+  [
+   "stndrd_value",
+   "character varying"
+  ],
+  [
+   "stdr_se_code",
+   "character varying"
+  ],
+  [
+   "jdgmnt_fom_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value_se_code",
+   "character varying"
+  ],
+  [
+   "mxmm_value",
+   "text"
+  ],
+  [
+   "result_value",
+   "character varying"
+  ],
+  [
+   "jdgmnt_word_code",
+   "character varying"
+  ],
+  [
+   "inspct_splore_cnt",
+   "numeric"
+  ],
+  [
+   "mxmm_perm_splore_cnt",
+   "numeric"
+  ],
+  [
+   "entrps_nm",
+   "character varying"
+  ],
+  [
+   "entrps_adres",
+   "character varying"
+  ],
+  [
+   "client_adres",
+   "character varying"
+  ],
+  [
+   "client_detail_adres",
+   "character varying"
+  ],
+  [
+   "prdlst_code",
+   "character varying"
+  ],
+  [
+   "prdlst_nm",
+   "character varying"
+  ],
+  [
+   "splore_rcept_no",
+   "character varying"
+  ],
+  [
+   "rcept_de",
+   "date"
+  ],
+  [
+   "reqest_instt_rcept_no",
+   "character varying"
+  ],
+  [
+   "splore_nm",
+   "character varying"
+  ],
+  [
+   "cnvync_sttus_tp",
+   "numeric"
+  ],
+  [
+   "cnvync_sttus_tp_unit_code",
+   "character varying"
+  ],
+  [
+   "cnvync_mth_code",
+   "character varying"
+  ],
+  [
+   "orgplce_nation_code",
+   "character varying"
+  ],
+  [
+   "import_nation_code",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_cmpny_locplc_nm",
+   "character varying"
+  ],
+  [
+   "valid_tmlmt",
+   "numeric"
+  ],
+  [
+   "bsn_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "prdlst_mnfctur_sttemnt_no",
+   "character varying"
+  ],
+  [
+   "process_tmlmt",
+   "numeric"
+  ],
+  [
+   "process_de",
+   "date"
+  ],
+  [
+   "inspct_compt_de",
+   "date"
+  ],
+  [
+   "prduct_code",
+   "character varying"
+  ],
+  [
+   "prduct_nm",
+   "character varying"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "distb_de",
+   "date"
+  ],
+  [
+   "expr_se_nm",
+   "character varying"
+  ],
+  [
+   "reqest_sys_rcept_no",
+   "character varying"
+  ],
+  [
+   "reqest_instt_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_code",
+   "character varying"
+  ],
+  [
+   "upper_prdlst_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_korean_nm",
+   "character varying"
+  ],
+  [
+   "prdlst_eng_nm",
+   "character varying"
+  ],
+  [
+   "splore_sttus_code",
+   "character varying"
+  ],
+  [
+   "import_entrps_nm",
+   "character varying"
+  ],
+  [
+   "import_entrps_adres",
+   "character varying"
+  ],
+  [
+   "inspct_reqest_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "inspct_begin_de",
+   "date"
+  ],
+  [
+   "inspct_end_de",
+   "date"
+  ],
+  [
+   "prdctn_nation_code",
+   "character varying"
+  ],
+  [
+   "prdctn_nation_nm",
+   "character varying"
+  ],
+  [
+   "xport_nation_code",
+   "character varying"
+  ],
+  [
+   "xport_nation_nm",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key1",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key2",
+   "character varying"
+  ],
+  [
+   "cntc_sys_key3",
+   "character varying"
+  ],
+  [
+   "pick_de",
+   "date"
+  ],
+  [
+   "inspct_instt_nm",
+   "character varying"
+  ],
+  [
+   "label",
+   "character varying"
+  ],
+  [
+   "last_change_dt",
+   "timestamp without time zone"
+  ],
+  [
+   "src_file",
+   "text"
+  ]
+ ],
+ "cols_ba_data.a_org_collect_insp": [
+  [
+   "id",
+   "bigint"
+  ],
+  [
+   "task_se",
+   "text"
+  ],
+  [
+   "joint_clct",
+   "text"
+  ],
+  [
+   "anals_se",
+   "text"
+  ],
+  [
+   "rqst_inst",
+   "text"
+  ],
+  [
+   "anals_inst",
+   "text"
+  ],
+  [
+   "rqst_de",
+   "text"
+  ],
+  [
+   "clct_de",
+   "text"
+  ],
+  [
+   "rcept_de",
+   "text"
+  ],
+  [
+   "rcept_no",
+   "text"
+  ],
+  [
+   "smp_no",
+   "text"
+  ],
+  [
+   "confm_no",
+   "text"
+  ],
+  [
+   "fclty_se",
+   "text"
+  ],
+  [
+   "lclas",
+   "text"
+  ],
+  [
+   "prdct_nm",
+   "text"
+  ],
+  [
+   "cultr_stle1",
+   "text"
+  ],
+  [
+   "cultr_stle2",
+   "text"
+  ],
+  [
+   "clct_step",
+   "text"
+  ],
+  [
+   "clct_sido",
+   "text"
+  ],
+  [
+   "clct_gugun",
+   "text"
+  ],
+  [
+   "clct_plc",
+   "text"
+  ],
+  [
+   "cultr_plc",
+   "text"
+  ],
+  [
+   "invst_area",
+   "text"
+  ],
+  [
+   "invst_qty",
+   "text"
+  ],
+  [
+   "shipmnt_prearng_de",
+   "text"
+  ],
+  [
+   "anals_de",
+   "text"
+  ],
+  [
+   "sutb",
+   "text"
+  ],
+  [
+   "shipmnt_posbl_de",
+   "text"
+  ],
+  [
+   "notice_de",
+   "text"
+  ],
+  [
+   "export_se",
+   "text"
+  ],
+  [
+   "detect_cmpnt",
+   "text"
+  ],
+  [
+   "detect_val",
+   "text"
+  ],
+  [
+   "permit_stdr",
+   "text"
+  ],
+  [
+   "hflf_aplcn_yn",
+   "text"
+  ],
+  [
+   "cmpnt_sutb",
+   "text"
+  ],
+  [
+   "shipmnt_posbl_dt",
+   "text"
+  ],
+  [
+   "permit_stdr_export",
+   "text"
+  ],
+  [
+   "aplcn_stdr",
+   "text"
+  ],
+  [
+   "label",
+   "text"
+  ]
+ ],
+ "cols_ba_data.kc_org_lims_data_info": [
+  [
+   "kc_seq",
+   "bigint"
+  ],
+  [
+   "lims_data_key",
+   "text"
+  ],
+  [
+   "smple_key",
+   "text"
+  ],
+  [
+   "label",
+   "text"
+  ],
+  [
+   "purchs_ym",
+   "text"
+  ],
+  [
+   "quarter",
+   "text"
+  ],
+  [
+   "mnfctur_nation_nm",
+   "text"
+  ],
+  [
+   "food_type_nm",
+   "text"
+  ],
+  [
+   "prduct_nm",
+   "text"
+  ],
+  [
+   "mnfctur_cmpny_nm",
+   "text"
+  ],
+  [
+   "sigungu_nm",
+   "text"
+  ],
+  [
+   "region_nm",
+   "text"
+  ],
+  [
+   "purchs_plc_nm",
+   "text"
+  ],
+  [
+   "test_item",
+   "text"
+  ],
+  [
+   "value_type",
+   "text"
+  ],
+  [
+   "grp_nm",
+   "text"
+  ],
+  [
+   "expr_iem_nm",
+   "text"
+  ],
+  [
+   "result_value",
+   "text"
+  ],
+  [
+   "smple_prcs_de",
+   "text"
+  ],
+  [
+   "rcept_de",
+   "text"
+  ],
+  [
+   "orgplce_nation_code",
+   "text"
+  ],
+  [
+   "mnfctur_de",
+   "text"
+  ],
+  [
+   "csm_dt",
+   "text"
+  ],
+  [
+   "inspct_instt_nm",
+   "text"
+  ],
+  [
+   "smple_no",
+   "text"
+  ],
+  [
+   "smple_id",
+   "text"
+  ],
+  [
+   "purchs_de",
+   "text"
+  ],
+  [
+   "jdgmnt_nm",
+   "text"
+  ],
+  [
+   "stndrd_value",
+   "text"
+  ],
+  [
+   "unit_nm",
+   "text"
+  ],
+  [
+   "rm",
+   "text"
+  ],
+  [
+   "raw_row",
+   "jsonb"
+  ],
+  [
+   "loaded_at",
+   "timestamp with time zone"
+  ]
+ ],
+ "cols_ba_data.k_org_lims_data_info": [
+  [
+   "lims_data_key",
+   "text"
+  ],
+  [
+   "label",
+   "text"
+  ],
+  [
+   "mnfctur_de",
+   "date"
+  ],
+  [
+   "prdlst_code",
+   "text"
+  ],
+  [
+   "prdlst_nm",
+   "text"
+  ],
+  [
+   "prduct_nm",
+   "text"
+  ],
+  [
+   "addr",
+   "text"
+  ],
+  [
+   "result_value",
+   "text"
+  ],
+  [
+   "judge_result",
+   "text"
+  ],
+  [
+   "src_file",
+   "text"
+  ],
+  [
+   "created_at",
+   "timestamp with time zone"
+  ]
+ ],
+ "registry_cols": [
+  "label",
+  "src_label",
+  "judge_view",
+  "item_include_regex",
+  "item_exclude_regex",
+  "code_exclude_regex",
+  "note",
+  "src_table",
+  "join_key"
+ ],
+ "registry_rows": [
+  [
+   "납",
+   "납",
+   "ba_data.m_lims_lead_judge",
+   null,
+   "용출|mg/L|^비소$",
+   "^F|^H|^G03000|^G04000",
+   "용출 계열 11,115행 + 오라벨 비소 1건 + 기구/용기/위생용품 제외",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "노로바이러스",
+   "노로바이러스",
+   "ba_data.m_lims_norovirus_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "디노테퓨란",
+   "디노테퓨란",
+   "ba_data.m_lims_dinotefuran_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "표기 3종 동일 물질",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "리스테리아",
+   "리스테리아",
+   "ba_data.m_lims_listeria_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "원본 검증 완료",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "살모넬라",
+   "살모넬라",
+   "ba_data.m_lims_salmonella_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "원본 검증 완료",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "아플라톡신",
+   "아플라톡신",
+   "ba_data.m_lims_aflatoxin_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "m_org에는 M1 없음(확인 완료). F·H는 0건",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "오크라톡신",
+   "오크라톡신",
+   "ba_data.m_lims_ochratoxin_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "파튤린",
+   "파튤린",
+   "ba_data.m_lims_patulin_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "황색포도상구균",
+   "황색포도상구균",
+   "ba_data.m_lims_staph_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "납",
+   "납",
+   "ba_data.s_lims_lead_judge",
+   null,
+   "mg/L",
+   "^F|^H|^G03000|^G04000",
+   "용출(mg/L) 152건 제외 · F 계열 359,354건 제외",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "아플라톡신",
+   "아플라톡신",
+   "ba_data.s_lims_aflatoxin_judge",
+   null,
+   "M\\s*1",
+   "^F|^H|^G03000|^G04000",
+   "M1 1,223건 제외 (총 아플라톡신과 별도 규격)",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "오크라톡신",
+   "오크라톡신",
+   "ba_data.s_lims_ochratoxin_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "원본에서 오크라톡신A→오크라톡신 정규화됨",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "살모넬라",
+   "살모넬라",
+   "ba_data.s_lims_salmonella_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "표기 2종 동일 물질",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "디노테퓨란",
+   "디노테퓨란",
+   "ba_data.s_lims_dinotefuran_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "표기 2종 동일 물질",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "황색포도상구균",
+   "황색포도상구균",
+   "ba_data.s_lims_staph_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "리스테리아",
+   "리스테리아",
+   "ba_data.s_lims_listeria_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "표기 4종 동일 물질",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "파튤린",
+   "파튤린",
+   "ba_data.s_lims_patulin_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   null,
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "노로바이러스",
+   "노로바이러스",
+   "ba_data.s_lims_norovirus_judge",
+   null,
+   null,
+   "^F|^H|^G03000|^G04000",
+   "2018-02 ~ 2021-02만 존재",
+   "ba_data.s_org_lims_data_info",
+   "lims_seq"
+  ],
+  [
+   "납",
+   "납",
+   "ba_data.t_lims_lead_judge",
+   null,
+   "용출|mg/L|^비소$",
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망. R=화장품 331,757 · Q=한약재 54,890 · P=의약품 24,000 제외. 용출 계열은 0건",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "살모넬라",
+   "살모넬라",
+   "ba_data.t_lims_salmonella_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "황색포도상구균",
+   "황색포도상구균",
+   "ba_data.t_lims_staph_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "디노테퓨란",
+   "디노테퓨란",
+   "ba_data.t_lims_dinotefuran_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "오크라톡신",
+   "오크라톡신",
+   "ba_data.t_lims_ochratoxin_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망. 원본 오크라톡신A → 오크라톡신 정규화됨",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "노로바이러스",
+   "노로바이러스",
+   "ba_data.t_lims_norovirus_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "리스테리아",
+   "리스테리아",
+   "ba_data.t_lims_listeria_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망. 원본 리스테리아 모노사이토제네스 → 리스테리아 정규화됨",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "파튤린",
+   "파튤린",
+   "ba_data.t_lims_patulin_judge",
+   null,
+   null,
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망. 8건 전부 판정불가 → 편입 0건",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "병원성대장균",
+   "병원성대장균",
+   "ba_data.m_lims_pathogenic_escherichia_judge",
+   null,
+   "^대장균(\\(.*\\))?$",
+   "^F|^H|^G03000|^G04000",
+   "일반 대장균(위생지표균) 제외 — 포함 시 검출률 11.6배 과대",
+   "ba_data.m_org_lims_data_info",
+   "lims_data_key"
+  ],
+  [
+   "병원성대장균",
+   "병원성대장균",
+   "ba_data.t_lims_pathogenic_escherichia_judge",
+   null,
+   "^대장균(\\(.*\\))?$",
+   "^F|^H|^R|^Q|^P|^G03000|^G04000",
+   "통합망. 일반 대장균(위생지표균) 제외 — m_org 와 같은 규칙 (2026-11-06 추가)",
+   "ba_data.t_org_lims_data_info",
+   "lims_data_key"
+  ]
+ ],
+ "registry_comment": null
+}
