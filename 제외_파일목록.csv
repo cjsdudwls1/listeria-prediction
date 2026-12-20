@@ -1,13 +1,4 @@
 ﻿경로,바이트,MB
-"05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold1.parquet",69820388,69.8
-"05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold2.parquet",75609661,75.6
-"05_최종모델/개별보고서_3-0-LSTM/예측/pred_fold3.parquet",81801826,81.8
-"05_최종모델/개별보고서_3-0-LSTM/예측/pred_refit.parquet",84986660,85.0
-"05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold1.parquet",69839789,69.8
-"05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold2.parquet",75629298,75.6
-"05_최종모델/연구보고서_5-LSTM-KO/예측/pred_fold3.parquet",81833312,81.8
-"05_최종모델/연구보고서_5-LSTM-KO/예측/pred_refit.parquet",84981276,85.0
-"06_사후분석/02_재예측대조_SHAP_연구보고서/결과/shap/shap_arrays.npz",98089340,98.1
 "데이터/raw/raw_keco_airkorea_fine_dust_info.parquet",17218868,17.2
 "데이터/raw/raw_keco_airkorea_obs_station.parquet",60870,0.1
 "데이터/raw/raw_kma_asos_daily_info.parquet",18467307,18.5
@@ -19,6 +10,7 @@
 "데이터/raw/raw_t_aw_cl.parquet",37192,0.0
 "데이터/raw/raw_t_aw_cl_20261026.parquet",37192,0.0
 "데이터/raw/raw_t_prdlst_cl.parquet",586562,0.6
+"데이터/raw/출처_t_prdlst_cl_t_aw_cl_20261026.md",4261,0.0
 "데이터/raw/해외_일별_기상_원본.parquet",340291521,340.3
 "데이터/raw/해외_칼럼정보.csv",1465,0.0
 "데이터/results/exports/단계별_val_test_지표_20261112.xlsx",78220,0.1
@@ -680,6 +672,7 @@
 "데이터/중간/외부지표/haccp_품목_대응후보.csv",475366,0.5
 "데이터/중간/외부지표/haccp_품목_자동대응.csv",14466,0.0
 "데이터/중간/외부지표/시군구_이름_대응.csv",154935,0.2
+"데이터/중간/외부지표/지하수_그림PDF_대조.md",4381,0.0
 "데이터/중간/외부지표/지하수_연보_옮긴표.csv",501882,0.5
 "데이터/중간/품목3단계_식품속성_근거.csv",141835,0.1
 "데이터/추출_20261107/global_soil_ph.json",1500,0.0
