@@ -23,30 +23,32 @@ ax.set_xlim(0, 100); ax.set_ylim(0, 78); ax.axis("off")
 def box(x, y, w, h, title, sub, fill="#ffffff", fs=7.6):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.6",
                                 fc=fill, ec=INK, lw=0.8))
-    ty = y + h*0.60 if sub else y + h*0.5
+    two = bool(sub) and "\n" in sub
+    ty = y + h*(0.70 if two else 0.60) if sub else y + h*0.5
     ax.text(x + w/2, ty, title, ha="center", va="center",
             fontsize=fs, fontweight="bold", color=INK)
     if sub:
-        ax.text(x + w/2, y + h*0.25, sub, ha="center", va="center", fontsize=6.5, color=ACC)
+        ax.text(x + w/2, y + h*(0.25 if two else 0.25), sub, ha="center", va="center",
+                fontsize=6.2 if two else 6.5, color=ACC, linespacing=1.18)
 
 def arrow(x1, y1, x2, y2):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
                                  mutation_scale=7, lw=0.75, color=INK,
                                  shrinkA=0, shrinkB=0))
 
-box(0,  60, 30, 14, "x_seq",    "60일 × 60채널", fill="#f0f0f0")
-box(0,  41, 30, 14, "x_static", "130항목",       fill="#f0f0f0")
-box(0,  22, 30, 14, "x_cat",    "4항목",         fill="#f0f0f0")
-box(39, 60, 25, 14, "LSTM",   "시계열 요약")
-box(39, 22, 25, 14, "임베딩", "9·50·27·50")
+box(0,  59, 34, 16, "x_seq",    "기상 시계열\n60일 × 60채널", fill="#f0f0f0")
+box(0,  40, 34, 16, "x_static", "과거 검사 이력 등\n130항목",  fill="#f0f0f0")
+box(0,  21, 34, 16, "x_cat",    "지역·품목\n4항목",          fill="#f0f0f0")
+box(42, 60, 24, 14, "LSTM",   "시계열 요약")
+box(42, 22, 24, 14, "임베딩", "9·50·27·50")
 box(73, 22, 12, 52, "결\n합", None, fs=7.4)
 box(26, 3,  48, 13, "완전연결 계층", "검출 확률 출력")
 
-arrow(30, 67, 39, 67)
-arrow(30, 48, 73, 53)
-arrow(30, 29, 39, 29)
-arrow(64, 67, 73, 63)
-arrow(64, 29, 73, 33)
+arrow(34, 67, 42, 67)
+arrow(34, 48, 73, 53)
+arrow(34, 29, 42, 29)
+arrow(66, 67, 73, 63)
+arrow(66, 29, 73, 33)
 arrow(79, 22, 79, 16.5); arrow(79, 16.5, 74.6, 9.5)
 arrow(26, 9.5, 17, 9.5)
 ax.text(15, 9.5, "P(검출)", ha="right", va="center", fontsize=7.4,
